@@ -1,0 +1,8 @@
+redteam paper m=35 reuse=True : T=2504 Td=35 D=450 D10=720 q=436 tofdepth=60 | std: Td=180 D=768
+redteam paper m=35 reuse=False: T=2504 Td=31 D=450 D10=720 q=436 tofdepth=60 | std: Td=180 D=768
+ours-bin paper m=35 neg: T=6392 Td=55 D=783 D10=1269 q~1987 layers=174 | std: Td=324 D=1326
+ours-bin paper m=35 xor: T=3944 Td=37 D=531 D10=828 q~763 layers=174 | std: Td=198 D=864
+redteam one   m=35 reuse=True : T=1444 Td=38 D=457 D10=754 q=203 tofdepth=66 | std: Td=198 D=805
+redteam one   m=35 reuse=False: T=1444 Td=34 D=457 D10=754 q=203 tofdepth=66 | std: Td=198 D=805
+ours-bin one   m=35 neg: T=2740 Td=58 D=805 D10=1318 q~719 layers=144 | std: Td=342 D=1378
+ours-bin one   m=35 xor: T=1924 Td=40 D=553 D10=877 q~311 layers=144 | std: Td=216 D=916

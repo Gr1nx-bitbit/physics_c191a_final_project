@@ -1,0 +1,26 @@
+special angles: E*4^m at t = pi/4 + d (i.e. theta = 0 + 2d mod pi/2 shifts) and t = pi/8 + d (theta = pi/4 + 2d)
+m=6: pi/4+0e+00:1.35  pi/4-2e-04:1.68  pi/4-2e-02:2.22  pi/4-1e-09:1.35  pi/4-1e-03:4.31  pi/8+0e+00:1.87  pi/8-2e-04:2.12  pi/8-2e-02:3.31  pi/8-1e-09:1.87  pi/8-1e-03:3.03
+m=9: pi/4+0e+00:2.62  pi/4-4e-06:2.81  pi/4-2e-03:1.76  pi/4-1e-09:2.62  pi/4-1e-03:2.77  pi/8+0e+00:2.85  pi/8-4e-06:2.09  pi/8-2e-03:0.81  pi/8-1e-09:2.85  pi/8-1e-03:1.50
+m=12: pi/4+0e+00:2.62  pi/4-6e-08:1.68  pi/4-2e-04:2.98  pi/4-1e-09:2.60  pi/4-1e-03:0.52  pi/8+0e+00:0.30  pi/8-6e-08:0.77  pi/8-2e-04:1.36  pi/8-1e-09:0.30  pi/8-1e-03:0.31
+m=15: pi/4+0e+00:1.45  pi/4-9e-10:1.76  pi/4-3e-05:0.58  pi/4-1e-09:1.80  pi/4-1e-03:1.38  pi/8+0e+00:2.77  pi/8-9e-10:2.22  pi/8-3e-05:3.42  pi/8-1e-09:2.19  pi/8-1e-03:2.71
+m=18: pi/4+0e+00:2.81  pi/4-1e-11:2.98  pi/4-4e-06:3.68  pi/4-1e-09:3.79  pi/4-1e-03:1.16  pi/8+0e+00:2.55  pi/8-1e-11:2.74  pi/8-4e-06:1.78  pi/8-1e-09:3.44  pi/8-1e-03:0.99
+m=19: pi/4+0e+00:1.65  pi/4-4e-12:1.93  pi/4-2e-06:2.51  pi/4-1e-09:1.88  pi/4-1e-03:2.45  pi/8+0e+00:0.18  pi/8-4e-12:1.02  pi/8-2e-06:1.08  pi/8-1e-09:1.57  pi/8-1e-03:2.34
+boundary / equal thresholds among optimal vectors (random t, m = 6..19, 60 each)
+m=6: some M_j=0 in 15/60, some M_j=Q in 0/60, equal thresholds in 8/60; max E*4^m 5.47
+m=7: some M_j=0 in 8/60, some M_j=Q in 0/60, equal thresholds in 4/60; max E*4^m 5.96
+m=8: some M_j=0 in 3/60, some M_j=Q in 1/60, equal thresholds in 2/60; max E*4^m 5.11
+m=9: some M_j=0 in 1/60, some M_j=Q in 0/60, equal thresholds in 3/60; max E*4^m 6.14
+m=10: some M_j=0 in 0/60, some M_j=Q in 0/60, equal thresholds in 0/60; max E*4^m 5.68
+m=11: some M_j=0 in 1/60, some M_j=Q in 0/60, equal thresholds in 0/60; max E*4^m 6.23
+m=12: some M_j=0 in 0/60, some M_j=Q in 0/60, equal thresholds in 1/60; max E*4^m 5.52
+m=13: some M_j=0 in 0/60, some M_j=Q in 0/60, equal thresholds in 0/60; max E*4^m 5.69
+m=14: some M_j=0 in 0/60, some M_j=Q in 0/60, equal thresholds in 0/60; max E*4^m 4.97
+m=15: some M_j=0 in 0/60, some M_j=Q in 0/60, equal thresholds in 0/60; max E*4^m 4.62
+m=16: some M_j=0 in 0/60, some M_j=Q in 0/60, equal thresholds in 0/60; max E*4^m 5.91
+m=17: some M_j=0 in 0/60, some M_j=Q in 0/60, equal thresholds in 0/60; max E*4^m 5.74
+m=18: some M_j=0 in 0/60, some M_j=Q in 0/60, equal thresholds in 0/60; max E*4^m 4.57
+m=19: some M_j=0 in 0/60, some M_j=Q in 0/60, equal thresholds in 0/60; max E*4^m 6.81
+large m (double precision, E ~ 1e-13 so phase error eps/E ~ 1e-3: only the order of magnitude is meaningful)
+m=20: 25 random t: mean 2.714 max 5.198
+m=21: 25 random t: mean 2.157 max 4.825
+m=22: 25 random t: mean 2.434 max 4.902

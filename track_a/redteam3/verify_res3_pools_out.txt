@@ -1,0 +1,2 @@
+m=2: 11 threshold sets x fan{1,m} x pool{T,F} (random measurement outcomes): max |sim - ideal Amp| = 1.78e-15  (max qubits allocated 48)
+m=3: 11 threshold sets x fan{1,m} x pool{T,F} (random measurement outcomes): max |sim - ideal Amp| = 2.22e-15  (max qubits allocated 69)

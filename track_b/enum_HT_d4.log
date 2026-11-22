@@ -1,0 +1,8 @@
+12017 prefix tasks
+  2000/12017 distinct so far 185 t=1s
+  4000/12017 distinct so far 198 t=4s
+  6000/12017 distinct so far 209 t=6s
+  8000/12017 distinct so far 232 t=7s
+  10000/12017 distinct so far 235 t=9s
+  12000/12017 distinct so far 235 t=12s
+HT d=4: R1 (circuit,data) pairs simulated 2426738; distinct channels 235 (log2 7.877) time 12s

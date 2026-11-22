@@ -1,0 +1,16 @@
+== (1) float64 implementation vs direct mp definition (min over radius-4 candidates) ==
+max relative difference float vs mp over 64 random (lat,m,theta): 3.24e-08
+
+== (2) adversarial search, mp-exact ==
+single m=31  best exact E*2^m = 1.999950  (continuum sup 2.000000)  theta=0.000061034225
+single m=32  best exact E*2^m = 1.999962  (continuum sup 2.000000)  theta=0.000043158885
+single m=36  best exact E*2^m = 1.999994  (continuum sup 2.000000)  theta=0.000010789576
+single m=40  best exact E*2^m = 1.999998  (continuum sup 2.000000)  theta=0.000002697399
+single m=48  best exact E*2^m = 2.000000  (continuum sup 2.000000)  theta=0.000000376973
+single m=60  best exact E*2^m = 2.000000  (continuum sup 2.000000)  theta=0.000000002634
+even   m=31  best exact E*2^m = 2.825777  (continuum sup 2.828427)  theta=1.567049313038
+even   m=32  best exact E*2^m = 2.822959  (continuum sup 2.828427)  theta=1.564418684508
+even   m=36  best exact E*2^m = 2.826281  (continuum sup 2.828427)  theta=1.567765788062
+even   m=40  best exact E*2^m = 2.826773  (continuum sup 2.828427)  theta=1.573061097488
+even   m=48  best exact E*2^m = 2.826186  (continuum sup 2.828427)  theta=1.572269937545
+even   m=60  best exact E*2^m = 2.825730  (continuum sup 2.828427)  theta=1.566981554550

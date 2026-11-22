@@ -1,0 +1,63 @@
+-- latency model unit: per method and eps: D (one rotation), system window [t_first, t_last], saving fraction of 3-rotation sequential depth
+  vas_one   1e-6   D=      377  t_first=     14 t_last=    301  D_U seq=     1133  overlapped=      953  saving=15.9%
+  vas_one   1e-10  D=      442  t_first=     15 t_last=    352  D_U seq=     1328  overlapped=     1118  saving=15.8%
+  vas_one   1e-20  D=      507  t_first=     16 t_last=    403  D_U seq=     1523  overlapped=     1283  saving=15.8%
+  vas_one   1e-30  D=      507  t_first=     16 t_last=    403  D_U seq=     1523  overlapped=     1283  saving=15.8%
+  vas_one   1e-40  D=      572  t_first=     17 t_last=    454  D_U seq=     1718  overlapped=     1448  saving=15.7%
+  vas_paper 1e-6   D=      378  t_first=     55 t_last=    349  D_U seq=     1136  overlapped=      968  saving=14.8%
+  vas_paper 1e-10  D=      441  t_first=     64 t_last=    408  D_U seq=     1325  overlapped=     1131  saving=14.6%
+  vas_paper 1e-20  D=      504  t_first=     73 t_last=    467  D_U seq=     1514  overlapped=     1294  saving=14.5%
+  vas_paper 1e-30  D=      504  t_first=     73 t_last=    467  D_U seq=     1514  overlapped=     1294  saving=14.5%
+  vas_paper 1e-40  D=      567  t_first=     82 t_last=    526  D_U seq=     1703  overlapped=     1457  saving=14.4%
+  four      1e-6   D=      342  t_first=     84 t_last=    341  D_U seq=     1028  overlapped=      858  saving=16.5%
+  four      1e-10  D=      411  t_first=     99 t_last=    410  D_U seq=     1235  overlapped=     1035  saving=16.2%
+  four      1e-20  D=      480  t_first=    114 t_last=    479  D_U seq=     1442  overlapped=     1212  saving=16.0%
+  four      1e-30  D=      480  t_first=    114 t_last=    479  D_U seq=     1442  overlapped=     1212  saving=16.0%
+  four      1e-40  D=      549  t_first=    129 t_last=    548  D_U seq=     1649  overlapped=     1389  saving=15.8%
+  gs        1e-6   D=      152  (no overlap possible: the whole word acts on the system)  D_U = 3D+2H =       458
+  gs        1e-10  D=      253  (no overlap possible: the whole word acts on the system)  D_U = 3D+2H =       761
+  gs        1e-20  D=      509  (no overlap possible: the whole word acts on the system)  D_U = 3D+2H =      1529
+  gs        1e-30  D=      762  (no overlap possible: the whole word acts on the system)  D_U = 3D+2H =      2288
+  gs        1e-40  D=     1010  (no overlap possible: the whole word acts on the system)  D_U = 3D+2H =      3032
+-- latency model LS d=31: per method and eps: D (one rotation), system window [t_first, t_last], saving fraction of 3-rotation sequential depth
+  vas_one   1e-6   D=    19082  t_first=    800 t_last=  15262  D_U seq=    57308  overlapped=    48066  saving=16.1%
+  vas_one   1e-10  D=    22284  t_first=    862 t_last=  17746  D_U seq=    66916  overlapped=    56112  saving=16.1%
+  vas_one   1e-20  D=    25567  t_first=    924 t_last=  20310  D_U seq=    76763  overlapped=    64399  saving=16.1%
+  vas_one   1e-30  D=    25687  t_first=    924 t_last=  20430  D_U seq=    77123  overlapped=    64759  saving=16.0%
+  vas_one   1e-40  D=    28850  t_first=    986 t_last=  22874  D_U seq=    86610  overlapped=    72686  saving=16.1%
+  vas_paper 1e-6   D=    19420  t_first=   3010 t_last=  18062  D_U seq=    58320  overlapped=    49586  saving=15.0%
+  vas_paper 1e-10  D=    22578  t_first=   3501 t_last=  21055  D_U seq=    67796  overlapped=    57748  saving=14.8%
+  vas_paper 1e-20  D=    25736  t_first=   3992 t_last=  24048  D_U seq=    77272  overlapped=    65910  saving=14.7%
+  vas_paper 1e-30  D=    25736  t_first=   3992 t_last=  24048  D_U seq=    77272  overlapped=    65910  saving=14.7%
+  vas_paper 1e-40  D=    28895  t_first=   4482 t_last=  27040  D_U seq=    86747  overlapped=    74073  saving=14.6%
+  four      1e-6   D=    18507  t_first=   4650 t_last=  18476  D_U seq=    55583  overlapped=    46221  saving=16.8%
+  four      1e-10  D=    22038  t_first=   5430 t_last=  22006  D_U seq=    66174  overlapped=    55252  saving=16.5%
+  four      1e-20  D=    25568  t_first=   6211 t_last=  25537  D_U seq=    76766  overlapped=    64282  saving=16.3%
+  four      1e-30  D=    25568  t_first=   6211 t_last=  25537  D_U seq=    76766  overlapped=    64282  saving=16.3%
+  four      1e-40  D=    29098  t_first=   6992 t_last=  29068  D_U seq=    87358  overlapped=    73312  saving=16.1%
+  gs        1e-6   D=     6242  (no overlap possible: the whole word acts on the system)  D_U = 3D+2H =     18788
+  gs        1e-10  D=    10444  (no overlap possible: the whole word acts on the system)  D_U = 3D+2H =     31394
+  gs        1e-20  D=    20879  (no overlap possible: the whole word acts on the system)  D_U = 3D+2H =     62699
+  gs        1e-30  D=    31272  (no overlap possible: the whole word acts on the system)  D_U = 3D+2H =     93878
+  gs        1e-40  D=    41561  (no overlap possible: the whole word acts on the system)  D_U = 3D+2H =    124745
+-- latency model PBC d=31: per method and eps: D (one rotation), system window [t_first, t_last], saving fraction of 3-rotation sequential depth
+  vas_one   1e-6   D=     2296  t_first=     41 t_last=   1845  D_U seq=     6888  overlapped=     5904  saving=14.3%
+  vas_one   1e-10  D=     2706  t_first=     41 t_last=   2173  D_U seq=     8118  overlapped=     6970  saving=14.1%
+  vas_one   1e-20  D=     3116  t_first=     41 t_last=   2501  D_U seq=     9348  overlapped=     8036  saving=14.0%
+  vas_one   1e-30  D=     3116  t_first=     41 t_last=   2501  D_U seq=     9348  overlapped=     8036  saving=14.0%
+  vas_one   1e-40  D=     3526  t_first=     41 t_last=   2829  D_U seq=    10578  overlapped=     9102  saving=14.0%
+  vas_paper 1e-6   D=     2050  t_first=    205 t_last=   1845  D_U seq=     6150  overlapped=     5330  saving=13.3%
+  vas_paper 1e-10  D=     2460  t_first=    246 t_last=   2214  D_U seq=     7380  overlapped=     6396  saving=13.3%
+  vas_paper 1e-20  D=     2870  t_first=    287 t_last=   2583  D_U seq=     8610  overlapped=     7462  saving=13.3%
+  vas_paper 1e-30  D=     2870  t_first=    287 t_last=   2583  D_U seq=     8610  overlapped=     7462  saving=13.3%
+  vas_paper 1e-40  D=     3280  t_first=    328 t_last=   2952  D_U seq=     9840  overlapped=     8528  saving=13.3%
+  four      1e-6   D=     2091  t_first=    451 t_last=   2091  D_U seq=     6273  overlapped=     5371  saving=14.4%
+  four      1e-10  D=     2501  t_first=    533 t_last=   2501  D_U seq=     7503  overlapped=     6437  saving=14.2%
+  four      1e-20  D=     2911  t_first=    615 t_last=   2911  D_U seq=     8733  overlapped=     7503  saving=14.1%
+  four      1e-30  D=     2911  t_first=    615 t_last=   2911  D_U seq=     8733  overlapped=     7503  saving=14.1%
+  four      1e-40  D=     3321  t_first=    697 t_last=   3321  D_U seq=     9963  overlapped=     8569  saving=14.0%
+  gs        1e-6   D=     2460  (no overlap possible: the whole word acts on the system)  D_U = 3D+2H =      7380
+  gs        1e-10  D=     4182  (no overlap possible: the whole word acts on the system)  D_U = 3D+2H =     12546
+  gs        1e-20  D=     8200  (no overlap possible: the whole word acts on the system)  D_U = 3D+2H =     24600
+  gs        1e-30  D=    12300  (no overlap possible: the whole word acts on the system)  D_U = 3D+2H =     36900
+  gs        1e-40  D=    16482  (no overlap possible: the whole word acts on the system)  D_U = 3D+2H =     49446

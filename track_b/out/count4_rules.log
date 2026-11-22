@@ -1,0 +1,9 @@
+12017 prefixes
+HT d=4 ('R1',) 2426738
+HT d=4 ('R1', 'HH') 1804481
+HT d=4 ('R1', 'HH', 'Hx', 'CXCX') 379601
+HT d=4 ('R1', 'ASAP') 1654725
+HT d=4 ('R1', 'HH', 'ASAP') 1201669
+HT d=4 ('R1', 'HH', 'Hx', 'CXCX', 'ASAP') 261717
+distinct channels from fully reduced circuits: 235
+time 5.70714807510376

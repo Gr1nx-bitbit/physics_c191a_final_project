@@ -1,0 +1,24 @@
+redteam paper m=68 reuse=True : T=5108 Td=40 D=513 D10=828 q=862 tofdepth=70 | std: Td=210 D=884
+redteam paper m=68 reuse=False: T=5108 Td=36 D=513 D10=828 q=862 tofdepth=70 | std: Td=210 D=884
+ours-bin paper m=68 neg: T=12596 Td=63 D=891 D10=1449 q~3901 layers=190 | std: Td=372 D=1514
+ours-bin paper m=68 xor: T=7772 Td=42 D=603 D10=945 q~1489 layers=190 | std: Td=228 D=986
+redteam one   m=68 reuse=True : T=2884 Td=43 D=522 D10=864 q=400 tofdepth=76 | std: Td=228 D=923
+redteam one   m=68 reuse=False: T=2884 Td=39 D=522 D10=864 q=400 tofdepth=76 | std: Td=228 D=923
+ours-bin one   m=68 neg: T=5380 Td=66 D=915 D10=1500 q~1412 layers=160 | std: Td=390 D=1568
+ours-bin one   m=68 xor: T=3772 Td=45 D=627 D10=996 q~608 layers=160 | std: Td=246 D=1040
+redteam paper m=168 reuse=True : T=13072 Td=45 D=576 D10=936 q=2159 tofdepth=80 | std: Td=240 D=1000
+redteam paper m=168 reuse=False: T=13072 Td=41 D=576 D10=936 q=2159 tofdepth=80 | std: Td=240 D=1000
+ours-bin paper m=168 neg: T=31396 Td=71 D=999 D10=1629 q~9701 layers=206 | std: Td=420 D=1702
+ours-bin paper m=168 xor: T=19372 Td=47 D=675 D10=1062 q~3689 layers=206 | std: Td=258 D=1108
+redteam one   m=168 reuse=True : T=7272 Td=48 D=587 D10=974 q=999 tofdepth=86 | std: Td=258 D=1041
+redteam one   m=168 reuse=False: T=7272 Td=44 D=587 D10=974 q=999 tofdepth=86 | std: Td=258 D=1041
+ours-bin one   m=168 neg: T=13380 Td=74 D=1025 D10=1682 q~3512 layers=176 | std: Td=438 D=1758
+ours-bin one   m=168 xor: T=9372 Td=50 D=701 D10=1115 q~1508 layers=176 | std: Td=276 D=1164
+redteam paper m=335 reuse=True : T=26396 Td=50 D=639 D10=1044 q=4327 tofdepth=90 | std: Td=270 D=1116
+redteam paper m=335 reuse=False: T=26396 Td=46 D=639 D10=1044 q=4327 tofdepth=90 | std: Td=270 D=1116
+ours-bin paper m=335 neg: T=62792 Td=79 D=1107 D10=1809 q~19387 layers=222 | std: Td=468 D=1890
+ours-bin paper m=335 xor: T=38744 Td=52 D=747 D10=1179 q~7363 layers=222 | std: Td=288 D=1230
+redteam one   m=335 reuse=True : T=14608 Td=53 D=652 D10=1084 q=2000 tofdepth=96 | std: Td=288 D=1159
+redteam one   m=335 reuse=False: T=14608 Td=49 D=652 D10=1084 q=2000 tofdepth=96 | std: Td=288 D=1159
+ours-bin one   m=335 neg: T=26740 Td=82 D=1135 D10=1864 q~7019 layers=192 | std: Td=486 D=1948
+ours-bin one   m=335 xor: T=18724 Td=55 D=775 D10=1234 q~3011 layers=192 | std: Td=306 D=1288

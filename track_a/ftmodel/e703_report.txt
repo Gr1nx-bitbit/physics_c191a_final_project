@@ -1,0 +1,273 @@
+===== LS tau=10 eps=1e-10: columns = time-optimal wall-clock (cycles) | Q at that point | min volume (qubit-cycles); ratios to gs_xn
+n=1
+   gs_xn            tok=      102 logical=        1 | t=     4385 (1.00x) Nf=     1 Q= 6.31e+03 (1.00x) | Vmin= 2.77e+07 (1.00x) t@V=     4385
+   vas_one_xn       tok= 1.44e+03 logical=      203 | t=    11392 (2.60x) Nf=    16 Q= 3.35e+05 (53.12x) | Vmin= 3.76e+09 (135.78x) t@V=    11733
+   pg_ripple_xn     tok=      136 logical=      105 | t=    14996 (3.42x) Nf=     2 Q= 1.18e+05 (18.71x) | Vmin= 1.77e+09 (63.99x) t@V=    14996
+   pg_dkrs_xn       tok= 1.19e+03 logical=      132 | t=     7262 (1.66x) Nf=    16 Q= 2.24e+05 (35.44x) | Vmin= 1.54e+09 (55.79x) t@V=     7784
+   kl_xn            tok=      144 logical=      108 | t=     1224 (0.28x) Nf=    23 Q= 2.13e+05 (33.75x) | Vmin= 2.08e+08 (7.51x) t@V=     1688
+   pgshared_dkrs    tok= 1.19e+03 logical=      132 | t=     7262 (1.66x) Nf=    16 Q= 2.24e+05 (35.44x) | Vmin= 1.54e+09 (55.79x) t@V=     7784
+   pgshared_ripple  tok=      136 logical=      105 | t=    14996 (3.42x) Nf=     2 Q= 1.18e+05 (18.71x) | Vmin= 1.77e+09 (63.99x) t@V=    14996
+   popcount         tok=      100 logical=        1 | t=     4306 (0.98x) Nf=     1 Q= 6.31e+03 (1.00x) | Vmin= 2.72e+07 (0.98x) t@V=     4306
+   popcount_union   tok=      100 logical=        1 | t=     4306 (0.98x) Nf=     1 Q= 6.31e+03 (1.00x) | Vmin= 2.72e+07 (0.98x) t@V=     4306
+n=3
+   gs_xn            tok=      306 logical=        3 | t=     4385 (1.00x) Nf=     3 Q= 1.75e+04 (1.00x) | Vmin= 7.67e+07 (1.00x) t@V=     4385
+   vas_one_xn       tok= 4.33e+03 logical=      609 | t=    13053 (2.98x) Nf=    33 Q= 1.14e+06 (65.20x) | Vmin= 1.49e+10 (194.08x) t@V=    13053
+   pg_ripple_xn     tok=      408 logical=      315 | t=    16968 (3.87x) Nf=     5 Q= 4.21e+05 (24.06x) | Vmin= 7.14e+09 (93.10x) t@V=    16968
+   pg_dkrs_xn       tok= 3.58e+03 logical=      396 | t=     7262 (1.66x) Nf=    48 Q= 6.52e+05 (37.25x) | Vmin= 4.48e+09 (58.41x) t@V=     7784
+   kl_xn            tok=      432 logical=      324 | t=     1449 (0.33x) Nf=    48 Q= 6.18e+05 (35.32x) | Vmin=  8.1e+08 (10.56x) t@V=     1833
+   pgshared_dkrs    tok= 2.52e+03 logical=      300 | t=    16344 (3.73x) Nf=    16 Q= 4.87e+05 (27.82x) | Vmin= 7.95e+09 (103.70x) t@V=    16344
+   pgshared_ripple  tok=      408 logical=      246 | t=    33869 (7.72x) Nf=     6 Q= 3.42e+05 (19.56x) | Vmin= 1.15e+10 (149.47x) t@V=    34550
+   popcount         tok=      202 logical=        4 | t=     5396 (1.23x) Nf=     2 Q=  1.5e+04 (0.86x) | Vmin= 8.09e+07 (1.05x) t@V=     5396
+   popcount_union   tok=      198 logical=        4 | t=     5356 (1.22x) Nf=     2 Q= 1.46e+04 (0.84x) | Vmin= 7.84e+07 (1.02x) t@V=     5356
+n=10
+   gs_xn            tok= 1.02e+03 logical=       10 | t=     4972 (1.00x) Nf=    10 Q= 5.97e+04 (1.00x) | Vmin= 2.86e+08 (1.00x) t@V=     6245
+   vas_one_xn       tok= 1.44e+04 logical= 2.03e+03 | t=    13053 (2.63x) Nf=   110 Q= 3.74e+06 (62.60x) | Vmin= 4.88e+10 (170.39x) t@V=    13053
+   pg_ripple_xn     tok= 1.36e+03 logical= 1.05e+03 | t=    17139 (3.45x) Nf=    14 Q= 1.34e+06 (22.50x) | Vmin=  2.3e+10 (80.41x) t@V=    17139
+   pg_dkrs_xn       tok= 1.19e+04 logical= 1.32e+03 | t=     8029 (1.61x) Nf=   160 Q= 2.62e+06 (43.87x) | Vmin= 1.91e+10 (66.60x) t@V=     8521
+   kl_xn            tok= 1.44e+03 logical= 1.08e+03 | t=     1449 (0.29x) Nf=   160 Q= 2.02e+06 (33.88x) | Vmin= 2.64e+09 (9.20x) t@V=     1833
+   pgshared_dkrs    tok= 3.44e+03 logical=      783 | t=    19234 (3.87x) Nf=    23 Q= 1.09e+06 (18.20x) | Vmin= 2.09e+10 (73.01x) t@V=    19234
+   pgshared_ripple  tok= 1.33e+03 logical=      729 | t=    35191 (7.08x) Nf=    16 Q= 9.75e+05 (16.33x) | Vmin= 3.43e+10 (119.80x) t@V=    35191
+   popcount         tok=      430 logical=       18 | t=     6910 (1.39x) Nf=     3 Q= 4.66e+04 (0.78x) | Vmin= 2.49e+08 (0.87x) t@V=     6844
+   popcount_union   tok=      420 logical=       18 | t=     6737 (1.35x) Nf=     3 Q= 4.56e+04 (0.76x) | Vmin= 2.44e+08 (0.85x) t@V=     6696
+n=30
+   gs_xn            tok= 3.06e+03 logical=       30 | t=     4972 (1.00x) Nf=    30 Q= 1.75e+05 (1.00x) | Vmin= 8.32e+08 (1.00x) t@V=     6245
+   vas_one_xn       tok= 4.33e+04 logical= 6.09e+03 | t=    14384 (2.89x) Nf=   330 Q= 1.35e+07 (77.06x) | Vmin= 1.94e+11 (232.90x) t@V=    14384
+   pg_ripple_xn     tok= 4.08e+03 logical= 3.15e+03 | t=    18941 (3.81x) Nf=    42 Q=  4.9e+06 (28.05x) | Vmin= 9.27e+10 (111.46x) t@V=    18600
+   pg_dkrs_xn       tok= 3.58e+04 logical= 3.96e+03 | t=     8029 (1.61x) Nf=   480 Q= 7.78e+06 (44.53x) | Vmin= 5.66e+10 (68.01x) t@V=     8521
+   kl_xn            tok= 4.32e+03 logical= 3.24e+03 | t=     1594 (0.32x) Nf=   480 Q= 7.37e+06 (42.20x) | Vmin= 1.05e+10 (12.59x) t@V=     1978
+   pgshared_dkrs    tok= 6.09e+03 logical= 2.17e+03 | t=    23396 (4.71x) Nf=    64 Q= 3.58e+06 (20.51x) | Vmin= 8.36e+10 (100.46x) t@V=    24051
+   pgshared_ripple  tok= 3.98e+03 logical= 2.11e+03 | t=    40656 (8.18x) Nf=    45 Q=  3.4e+06 (19.43x) | Vmin= 1.38e+11 (166.00x) t@V=    40656
+   popcount         tok=      600 logical=       56 | t=     9932 (2.00x) Nf=     4 Q=  8.1e+04 (0.46x) | Vmin= 8.05e+08 (0.97x) t@V=     9932
+   popcount_union   tok=      574 logical=       56 | t=     9587 (1.93x) Nf=     4 Q=  8.1e+04 (0.46x) | Vmin= 7.77e+08 (0.93x) t@V=     9587
+n=100
+   gs_xn            tok= 1.02e+04 logical=      100 | t=     5580 (1.00x) Nf=   100 Q= 5.66e+05 (1.00x) | Vmin= 2.95e+09 (1.00x) t@V=     6259
+   vas_one_xn       tok= 1.44e+05 logical= 2.03e+04 | t=    14384 (2.58x) Nf=  1100 Q= 4.47e+07 (78.96x) | Vmin= 6.42e+11 (217.43x) t@V=    14384
+   pg_ripple_xn     tok= 1.36e+04 logical= 1.05e+04 | t=    18941 (3.39x) Nf=   140 Q= 1.62e+07 (28.58x) | Vmin= 3.06e+11 (103.52x) t@V=    18600
+   pg_dkrs_xn       tok= 1.19e+05 logical= 1.32e+04 | t=     9265 (1.66x) Nf=  1100 Q= 2.63e+07 (46.56x) | Vmin= 2.44e+11 (82.58x) t@V=     9265
+   kl_xn            tok= 1.44e+04 logical= 1.08e+04 | t=     1594 (0.29x) Nf=  1600 Q= 2.44e+07 (43.22x) | Vmin= 3.46e+10 (11.72x) t@V=     1978
+   pgshared_dkrs    tok= 1.53e+04 logical=    7e+03 | t=    25640 (4.60x) Nf=   180 Q= 1.12e+07 (19.87x) | Vmin= 2.88e+11 (97.54x) t@V=    25640
+   pgshared_ripple  tok= 1.32e+04 logical= 6.94e+03 | t=    41239 (7.39x) Nf=   180 Q= 1.12e+07 (19.73x) | Vmin= 4.59e+11 (155.40x) t@V=    42188
+   popcount         tok= 1.08e+03 logical=      197 | t=    13376 (2.40x) Nf=    11 Q= 2.52e+05 (0.44x) | Vmin= 3.21e+09 (1.09x) t@V=    14164
+   popcount_union   tok= 1.01e+03 logical=      197 | t=    12886 (2.31x) Nf=    11 Q= 2.52e+05 (0.44x) | Vmin=  3.1e+09 (1.05x) t@V=    13674
+n=300
+   gs_xn            tok= 3.06e+04 logical=      300 | t=     5580 (1.00x) Nf=   300 Q= 1.68e+06 (1.00x) | Vmin= 8.75e+09 (1.00x) t@V=     6259
+   vas_one_xn       tok= 4.33e+05 logical= 6.09e+04 | t=    15662 (2.81x) Nf=  6900 Q= 3.54e+08 (211.06x) | Vmin= 4.15e+12 (474.09x) t@V=    17838
+   pg_ripple_xn     tok= 4.08e+04 logical= 3.15e+04 | t=    20743 (3.72x) Nf=   420 Q= 5.85e+07 (34.84x) | Vmin= 1.21e+12 (138.31x) t@V=    20402
+   pg_dkrs_xn       tok= 3.58e+05 logical= 3.96e+04 | t=     9136 (1.64x) Nf=  6900 Q= 2.76e+08 (164.51x) | Vmin= 1.96e+12 (224.33x) t@V=    13686
+   kl_xn            tok= 4.32e+04 logical= 3.24e+04 | t=     1778 (0.32x) Nf=  4800 Q= 8.58e+07 (51.11x) | Vmin= 1.37e+11 (15.60x) t@V=     2123
+   pgshared_dkrs    tok= 4.17e+04 logical= 2.08e+04 | t=    30035 (5.38x) Nf=   512 Q= 3.99e+07 (23.75x) | Vmin=  1.2e+12 (136.87x) t@V=    30035
+   pgshared_ripple  tok= 3.96e+04 logical= 2.07e+04 | t=    47827 (8.57x) Nf=   360 Q= 3.89e+07 (23.20x) | Vmin= 1.86e+12 (212.85x) t@V=    47827
+   popcount         tok= 2.08e+03 logical=      596 | t=    19993 (3.58x) Nf=    23 Q= 8.57e+05 (0.51x) | Vmin= 1.68e+10 (1.92x) t@V=    20632
+   popcount_union   tok= 1.94e+03 logical=      596 | t=    18793 (3.37x) Nf=    23 Q= 8.57e+05 (0.51x) | Vmin= 1.58e+10 (1.81x) t@V=    19432
+n=1000
+   gs_xn            tok= 1.02e+05 logical=    1e+03 | t=     6302 (1.00x) Nf=   700 Q= 5.02e+06 (1.00x) | Vmin= 3.16e+10 (1.00x) t@V=     6302
+   vas_one_xn       tok= 1.44e+06 logical= 2.03e+05 | t=    15662 (2.49x) Nf= 23000 Q= 1.18e+09 (235.03x) | Vmin= 1.38e+13 (436.43x) t@V=    17838
+   pg_ripple_xn     tok= 1.36e+05 logical= 1.05e+05 | t=    20743 (3.29x) Nf=  1400 Q= 1.94e+08 (38.69x) | Vmin= 4.02e+12 (127.05x) t@V=    20402
+   pg_dkrs_xn       tok= 1.19e+06 logical= 1.32e+05 | t=     9904 (1.57x) Nf= 23000 Q= 9.87e+08 (196.69x) | Vmin=  7.4e+12 (233.93x) t@V=    14022
+   kl_xn            tok= 1.44e+05 logical= 1.08e+05 | t=     1778 (0.28x) Nf= 16000 Q= 2.85e+08 (56.85x) | Vmin= 4.54e+11 (14.34x) t@V=     2123
+   pgshared_dkrs    tok= 1.34e+05 logical= 6.91e+04 | t=    32107 (5.09x) Nf=  2048 Q= 1.34e+08 (26.66x) | Vmin=  4.3e+12 (135.80x) t@V=    32107
+   pgshared_ripple  tok= 1.32e+05 logical= 6.91e+04 | t=    47661 (7.56x) Nf=  2048 Q= 1.34e+08 (26.64x) | Vmin= 6.37e+12 (201.44x) t@V=    47661
+   popcount         tok= 4.97e+03 logical= 1.99e+03 | t=    28638 (4.54x) Nf=    64 Q= 3.35e+06 (0.67x) | Vmin= 9.47e+10 (2.99x) t@V=    29374
+   popcount_union   tok= 4.78e+03 logical= 1.99e+03 | t=    27318 (4.33x) Nf=    64 Q= 3.35e+06 (0.67x) | Vmin= 9.05e+10 (2.86x) t@V=    28054
+n=3000
+   gs_xn            tok= 3.06e+05 logical=    3e+03 | t=     6796 (1.00x) Nf=  4200 Q= 1.36e+08 (1.00x) | Vmin=  8.3e+11 (1.00x) t@V=     8409
+   vas_one_xn       tok= 4.33e+06 logical= 6.09e+05 | t=    17430 (2.56x) Nf= 48000 Q=  3.2e+09 (23.60x) | Vmin=    5e+13 (60.18x) t@V=    19126
+   pg_ripple_xn     tok= 4.08e+05 logical= 3.15e+05 | t=    22922 (3.37x) Nf=  6000 Q= 8.56e+08 (6.31x) | Vmin= 1.87e+13 (22.54x) t@V=    24407
+   pg_dkrs_xn       tok= 3.58e+06 logical= 3.96e+05 | t=     9904 (1.46x) Nf= 69000 Q= 2.96e+09 (21.85x) | Vmin= 2.22e+13 (26.73x) t@V=    14022
+   kl_xn            tok= 4.32e+05 logical= 3.24e+05 | t=     2038 (0.30x) Nf= 69000 Q= 2.87e+09 (21.20x) | Vmin= 3.89e+12 (4.69x) t@V=     2946
+   pgshared_dkrs    tok= 4.02e+05 logical= 2.07e+05 | t=    35033 (5.16x) Nf=  1172 Q= 4.03e+08 (2.97x) | Vmin= 1.41e+13 (17.00x) t@V=    35033 *extrap
+   pgshared_ripple  tok= 3.96e+05 logical= 2.07e+05 | t=    50889 (7.49x) Nf=   837 Q= 3.92e+08 (2.89x) | Vmin=    2e+13 (24.05x) t@V=    50889 *extrap
+   popcount         tok= 1.32e+04 logical= 5.99e+03 | t=    35799 (5.27x) Nf=   180 Q= 9.86e+06 (0.07x) | Vmin= 3.48e+11 (0.42x) t@V=    36578
+   popcount_union   tok= 1.29e+04 logical= 5.99e+03 | t=    33790 (4.97x) Nf=   180 Q= 9.86e+06 (0.07x) | Vmin= 3.29e+11 (0.40x) t@V=    34569
+n=10000
+   gs_xn            tok= 1.02e+06 logical=    1e+04 | t=     6796 (1.00x) Nf= 14000 Q= 4.52e+08 (1.00x) | Vmin= 2.77e+12 (1.00x) t@V=     8409
+   vas_one_xn       tok= 1.44e+07 logical= 2.03e+06 | t=    17430 (2.56x) Nf=160000 Q= 1.07e+10 (23.60x) | Vmin= 1.66e+14 (60.19x) t@V=    19126
+   pg_ripple_xn     tok= 1.36e+06 logical= 1.05e+06 | t=    22922 (3.37x) Nf= 20000 Q= 2.85e+09 (6.31x) | Vmin= 6.23e+13 (22.53x) t@V=    24407
+   pg_dkrs_xn       tok= 1.19e+07 logical= 1.32e+06 | t=    10670 (1.57x) Nf=230000 Q= 1.04e+10 (23.09x) | Vmin= 8.43e+13 (30.48x) t@V=    12360
+   kl_xn            tok= 1.44e+06 logical= 1.08e+06 | t=     2038 (0.30x) Nf=230000 Q= 9.58e+09 (21.20x) | Vmin=  1.3e+13 (4.69x) t@V=     2946
+   pgshared_dkrs    tok= 1.34e+06 logical= 6.91e+05 | t=    38608 (5.68x) Nf=  3215 Q= 1.32e+09 (2.92x) | Vmin=  5.1e+13 (18.43x) t@V=    38608 *extrap
+   pgshared_ripple  tok= 1.32e+06 logical= 6.91e+05 | t=    54413 (8.01x) Nf=  2296 Q= 1.29e+09 (2.86x) | Vmin= 7.02e+13 (25.39x) t@V=    54413 *extrap
+   popcount         tok= 4.14e+04 logical=    2e+04 | t=    48523 (7.14x) Nf=   512 Q= 3.86e+07 (0.09x) | Vmin= 1.86e+12 (0.67x) t@V=    49510
+   popcount_union   tok=  4.1e+04 logical=    2e+04 | t=    46353 (6.82x) Nf=   512 Q= 3.86e+07 (0.09x) | Vmin= 1.78e+12 (0.64x) t@V=    47340
+===== PBC tau=10 eps=1e-10: columns = time-optimal wall-clock (cycles) | Q at that point | min volume (qubit-cycles); ratios to gs_xn
+n=1
+   gs_xn            tok=      102 logical=        1 | t=     2172 (1.00x) Nf=     2 Q= 1.09e+04 (1.00x) | Vmin= 2.37e+07 (1.00x) t@V=     2172
+   vas_one_xn       tok= 1.44e+03 logical=      203 | t=     1557 (0.72x) Nf=   128 Q= 7.74e+05 (70.78x) | Vmin= 7.32e+08 (30.80x) t@V=     2127
+   pg_ripple_xn     tok=      136 logical=      105 | t=     1626 (0.75x) Nf=    16 Q= 1.55e+05 (14.18x) | Vmin= 1.98e+08 (8.35x) t@V=     1816
+   pg_dkrs_xn       tok= 1.19e+03 logical=      132 | t=     1373 (0.63x) Nf=   128 Q= 6.92e+05 (63.30x) | Vmin= 5.32e+08 (22.39x) t@V=     1876
+   kl_xn            tok=      144 logical=      108 | t=       42 (0.02x) Nf=   180 Q= 8.91e+05 (81.52x) | Vmin= 3.74e+07 (1.58x) t@V=       42
+   pgshared_dkrs    tok= 1.19e+03 logical=      132 | t=     1373 (0.63x) Nf=   128 Q= 6.92e+05 (63.30x) | Vmin= 5.32e+08 (22.39x) t@V=     1876
+   pgshared_ripple  tok=      136 logical=      105 | t=     1626 (0.75x) Nf=    16 Q= 1.55e+05 (14.18x) | Vmin= 1.98e+08 (8.35x) t@V=     1816
+   popcount         tok=      100 logical=        1 | t=     2129 (0.98x) Nf=     2 Q= 1.09e+04 (1.00x) | Vmin= 2.33e+07 (0.98x) t@V=     2129
+   popcount_union   tok=      100 logical=        1 | t=     2129 (0.98x) Nf=     2 Q= 1.09e+04 (1.00x) | Vmin= 2.33e+07 (0.98x) t@V=     2129
+n=3
+   gs_xn            tok=      306 logical=        3 | t=     2172 (1.00x) Nf=     6 Q= 3.14e+04 (1.00x) | Vmin= 6.81e+07 (1.00x) t@V=     2172
+   vas_one_xn       tok= 4.33e+03 logical=      609 | t=     1685 (0.78x) Nf=   384 Q= 2.48e+06 (79.05x) | Vmin= 2.68e+09 (39.30x) t@V=     2149
+   pg_ripple_xn     tok=      408 logical=      315 | t=     1760 (0.81x) Nf=    48 Q= 5.29e+05 (16.86x) | Vmin= 7.71e+08 (11.33x) t@V=     1973
+   pg_dkrs_xn       tok= 3.58e+03 logical=      396 | t=     1485 (0.68x) Nf=   384 Q= 2.16e+06 (68.79x) | Vmin= 1.88e+09 (27.59x) t@V=     2439
+   kl_xn            tok=      432 logical=      324 | t=       42 (0.02x) Nf=   540 Q= 2.66e+06 (84.98x) | Vmin= 1.12e+08 (1.64x) t@V=       42
+   pgshared_dkrs    tok= 2.52e+03 logical=      300 | t=     3028 (1.39x) Nf=   128 Q= 9.05e+05 (28.85x) | Vmin= 2.03e+09 (29.85x) t@V=     3379
+   pgshared_ripple  tok=      408 logical=      246 | t=     3570 (1.64x) Nf=    45 Q=  4.5e+05 (14.35x) | Vmin= 1.25e+09 (18.30x) t@V=     4184
+   popcount         tok=      202 logical=        4 | t=     2193 (1.01x) Nf=     4 Q= 2.26e+04 (0.72x) | Vmin= 4.95e+07 (0.73x) t@V=     2193
+   popcount_union   tok=      198 logical=        4 | t=     2150 (0.99x) Nf=     4 Q= 2.26e+04 (0.72x) | Vmin= 4.86e+07 (0.71x) t@V=     2150
+n=10
+   gs_xn            tok= 1.02e+03 logical=       10 | t=     2346 (1.00x) Nf=    20 Q= 1.03e+05 (1.00x) | Vmin= 2.41e+08 (1.00x) t@V=     2346
+   vas_one_xn       tok= 1.44e+04 logical= 2.03e+03 | t=     1685 (0.72x) Nf=  1280 Q= 8.21e+06 (80.09x) | Vmin= 8.82e+09 (36.65x) t@V=     2149
+   pg_ripple_xn     tok= 1.36e+03 logical= 1.05e+03 | t=     1760 (0.75x) Nf=   160 Q= 1.73e+06 (16.83x) | Vmin= 2.49e+09 (10.36x) t@V=     1973
+   pg_dkrs_xn       tok= 1.19e+04 logical= 1.32e+03 | t=     1485 (0.63x) Nf=  1280 Q= 7.15e+06 (69.71x) | Vmin= 6.16e+09 (25.62x) t@V=     2439
+   kl_xn            tok= 1.44e+03 logical= 1.08e+03 | t=       46 (0.02x) Nf=  1800 Q= 9.08e+06 (88.53x) | Vmin= 4.18e+08 (1.74x) t@V=       46
+   pgshared_dkrs    tok= 3.44e+03 logical=      783 | t=     3253 (1.39x) Nf=   256 Q= 1.92e+06 (18.76x) | Vmin= 4.38e+09 (18.19x) t@V=     3930
+   pgshared_ripple  tok= 1.33e+03 logical=      729 | t=     3638 (1.55x) Nf=   180 Q= 1.52e+06 (14.85x) | Vmin= 4.08e+09 (16.97x) t@V=     4440
+   popcount         tok=      430 logical=       18 | t=     2612 (1.11x) Nf=     8 Q= 5.39e+04 (0.53x) | Vmin= 1.41e+08 (0.58x) t@V=     2612
+   popcount_union   tok=      420 logical=       18 | t=     2543 (1.08x) Nf=     8 Q= 5.39e+04 (0.53x) | Vmin= 1.37e+08 (0.57x) t@V=     2543
+n=30
+   gs_xn            tok= 3.06e+03 logical=       30 | t=     2346 (1.00x) Nf=    60 Q= 3.03e+05 (1.00x) | Vmin= 7.11e+08 (1.00x) t@V=     2346
+   vas_one_xn       tok= 4.33e+04 logical= 6.09e+03 | t=     1813 (0.77x) Nf=  3840 Q= 2.65e+07 (87.41x) | Vmin= 3.27e+10 (45.90x) t@V=     2171
+   pg_ripple_xn     tok= 4.08e+03 logical= 3.15e+03 | t=     1894 (0.81x) Nf=   480 Q= 5.95e+06 (19.63x) | Vmin= 9.65e+09 (13.57x) t@V=     2107
+   pg_dkrs_xn       tok= 3.58e+04 logical= 3.96e+03 | t=     1640 (0.70x) Nf=  2700 Q= 1.72e+07 (56.63x) | Vmin= 2.15e+10 (30.23x) t@V=     1830
+   kl_xn            tok= 4.32e+03 logical= 3.24e+03 | t=       46 (0.02x) Nf=  5400 Q= 2.72e+07 (89.68x) | Vmin= 1.25e+09 (1.76x) t@V=       46
+   pgshared_dkrs    tok= 6.09e+03 logical= 2.17e+03 | t=     3680 (1.57x) Nf=   720 Q= 5.91e+06 (19.48x) | Vmin= 1.51e+10 (21.17x) t@V=     4281
+   pgshared_ripple  tok= 3.98e+03 logical= 2.11e+03 | t=     4020 (1.71x) Nf=   512 Q= 4.88e+06 (16.11x) | Vmin= 1.56e+10 (21.97x) t@V=     4907
+   popcount         tok=      600 logical=       56 | t=     2750 (1.17x) Nf=    23 Q= 1.52e+05 (0.50x) | Vmin= 2.93e+08 (0.41x) t@V=     3432
+   popcount_union   tok=      574 logical=       56 | t=     2612 (1.11x) Nf=    23 Q= 1.52e+05 (0.50x) | Vmin=  2.8e+08 (0.39x) t@V=     3278
+n=100
+   gs_xn            tok= 1.02e+04 logical=      100 | t=     2550 (1.00x) Nf=   200 Q= 1.03e+06 (1.00x) | Vmin= 2.48e+09 (1.00x) t@V=     3117
+   vas_one_xn       tok= 1.44e+05 logical= 2.03e+04 | t=     1997 (0.78x) Nf=  9000 Q= 8.06e+07 (78.41x) | Vmin= 1.33e+11 (53.74x) t@V=     2296
+   pg_ripple_xn     tok= 1.36e+04 logical= 1.05e+04 | t=     1894 (0.74x) Nf=  1600 Q= 1.97e+07 (19.17x) | Vmin= 3.19e+10 (12.86x) t@V=     2107
+   pg_dkrs_xn       tok= 1.19e+05 logical= 1.32e+04 | t=     1640 (0.64x) Nf=  9000 Q= 5.71e+07 (55.56x) | Vmin= 7.14e+10 (28.80x) t@V=     1830
+   kl_xn            tok= 1.44e+04 logical= 1.08e+04 | t=       50 (0.02x) Nf= 18000 Q=  9.3e+07 (90.52x) | Vmin= 4.65e+09 (1.88x) t@V=       50
+   pgshared_dkrs    tok= 1.53e+04 logical=    7e+03 | t=     3869 (1.52x) Nf=  2048 Q= 1.77e+07 (17.21x) | Vmin= 5.02e+10 (20.26x) t@V=     4613
+   pgshared_ripple  tok= 1.32e+04 logical= 6.94e+03 | t=     4047 (1.59x) Nf=  2048 Q= 1.76e+07 (17.15x) | Vmin= 5.17e+10 (20.85x) t@V=     4775
+   popcount         tok= 1.08e+03 logical=      197 | t=     3370 (1.32x) Nf=    64 Q= 4.91e+05 (0.48x) | Vmin= 1.11e+09 (0.45x) t@V=     4012
+   popcount_union   tok= 1.01e+03 logical=      197 | t=     3120 (1.22x) Nf=    64 Q= 4.91e+05 (0.48x) | Vmin= 1.04e+09 (0.42x) t@V=     3762
+n=300
+   gs_xn            tok= 3.06e+04 logical=      300 | t=     2550 (1.00x) Nf=   600 Q= 3.06e+06 (1.00x) | Vmin= 7.38e+09 (1.00x) t@V=     3117
+   vas_one_xn       tok= 4.33e+05 logical= 6.09e+04 | t=     1992 (0.78x) Nf= 54000 Q= 1.76e+09 (574.99x) | Vmin= 1.55e+12 (209.40x) t@V=     2901
+   pg_ripple_xn     tok= 4.08e+04 logical= 3.15e+04 | t=     2028 (0.80x) Nf=  4800 Q=  6.8e+07 (22.20x) | Vmin= 1.21e+11 (16.41x) t@V=     2127
+   pg_dkrs_xn       tok= 3.58e+05 logical= 3.96e+04 | t=     1736 (0.68x) Nf= 54000 Q= 1.72e+09 (559.76x) | Vmin= 1.19e+12 (160.64x) t@V=     3254
+   kl_xn            tok= 4.32e+04 logical= 3.24e+04 | t=       50 (0.02x) Nf= 54000 Q= 2.79e+08 (91.00x) | Vmin= 1.39e+10 (1.89x) t@V=       50
+   pgshared_dkrs    tok= 4.17e+04 logical= 2.08e+04 | t=     4372 (1.71x) Nf=  4096 Q=  5.2e+07 (16.96x) | Vmin= 1.96e+11 (26.50x) t@V=     4740
+   pgshared_ripple  tok= 3.96e+04 logical= 2.07e+04 | t=     4546 (1.78x) Nf=  4096 Q= 5.19e+07 (16.93x) | Vmin= 2.02e+11 (27.42x) t@V=     4914
+   popcount         tok= 2.08e+03 logical=      596 | t=     3863 (1.51x) Nf=   180 Q=  1.4e+06 (0.46x) | Vmin= 3.64e+09 (0.49x) t@V=     4981
+   popcount_union   tok= 1.94e+03 logical=      596 | t=     3413 (1.34x) Nf=   180 Q=  1.4e+06 (0.46x) | Vmin= 3.29e+09 (0.45x) t@V=     4130
+n=1000
+   gs_xn            tok= 1.02e+05 logical=    1e+03 | t=     2754 (1.00x) Nf=  2000 Q= 1.04e+07 (1.00x) | Vmin= 2.58e+10 (1.00x) t@V=     3121
+   vas_one_xn       tok= 1.44e+06 logical= 2.03e+05 | t=     2118 (0.77x) Nf=180000 Q= 5.95e+09 (569.42x) | Vmin= 5.46e+12 (211.81x) t@V=     2919
+   pg_ripple_xn     tok= 1.36e+05 logical= 1.05e+05 | t=     2028 (0.74x) Nf= 16000 Q= 2.26e+08 (21.65x) | Vmin= 4.03e+11 (15.62x) t@V=     2127
+   pg_dkrs_xn       tok= 1.19e+06 logical= 1.32e+05 | t=     1736 (0.63x) Nf=180000 Q= 5.72e+09 (547.19x) | Vmin= 3.95e+12 (153.33x) t@V=     3254
+   kl_xn            tok= 1.44e+05 logical= 1.08e+05 | t=       54 (0.02x) Nf=180000 Q= 9.57e+08 (91.59x) | Vmin= 5.17e+10 (2.01x) t@V=       54
+   pgshared_dkrs    tok= 1.34e+05 logical= 6.91e+04 | t=     5468 (1.99x) Nf=  4096 Q= 1.22e+08 (11.70x) | Vmin= 6.68e+11 (25.93x) t@V=     5468
+   pgshared_ripple  tok= 1.32e+05 logical= 6.91e+04 | t=     5497 (2.00x) Nf=  4096 Q= 1.22e+08 (11.69x) | Vmin= 6.71e+11 (26.06x) t@V=     5497
+   popcount         tok= 4.97e+03 logical= 1.99e+03 | t=     4711 (1.71x) Nf=   512 Q= 4.74e+06 (0.45x) | Vmin= 1.69e+10 (0.66x) t@V=     5567
+   popcount_union   tok= 4.78e+03 logical= 1.99e+03 | t=     4171 (1.51x) Nf=   512 Q= 4.74e+06 (0.45x) | Vmin= 1.53e+10 (0.59x) t@V=     5027
+n=3000
+   gs_xn            tok= 3.06e+05 logical=    3e+03 | t=     2754 (1.00x) Nf= 12000 Q= 3.72e+08 (1.00x) | Vmin= 7.85e+11 (1.00x) t@V=     4179
+   vas_one_xn       tok= 4.33e+06 logical= 6.09e+05 | t=     2118 (0.77x) Nf=540000 Q= 1.78e+10 (47.98x) | Vmin= 1.64e+13 (20.86x) t@V=     2919
+   pg_ripple_xn     tok= 4.08e+05 logical= 3.15e+05 | t=     2160 (0.78x) Nf= 69000 Q= 2.68e+09 (7.19x) | Vmin= 3.22e+12 (4.10x) t@V=     2479
+   pg_dkrs_xn       tok= 3.58e+06 logical= 3.96e+05 | t=     1850 (0.67x) Nf=540000 Q= 1.73e+10 (46.45x) | Vmin= 1.25e+13 (15.97x) t@V=     3302
+   kl_xn            tok= 4.32e+05 logical= 3.24e+05 | t=       58 (0.02x) Nf=540000 Q=  1.7e+10 (45.83x) | Vmin= 9.89e+11 (1.26x) t@V=       58
+   pgshared_dkrs    tok= 4.02e+05 logical= 2.07e+05 | t=     4685 (1.70x) Nf=  8820 Q= 5.71e+08 (1.54x) | Vmin= 2.57e+12 (3.27x) t@V=     5198 *extrap
+   pgshared_ripple  tok= 3.96e+05 logical= 2.07e+05 | t=     4656 (1.69x) Nf=  8820 Q= 5.71e+08 (1.53x) | Vmin= 2.52e+12 (3.22x) t@V=     5115 *extrap
+   popcount         tok= 1.32e+04 logical= 5.99e+03 | t=     5246 (1.91x) Nf=  2048 Q= 1.65e+07 (0.04x) | Vmin= 5.59e+10 (0.07x) t@V=     6262
+   popcount_union   tok= 1.29e+04 logical= 5.99e+03 | t=     4490 (1.63x) Nf=  2048 Q= 1.65e+07 (0.04x) | Vmin= 4.91e+10 (0.06x) t@V=     5506
+n=10000
+   gs_xn            tok= 1.02e+06 logical=    1e+04 | t=     3028 (1.00x) Nf= 28000 Q= 8.81e+08 (1.00x) | Vmin= 2.63e+12 (1.00x) t@V=     4183
+   vas_one_xn       tok= 1.44e+07 logical= 2.03e+06 | t=     2277 (0.75x) Nf=1280000 Q= 4.49e+10 (50.96x) | Vmin= 5.86e+13 (22.29x) t@V=     2937
+   pg_ripple_xn     tok= 1.36e+06 logical= 1.05e+06 | t=     2160 (0.71x) Nf=230000 Q= 8.92e+09 (10.11x) | Vmin= 1.07e+13 (4.08x) t@V=     2479
+   pg_dkrs_xn       tok= 1.19e+07 logical= 1.32e+06 | t=     1850 (0.61x) Nf=1800000 Q= 5.76e+10 (65.34x) | Vmin= 4.18e+13 (15.88x) t@V=     3302
+   kl_xn            tok= 1.44e+06 logical= 1.08e+06 | t=       58 (0.02x) Nf=1800000 Q= 5.68e+10 (64.46x) | Vmin=  3.3e+12 (1.25x) t@V=       58
+   pgshared_dkrs    tok= 1.34e+06 logical= 6.91e+05 | t=     5009 (1.65x) Nf= 24202 Q= 1.74e+09 (1.98x) | Vmin= 8.73e+12 (3.32x) t@V=     5009 *extrap
+   pgshared_ripple  tok= 1.32e+06 logical= 6.91e+05 | t=     4896 (1.62x) Nf= 24202 Q= 1.74e+09 (1.98x) | Vmin= 8.53e+12 (3.24x) t@V=     4896 *extrap
+   popcount         tok= 4.14e+04 logical=    2e+04 | t=     6460 (2.13x) Nf=  4096 Q= 5.07e+07 (0.06x) | Vmin= 2.63e+11 (0.10x) t@V=     7608
+   popcount_union   tok=  4.1e+04 logical=    2e+04 | t=     5648 (1.87x) Nf=  4096 Q= 5.07e+07 (0.06x) | Vmin= 2.35e+11 (0.09x) t@V=     6796
+===== NA tau=10 eps=1e-10: columns = time-optimal wall-clock (cycles) | Q at that point | min volume (qubit-cycles); ratios to gs_xn
+n=1
+   gs_xn            tok=      102 logical=        1 | t=     1449 (1.00x) Nf=     3 Q= 1.56e+04 (1.00x) | Vmin= 2.25e+07 (1.00x) t@V=     1449
+   vas_one_xn       tok= 1.44e+03 logical=      203 | t=     1460 (1.01x) Nf=   128 Q= 7.77e+05 (49.95x) | Vmin= 7.02e+08 (31.14x) t@V=     1663
+   pg_ripple_xn     tok=      136 logical=      105 | t=     1734 (1.20x) Nf=    16 Q= 1.55e+05 (9.97x) | Vmin= 2.07e+08 (9.20x) t@V=     1905
+   pg_dkrs_xn       tok= 1.19e+03 logical=      132 | t=     1103 (0.76x) Nf=   128 Q= 6.97e+05 (44.84x) | Vmin= 4.67e+08 (20.74x) t@V=     1752
+   kl_xn            tok=      144 logical=      108 | t=      114 (0.08x) Nf=   180 Q= 8.91e+05 (57.31x) | Vmin=  5.5e+07 (2.44x) t@V=      265
+   pgshared_dkrs    tok= 1.19e+03 logical=      132 | t=     1103 (0.76x) Nf=   128 Q= 6.97e+05 (44.84x) | Vmin= 4.67e+08 (20.74x) t@V=     1752
+   pgshared_ripple  tok=      136 logical=      105 | t=     1734 (1.20x) Nf=    16 Q= 1.55e+05 (9.97x) | Vmin= 2.07e+08 (9.20x) t@V=     1905
+   popcount         tok=      100 logical=        1 | t=     1419 (0.98x) Nf=     3 Q= 1.56e+04 (1.00x) | Vmin= 2.21e+07 (0.98x) t@V=     1419
+   popcount_union   tok=      100 logical=        1 | t=     1419 (0.98x) Nf=     3 Q= 1.56e+04 (1.00x) | Vmin= 2.21e+07 (0.98x) t@V=     1419
+n=3
+   gs_xn            tok=      306 logical=        3 | t=     1449 (1.00x) Nf=     9 Q= 4.52e+04 (1.00x) | Vmin= 6.55e+07 (1.00x) t@V=     1449
+   vas_one_xn       tok= 4.33e+03 logical=      609 | t=     1460 (1.01x) Nf=   384 Q= 2.49e+06 (55.09x) | Vmin= 2.42e+09 (36.92x) t@V=     1663
+   pg_ripple_xn     tok=      408 logical=      315 | t=     1734 (1.20x) Nf=    48 Q= 5.29e+05 (11.69x) | Vmin=  7.5e+08 (11.44x) t@V=     1919
+   pg_dkrs_xn       tok= 3.58e+03 logical=      396 | t=     1103 (0.76x) Nf=   384 Q= 2.18e+06 (48.18x) | Vmin= 1.57e+09 (24.04x) t@V=     1752
+   kl_xn            tok=      432 logical=      324 | t=      114 (0.08x) Nf=   540 Q= 2.73e+06 (60.42x) | Vmin=  1.8e+08 (2.75x) t@V=      265
+   pgshared_dkrs    tok= 2.52e+03 logical=      300 | t=     2228 (1.54x) Nf=   128 Q= 9.11e+05 (20.15x) | Vmin= 1.62e+09 (24.72x) t@V=     2650
+   pgshared_ripple  tok=      408 logical=      246 | t=     3505 (2.42x) Nf=    45 Q=  4.5e+05 (9.95x) | Vmin= 1.22e+09 (18.56x) t@V=     4083
+   popcount         tok=      202 logical=        4 | t=     1470 (1.01x) Nf=     6 Q= 3.18e+04 (0.70x) | Vmin= 4.68e+07 (0.71x) t@V=     1470
+   popcount_union   tok=      198 logical=        4 | t=     1437 (0.99x) Nf=     6 Q= 3.18e+04 (0.70x) | Vmin= 4.57e+07 (0.70x) t@V=     1437
+n=10
+   gs_xn            tok= 1.02e+03 logical=       10 | t=     1426 (1.00x) Nf=    40 Q= 1.95e+05 (1.00x) | Vmin= 2.23e+08 (1.00x) t@V=     1563
+   vas_one_xn       tok= 1.44e+04 logical= 2.03e+03 | t=     1460 (1.02x) Nf=  1280 Q= 8.25e+06 (42.34x) | Vmin= 7.98e+09 (35.76x) t@V=     1663
+   pg_ripple_xn     tok= 1.36e+03 logical= 1.05e+03 | t=     1734 (1.22x) Nf=   160 Q= 1.73e+06 (8.85x) | Vmin= 2.42e+09 (10.82x) t@V=     1919
+   pg_dkrs_xn       tok= 1.19e+04 logical= 1.32e+03 | t=     1103 (0.77x) Nf=  1280 Q= 7.22e+06 (37.04x) | Vmin= 5.18e+09 (23.20x) t@V=     1752
+   kl_xn            tok= 1.44e+03 logical= 1.08e+03 | t=      114 (0.08x) Nf=  1800 Q= 9.08e+06 (46.57x) | Vmin= 5.93e+08 (2.66x) t@V=      265
+   pgshared_dkrs    tok= 3.44e+03 logical=      783 | t=     2463 (1.73x) Nf=   256 Q= 1.92e+06 (9.87x) | Vmin= 3.45e+09 (15.46x) t@V=     2834
+   pgshared_ripple  tok= 1.33e+03 logical=      729 | t=     3557 (2.49x) Nf=   180 Q= 1.53e+06 (7.82x) | Vmin= 3.99e+09 (17.89x) t@V=     4344
+   popcount         tok=      430 logical=       18 | t=     1658 (1.16x) Nf=    16 Q= 9.05e+04 (0.46x) | Vmin= 1.29e+08 (0.58x) t@V=     1785
+   popcount_union   tok=      420 logical=       18 | t=     1616 (1.13x) Nf=    16 Q= 9.05e+04 (0.46x) | Vmin= 1.25e+08 (0.56x) t@V=     1732
+n=30
+   gs_xn            tok= 3.06e+03 logical=       30 | t=     1426 (1.00x) Nf=   120 Q=  5.8e+05 (1.00x) | Vmin= 6.63e+08 (1.00x) t@V=     1563
+   vas_one_xn       tok= 4.33e+04 logical= 6.09e+03 | t=     1460 (1.02x) Nf=  3840 Q= 2.67e+07 (45.93x) | Vmin= 2.77e+10 (41.71x) t@V=     1663
+   pg_ripple_xn     tok= 4.08e+03 logical= 3.15e+03 | t=     1734 (1.22x) Nf=   480 Q= 5.95e+06 (10.25x) | Vmin= 8.75e+09 (13.20x) t@V=     1919
+   pg_dkrs_xn       tok= 3.58e+04 logical= 3.96e+03 | t=     1103 (0.77x) Nf=  3840 Q= 2.27e+07 (39.11x) | Vmin= 1.75e+10 (26.41x) t@V=     1237
+   kl_xn            tok= 4.32e+03 logical= 3.24e+03 | t=      114 (0.08x) Nf=  5400 Q= 2.79e+07 (48.13x) | Vmin= 1.97e+09 (2.97x) t@V=      265
+   pgshared_dkrs    tok= 6.09e+03 logical= 2.17e+03 | t=     2644 (1.85x) Nf=   720 Q= 5.91e+06 (10.18x) | Vmin= 1.13e+10 (17.10x) t@V=     3222
+   pgshared_ripple  tok= 3.98e+03 logical= 2.11e+03 | t=     3708 (2.60x) Nf=   512 Q= 4.88e+06 (8.42x) | Vmin= 1.45e+10 (21.89x) t@V=     4556
+   popcount         tok=      600 logical=       56 | t=     1922 (1.35x) Nf=    23 Q= 1.52e+05 (0.26x) | Vmin= 2.37e+08 (0.36x) t@V=     1973
+   popcount_union   tok=      574 logical=       56 | t=     1837 (1.29x) Nf=    23 Q= 1.52e+05 (0.26x) | Vmin= 2.28e+08 (0.34x) t@V=     1888
+n=100
+   gs_xn            tok= 1.02e+04 logical=      100 | t=     1426 (1.00x) Nf=   400 Q= 1.95e+06 (1.00x) | Vmin= 2.25e+09 (1.00x) t@V=     1563
+   vas_one_xn       tok= 1.44e+05 logical= 2.03e+04 | t=     1460 (1.02x) Nf= 12800 Q= 8.87e+07 (45.44x) | Vmin= 9.19e+10 (40.76x) t@V=     1663
+   pg_ripple_xn     tok= 1.36e+04 logical= 1.05e+04 | t=     1734 (1.22x) Nf=  1600 Q= 1.97e+07 (10.09x) | Vmin= 2.89e+10 (12.83x) t@V=     1919
+   pg_dkrs_xn       tok= 1.19e+05 logical= 1.32e+04 | t=     1103 (0.77x) Nf= 12800 Q= 7.55e+07 (38.69x) | Vmin= 5.82e+10 (25.82x) t@V=     1237
+   kl_xn            tok= 1.44e+04 logical= 1.08e+04 | t=      114 (0.08x) Nf= 18000 Q=  9.3e+07 (47.66x) | Vmin= 6.53e+09 (2.90x) t@V=      265
+   pgshared_dkrs    tok= 1.53e+04 logical=    7e+03 | t=     2850 (2.00x) Nf=  2048 Q= 1.77e+07 (9.06x) | Vmin= 3.88e+10 (17.20x) t@V=     3559
+   pgshared_ripple  tok= 1.32e+04 logical= 6.94e+03 | t=     3744 (2.63x) Nf=  2048 Q= 1.76e+07 (9.03x) | Vmin= 4.82e+10 (21.40x) t@V=     4454
+   popcount         tok= 1.08e+03 logical=      197 | t=     2303 (1.61x) Nf=    64 Q= 4.91e+05 (0.25x) | Vmin= 8.29e+08 (0.37x) t@V=     2654
+   popcount_union   tok= 1.01e+03 logical=      197 | t=     2167 (1.52x) Nf=    64 Q= 4.91e+05 (0.25x) | Vmin= 7.86e+08 (0.35x) t@V=     2518
+n=300
+   gs_xn            tok= 3.06e+04 logical=      300 | t=     1426 (1.00x) Nf=  1200 Q= 5.84e+06 (1.00x) | Vmin= 6.73e+09 (1.00x) t@V=     1563
+   vas_one_xn       tok= 4.33e+05 logical= 6.09e+04 | t=     1487 (1.04x) Nf= 54000 Q= 1.77e+09 (302.46x) | Vmin= 1.45e+12 (214.87x) t@V=     2040
+   pg_ripple_xn     tok= 4.08e+04 logical= 3.15e+04 | t=     1734 (1.22x) Nf=  4800 Q=  6.8e+07 (11.66x) | Vmin= 1.04e+11 (15.39x) t@V=     1819
+   pg_dkrs_xn       tok= 3.58e+05 logical= 3.96e+04 | t=     1091 (0.77x) Nf= 76800 Q= 2.42e+09 (413.84x) | Vmin= 1.09e+12 (162.36x) t@V=     2246
+   kl_xn            tok= 4.32e+04 logical= 3.24e+04 | t=      114 (0.08x) Nf= 54000 Q= 2.87e+08 (49.21x) | Vmin= 2.17e+10 (3.23x) t@V=      265
+   pgshared_dkrs    tok= 4.17e+04 logical= 2.08e+04 | t=     3097 (2.17x) Nf=  4096 Q= 5.15e+07 (8.82x) | Vmin= 1.43e+11 (21.19x) t@V=     3456
+   pgshared_ripple  tok= 3.96e+04 logical= 2.07e+04 | t=     3959 (2.78x) Nf=  4096 Q= 5.14e+07 (8.81x) | Vmin= 1.78e+11 (26.41x) t@V=     4316
+   popcount         tok= 2.08e+03 logical=      596 | t=     2761 (1.94x) Nf=   256 Q= 1.75e+06 (0.30x) | Vmin=  2.8e+09 (0.42x) t@V=     3509
+   popcount_union   tok= 1.94e+03 logical=      596 | t=     2503 (1.76x) Nf=   256 Q= 1.75e+06 (0.30x) | Vmin= 2.59e+09 (0.38x) t@V=     3251
+n=1000
+   gs_xn            tok= 1.02e+05 logical=    1e+03 | t=     1426 (1.00x) Nf=  4000 Q= 1.97e+07 (1.00x) | Vmin=  2.3e+10 (1.00x) t@V=     1563
+   vas_one_xn       tok= 1.44e+06 logical= 2.03e+05 | t=     1487 (1.04x) Nf=180000 Q= 5.88e+09 (298.83x) | Vmin= 4.82e+12 (209.52x) t@V=     2040
+   pg_ripple_xn     tok= 1.36e+05 logical= 1.05e+05 | t=     1734 (1.22x) Nf= 16000 Q= 2.26e+08 (11.49x) | Vmin= 3.44e+11 (14.97x) t@V=     1819
+   pg_dkrs_xn       tok= 1.19e+06 logical= 1.32e+05 | t=     1091 (0.77x) Nf=256000 Q= 8.05e+09 (408.89x) | Vmin= 3.64e+12 (158.31x) t@V=     2246
+   kl_xn            tok= 1.44e+05 logical= 1.08e+05 | t=      114 (0.08x) Nf=180000 Q= 9.57e+08 (48.61x) | Vmin= 7.24e+10 (3.15x) t@V=      265
+   pgshared_dkrs    tok= 1.34e+05 logical= 6.91e+04 | t=     4158 (2.92x) Nf=  4096 Q= 1.22e+08 (6.21x) | Vmin= 5.08e+11 (22.09x) t@V=     4158
+   pgshared_ripple  tok= 1.32e+05 logical= 6.91e+04 | t=     4912 (3.44x) Nf=  4096 Q= 1.22e+08 (6.20x) | Vmin=    6e+11 (26.07x) t@V=     4912
+   popcount         tok= 4.97e+03 logical= 1.99e+03 | t=     3299 (2.31x) Nf=   720 Q= 5.71e+06 (0.29x) | Vmin= 1.28e+10 (0.56x) t@V=     4218
+   popcount_union   tok= 4.78e+03 logical= 1.99e+03 | t=     3024 (2.12x) Nf=   720 Q= 5.71e+06 (0.29x) | Vmin= 1.19e+10 (0.52x) t@V=     3602
+n=3000
+   gs_xn            tok= 3.06e+05 logical=    3e+03 | t=     1426 (1.00x) Nf= 24000 Q=  7.4e+08 (1.00x) | Vmin= 7.82e+11 (1.00x) t@V=     2092
+   vas_one_xn       tok= 4.33e+06 logical= 6.09e+05 | t=     1487 (1.04x) Nf=540000 Q= 1.79e+10 (24.16x) | Vmin=  1.5e+13 (19.19x) t@V=     2040
+   pg_ripple_xn     tok= 4.08e+05 logical= 3.15e+05 | t=     1732 (1.21x) Nf= 69000 Q= 2.68e+09 (3.61x) | Vmin= 2.64e+12 (3.38x) t@V=     2034
+   pg_dkrs_xn       tok= 3.58e+06 logical= 3.96e+05 | t=     1091 (0.77x) Nf=768000 Q= 2.43e+10 (32.79x) | Vmin= 1.13e+13 (14.43x) t@V=     2246
+   kl_xn            tok= 4.32e+05 logical= 3.24e+05 | t=      114 (0.08x) Nf=540000 Q=  1.7e+10 (23.03x) | Vmin= 1.45e+12 (1.86x) t@V=      424
+   pgshared_dkrs    tok= 4.02e+05 logical= 2.07e+05 | t=     3225 (2.26x) Nf= 12348 Q= 6.79e+08 (0.92x) | Vmin= 2.12e+12 (2.71x) t@V=     3712 *extrap
+   pgshared_ripple  tok= 3.96e+05 logical= 2.07e+05 | t=     3919 (2.75x) Nf=  8820 Q= 5.71e+08 (0.77x) | Vmin= 2.24e+12 (2.86x) t@V=     3919 *extrap
+   popcount         tok= 1.32e+04 logical= 5.99e+03 | t=     3903 (2.74x) Nf=  2048 Q= 1.65e+07 (0.02x) | Vmin= 4.39e+10 (0.06x) t@V=     4915
+   popcount_union   tok= 1.29e+04 logical= 5.99e+03 | t=     3504 (2.46x) Nf=  2048 Q= 1.65e+07 (0.02x) | Vmin= 4.03e+10 (0.05x) t@V=     4516
+n=10000
+   gs_xn            tok= 1.02e+06 logical=    1e+04 | t=     1426 (1.00x) Nf= 80000 Q= 2.47e+09 (1.00x) | Vmin= 2.61e+12 (1.00x) t@V=     2092
+   vas_one_xn       tok= 1.44e+07 logical= 2.03e+06 | t=     1487 (1.04x) Nf=1800000 Q= 5.96e+10 (24.13x) | Vmin=    5e+13 (19.12x) t@V=     2040
+   pg_ripple_xn     tok= 1.36e+06 logical= 1.05e+06 | t=     1732 (1.21x) Nf=230000 Q= 8.92e+09 (3.61x) | Vmin= 8.81e+12 (3.37x) t@V=     2034
+   pg_dkrs_xn       tok= 1.19e+07 logical= 1.32e+06 | t=     1091 (0.77x) Nf=2560000 Q= 8.09e+10 (32.75x) | Vmin= 3.76e+13 (14.38x) t@V=     2246
+   kl_xn            tok= 1.44e+06 logical= 1.08e+06 | t=      114 (0.08x) Nf=1800000 Q= 5.68e+10 (23.00x) | Vmin= 4.83e+12 (1.85x) t@V=      424
+   pgshared_dkrs    tok= 1.34e+06 logical= 6.91e+05 | t=     3401 (2.39x) Nf= 33883 Q= 2.04e+09 (0.83x) | Vmin= 6.94e+12 (2.65x) t@V=     3401 *extrap
+   pgshared_ripple  tok= 1.32e+06 logical= 6.91e+05 | t=     4020 (2.82x) Nf= 33883 Q= 2.04e+09 (0.83x) | Vmin= 7.76e+12 (2.97x) t@V=     4455 *extrap
+   popcount         tok= 4.14e+04 logical=    2e+04 | t=     4727 (3.32x) Nf=  4096 Q= 5.04e+07 (0.02x) | Vmin= 2.03e+11 (0.08x) t@V=     5859
+   popcount_union   tok=  4.1e+04 logical=    2e+04 | t=     4331 (3.04x) Nf=  4096 Q= 5.04e+07 (0.02x) | Vmin= 1.88e+11 (0.07x) t@V=     4688

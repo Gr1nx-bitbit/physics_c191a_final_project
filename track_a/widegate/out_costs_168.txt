@@ -1,0 +1,32 @@
+paper m=168 neg k=1 r0=single bs=[168] | wide: layers=94 wideL=32 maxctl=168 maxfan=167 q=43778 | Gidney: T=1029380 Td=113 D=1480 D10=2488 q~301114 | AMM: Td=672 D=2608
+paper m=168 neg k=1 r0=tree   bs=[168] | wide: layers=94 wideL=34 maxctl=168 maxfan=167 q=43778 | Gidney: T=1029388 Td=113 D=1480 D10=2488 q~301114 | AMM: Td=672 D=2608
+paper m=168 neg k=2 r0=single bs=[6, 31] | wide: layers=106 wideL=44 maxctl=167 maxfan=27 q=4340 | Gidney: T=76820 Td=95 D=1239 D10=2085 q~23284 | AMM: Td=564 D=2182
+paper m=168 neg k=2 r0=tree   bs=[6, 31] | wide: layers=110 wideL=50 maxctl=31 maxfan=27 q=4340 | Gidney: T=76828 Td=95 D=1239 D10=2085 q~23272 | AMM: Td=564 D=2182
+paper m=168 neg k=3 r0=single bs=[3, 5, 19] | wide: layers=114 wideL=56 maxctl=167 maxfan=11 q=3329 | Gidney: T=44132 Td=95 D=1239 D10=2085 q~13750 | AMM: Td=564 D=2182
+paper m=168 neg k=3 r0=tree   bs=[3, 5, 19] | wide: layers=122 wideL=62 maxctl=19 maxfan=11 q=3329 | Gidney: T=44140 Td=97 D=1263 D10=2127 q~13732 | AMM: Td=576 D=2226
+paper m=168 neg k=4 r0=single bs=[2, 2, 4, 16] | wide: layers=130 wideL=62 maxctl=167 maxfan=10 q=3653 | Gidney: T=36788 Td=89 D=1179 D10=1971 q~11608 | AMM: Td=528 D=2062
+paper m=168 neg k=4 r0=tree   bs=[2, 2, 4, 16] | wide: layers=134 wideL=68 maxctl=16 maxfan=10 q=3653 | Gidney: T=36796 Td=89 D=1179 D10=1971 q~11586 | AMM: Td=528 D=2062
+paper m=168 xor k=1 r0=single bs=[168] | wide: layers=94 wideL=32 maxctl=168 maxfan=168 q=43778 | Gidney: T=1017356 Td=65 D=988 D10=1564 q~295102 | AMM: Td=384 D=1636
+paper m=168 xor k=1 r0=tree   bs=[168] | wide: layers=94 wideL=34 maxctl=168 maxfan=168 q=43778 | Gidney: T=1017364 Td=65 D=988 D10=1564 q~295102 | AMM: Td=384 D=1636
+paper m=168 xor k=2 r0=single bs=[6, 31] | wide: layers=106 wideL=44 maxctl=167 maxfan=28 q=4340 | Gidney: T=64796 Td=56 D=832 D10=1327 q~17272 | AMM: Td=330 D=1390
+paper m=168 xor k=2 r0=tree   bs=[6, 31] | wide: layers=110 wideL=50 maxctl=31 maxfan=28 q=4340 | Gidney: T=64804 Td=56 D=832 D10=1327 q~17260 | AMM: Td=330 D=1390
+paper m=168 xor k=3 r0=single bs=[3, 5, 19] | wide: layers=114 wideL=56 maxctl=167 maxfan=12 q=3329 | Gidney: T=32108 Td=56 D=825 D10=1320 q~7738 | AMM: Td=330 D=1378
+paper m=168 xor k=3 r0=tree   bs=[3, 5, 19] | wide: layers=122 wideL=62 maxctl=19 maxfan=12 q=3329 | Gidney: T=32116 Td=58 D=849 D10=1362 q~7720 | AMM: Td=342 D=1422
+paper m=168 xor k=4 r0=single bs=[2, 2, 4, 16] | wide: layers=130 wideL=62 maxctl=167 maxfan=11 q=3653 | Gidney: T=24764 Td=53 D=789 D10=1257 q~5596 | AMM: Td=312 D=1312
+paper m=168 xor k=4 r0=tree   bs=[2, 2, 4, 16] | wide: layers=134 wideL=68 maxctl=16 maxfan=11 q=3653 | Gidney: T=24772 Td=53 D=789 D10=1257 q~5574 | AMM: Td=312 D=1312
+one   m=168 neg k=1 r0=single bs=[168] | wide: layers=64 wideL=38 maxctl=168 maxfan=167 q=14871 | Gidney: T=346036 Td=116 D=1488 D10=2516 q~100873 | AMM: Td=690 D=2634
+one   m=168 neg k=1 r0=tree   bs=[168] | wide: layers=68 wideL=40 maxctl=168 maxfan=167 q=14871 | Gidney: T=346044 Td=118 D=1512 D10=2558 q~100871 | AMM: Td=702 D=2678
+one   m=168 neg k=2 r0=single bs=[6, 31] | wide: layers=76 wideL=50 maxctl=168 maxfan=167 q=1725 | Gidney: T=28516 Td=98 D=1265 D10=2138 q~8263 | AMM: Td=582 D=2238
+one   m=168 neg k=2 r0=tree   bs=[6, 31] | wide: layers=80 wideL=56 maxctl=31 maxfan=167 q=1725 | Gidney: T=28524 Td=98 D=1265 D10=2138 q~8251 | AMM: Td=582 D=2238
+one   m=168 neg k=3 r0=single bs=[3, 5, 19] | wide: layers=88 wideL=62 maxctl=168 maxfan=167 q=1388 | Gidney: T=17620 Td=98 D=1265 D10=2138 q~5085 | AMM: Td=582 D=2238
+one   m=168 neg k=3 r0=tree   bs=[3, 5, 19] | wide: layers=92 wideL=68 maxctl=19 maxfan=167 q=1388 | Gidney: T=17628 Td=100 D=1289 D10=2180 q~5067 | AMM: Td=594 D=2282
+one   m=168 neg k=4 r0=single bs=[2, 2, 4, 16] | wide: layers=100 wideL=74 maxctl=168 maxfan=167 q=1496 | Gidney: T=15172 Td=92 D=1205 D10=2024 q~4371 | AMM: Td=546 D=2118
+one   m=168 neg k=4 r0=tree   bs=[2, 2, 4, 16] | wide: layers=104 wideL=80 maxctl=16 maxfan=167 q=1496 | Gidney: T=15180 Td=92 D=1205 D10=2024 q~4349 | AMM: Td=546 D=2118
+one   m=168 xor k=1 r0=single bs=[168] | wide: layers=64 wideL=38 maxctl=168 maxfan=168 q=14871 | Gidney: T=342028 Td=68 D=996 D10=1592 q~98869 | AMM: Td=402 D=1662
+one   m=168 xor k=1 r0=tree   bs=[168] | wide: layers=68 wideL=40 maxctl=168 maxfan=168 q=14871 | Gidney: T=342036 Td=70 D=1020 D10=1634 q~98867 | AMM: Td=414 D=1706
+one   m=168 xor k=2 r0=single bs=[6, 31] | wide: layers=76 wideL=50 maxctl=168 maxfan=167 q=1725 | Gidney: T=24508 Td=59 D=857 D10=1379 q~6259 | AMM: Td=348 D=1440
+one   m=168 xor k=2 r0=tree   bs=[6, 31] | wide: layers=80 wideL=56 maxctl=31 maxfan=167 q=1725 | Gidney: T=24516 Td=59 D=857 D10=1379 q~6247 | AMM: Td=348 D=1440
+one   m=168 xor k=3 r0=single bs=[3, 5, 19] | wide: layers=88 wideL=62 maxctl=168 maxfan=167 q=1388 | Gidney: T=13612 Td=59 D=851 D10=1373 q~3081 | AMM: Td=348 D=1434
+one   m=168 xor k=3 r0=tree   bs=[3, 5, 19] | wide: layers=92 wideL=68 maxctl=19 maxfan=167 q=1388 | Gidney: T=13620 Td=61 D=875 D10=1415 q~3063 | AMM: Td=360 D=1478
+one   m=168 xor k=4 r0=single bs=[2, 2, 4, 16] | wide: layers=100 wideL=74 maxctl=168 maxfan=167 q=1496 | Gidney: T=11164 Td=56 D=815 D10=1310 q~2367 | AMM: Td=330 D=1368
+one   m=168 xor k=4 r0=tree   bs=[2, 2, 4, 16] | wide: layers=104 wideL=80 maxctl=16 maxfan=167 q=1496 | Gidney: T=11172 Td=56 D=815 D10=1310 q~2345 | AMM: Td=330 D=1368

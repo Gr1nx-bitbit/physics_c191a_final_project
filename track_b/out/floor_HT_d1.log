@@ -1,0 +1,11 @@
+project-repo/track_b/diamond_floor.py:26: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  _prob.solve(solver=cp.CLARABEL)
+self-test |a-b|=0.100: SDP 0.099958  2 sin(d/2) = 0.099958
+self-test |a-b|=1.000: SDP 0.958851  2 sin(d/2) = 0.958851
+self-test |a-b|=2.500: SDP 1.897969  2 sin(d/2) = 1.897969
+self-test |a-b|=3.142: SDP 2.000000  2 sin(d/2) = 2.000000
+HT d=1: 6 channels, grid 360
+  sup_theta min_E diamond >= 1.00000 at theta=3.1067; rigorous interval [1.00000, 1.00873] (grid 0.0175)
+  worst-angle Choi trace error (lower bound on diamond) on same grid: 1.00000   time 1s
+  fine scan near maximiser: max 1.00000 at theta=3.12298
+  mean over grid of f(theta): 0.7367   (min 0.0000)

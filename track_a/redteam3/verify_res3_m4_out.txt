@@ -1,0 +1,1 @@
+m=4: 6 threshold sets x fan{1,4} x pool{fifo,phase}: max |sim - ideal| = 3.18e-15

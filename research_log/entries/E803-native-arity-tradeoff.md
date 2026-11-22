@@ -1,0 +1,24 @@
+---
+id: E803
+title: Depth as a function of native gate arity: with native multi-controlled gates AND native Fan-Out of the same arity a, depth is about 46 + 18 ceil(log_a m) layers (one-comparator circuit); native Toffoli alone, without native Fan-Out, gains almost nothing
+status: modelled
+track: A
+author: wide-gate-builder
+date: 2026-11-21
+evidence: cd track_a/widegate && for m in 35 100 335; do for v in one paper; do ../../.venv/bin/python native.py $m $v > out_native_${m}_$v.txt; done; done   (correctness of the lowering: ../../.venv/bin/python check_native.py)
+supersedes: none
+---
+**Claim:** For hardware with a native multi-controlled gate of at most a controls (neutral-atom style C^a Z / C^a X) and a native Fan-Out / parity gate of at most f targets, the Corollary 1 circuit has depth that falls from the binary value (a = 2) to the paper's constant (a >= m) in steps of one hierarchy level per factor of a in m. The native Fan-Out is the critical resource: with f = None (CNOT-only fan-out trees) depth barely improves over binary for any a.
+**Method:** native.py takes the Corollary 1 circuit (worst-case thresholds, persisted trees, R0 as one width-m Toffoli, both L-merges neg/xor) for hierarchies b = (paper's b_i for k = 1..5) and uniform b = ceil(m^(1/k)) for k = 1..8, lowers every mcx with more than a controls to an a-ary AND tree on fresh ancillas (unitary, tree kept alive between a gate and its undo), every Fan-Out/parity with more than f targets to (f+1)-ary copy trees (f = None: CNOT doubling), keeps the best over hierarchies and merges, and counts every gate (Cliffords included) as one layer with ASAP scheduling. Lowered circuits verified: 8820 comparators exhaustively (m <= 9, a in {2,3,4,5,64}, f in {None,2,3,5,64}) plus full circuits simulated against the closed form (check_native.py, 2e-15). Gate times are not modelled (all layers equal).
+**Result (layers; one-comparator circuit; "f=a" native Fan-Out arity equals a; f=None CNOT-only):**
+| a | 2 | 3 | 4 | 5 | 6 | 8 | 12 | 16 | 24 | 32 | 64 | 128 | >= m |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| m=35, f=a | 150 | 116 | 100 | 98 | 82 | 82 | 82 | 82 | 82 | 82 | 64 | | 64 |
+| m=35, f=None | 190 | 178 | 172 | 172 | 160 | 160 | 160 | 160 | 160 | 160 | 160 | | 160 |
+| m=100, f=a | 168 | 134 | 116 | 100 | 100 | 100 | 82 | 82 | 82 | 82 | 82 | 64 | 64 |
+| m=100, f=None | 202 | 202 | 184 | 184 | 184 | 184 | 184 | 184 | 184 | 184 | 184 | 184 | 184 |
+| m=335, f=a | 208 | 152 | 134 | 118 | 116 | 100 | 100 | 100 | 82 | 82 | 82 | 82 | 64 |
+| m=335, f=None | 244 | 244 | 220 | 220 | 220 | 202 | 202 | 202 | 202 | 202 | 202 | 202 | 202 |
+Fit for f = a: depth = 46 + 18 ceil(log_a m) (m = 335: a = 3,4,5,8,24,512 gives 154, 136, 118, 100, 82, 64 vs measured 152, 134, 118, 100, 82, 64). Paper (3-comparator) circuit, same scale: 78 + 16 ceil(log_a m): m = 335, f = a: 222 (a=2), 174, 158, 142, 126 (a=8), 110 (a=24), 94 (a >= m); f = None: 252, 240, 212, 202, 180, 176, 172. Reference: built binary Lemma 3 circuit in the same layer count (every gate = 1 layer, Toffoli = 1 layer): one-comparator 153 / 171 / 219 and paper 168 / 184 / 216 for m = 35 / 100 / 335. So the fully constant-depth point (a >= m, f >= m) is 2.4x / 2.7x / 3.4x shallower than binary for the one-comparator circuit at m = 35 / 100 / 335 (64 vs 153 / 171 / 219), and 2.3x (94 vs 216) for the paper circuit at m = 335. Moderate native arity captures most of it: a = f = 8 gives 100 at m = 335 (2.2x shallower than binary), a = f = 24 gives 82 (2.7x). With only a native Toffoli (f = None) the best depth at m = 335 is 202 (one) / 172 (paper), only 8% / 20% below binary.
+Where wide gates help (in this model): only if both the multi-controlled gate and the Fan-Out/parity gate are native and the native arity is at least about m^(1/2) (two levels, depth about 82) to m (one level, 64); where they do not: whenever wide gates are compiled to two-qubit Clifford+T (E802), or when only the Toffoli is native.
+**Caveats / what would falsify it:** (1) Every layer is counted equal. Native multi-qubit gates are typically slower and lower fidelity than two-qubit gates, and the physical gate time grows with arity; the layer count is not time. (2) Large arity needs the controls and targets to be mutually reachable (all-to-all connectivity or atom shuttling); no connectivity cost is modelled. (3) The numbers are for worst-case thresholds and for my specific circuits (xor merge is my variant; the paper's neg merge was also searched and is picked only where it wins, which is f = None; I did not tabulate the neg-only numbers); the hierarchy search is over 13 candidates, not exhaustive. (4) Fan-Out is assumed native with arity f in one layer; whether physical systems provide Fan-Out of arity f with the same fidelity as arity-a Toffoli is a hardware question I did not research. (5) Status modelled, not verified: the lowering is verified, the claim about hardware is not.

@@ -1,0 +1,83 @@
+(a) wall-clock ratio cp/cp_gs at eps=1e-10 and crossover k (wins for all eps<=10^-k), d=17, LS with Clifford scale alpha
+alpha  tau  vas_one                       pg_ripple                     pg_dkrs                       kl                            
+0      1    0.35x, k>=3                   0.36x, k<=2                   0.56x, k>=4                   0.01x, k<=2                   
+0.1    1    0.69x, k>=6                   0.83x, k>=3                   0.71x, k>=6                   0.06x, k<=2                   
+0.25   1    1.10x, k>=12                  1.40x, knever                 0.90x, k>=10                  0.12x, k<=2                   
+0.5    1    1.62x, k>=20                  2.10x, knever                 1.13x, k>=12                  0.20x, k<=2                   
+1      1    2.27x, k>=30                  2.99x, knever                 1.42x, k>=20                  0.30x, k<=2                   
+2      1    2.93x, k>=40                  3.90x, knever                 1.71x, k>=25                  0.40x, k>=3                   
+0      10   0.42x, k>=4                   0.44x, k<=2                   0.56x, k>=4                   0.01x, k<=2                   
+0.1    10   0.68x, k>=6                   0.79x, k<=2                   0.68x, k>=6                   0.05x, k<=2                   
+0.25   10   1.01x, k>=12                  1.24x, knever                 0.82x, k>=8                   0.10x, k<=2                   
+0.5    10   1.43x, k>=15                  1.83x, knever                 1.02x, k>=12                  0.17x, k<=2                   
+1      10   2.03x, k>=25                  2.65x, knever                 1.29x, k>=15                  0.26x, k<=2                   
+2      10   2.69x, k>=40                  3.56x, knever                 1.59x, k>=20                  0.36x, k<=2                   
+0      100  0.58x, k>=6                   0.60x, k<=2                   0.57x, k>=4                   0.02x, k<=2                   
+0.1    100  0.66x, k>=6                   0.70x, k<=2                   0.60x, k>=5                   0.03x, k<=2                   
+0.25   100  0.76x, k>=8                   0.85x, k>=3                   0.65x, k>=6                   0.05x, k<=2                   
+0.5    100  0.92x, k>=8                   1.07x, knever                 0.73x, k>=6                   0.07x, k<=2                   
+1      100  1.20x, k>=15                  1.46x, knever                 0.86x, k>=8                   0.12x, k<=2                   
+2      100  1.64x, k>=20                  2.08x, knever                 1.06x, k>=12                  0.19x, k<=2                   
+
+(b) min-volume ratio to gridsynth vs factory cost scale s (qubit footprint x s), eps=1e-10, n=1, tau=10 (from e702.json frontier points)
+  LS eps=1e-10
+    s=1    vas_one=135.78 pg_ripple=63.99 pg_dkrs=55.79 kl=7.51
+    s=0.3  vas_one=239.25 pg_ripple=123.89 pg_dkrs=92.51 kl=11.61
+    s=0.1  vas_one=317.05 pg_ripple=170.25 pg_dkrs=120.80 kl=14.59
+    s=0.03 vas_one=381.90 pg_ripple=209.54 pg_dkrs=146.35 kl=17.38
+    s=0.01 vas_one=422.71 pg_ripple=233.41 pg_dkrs=162.26 kl=19.18
+    s=0    vas_one=447.01 pg_ripple=247.63 pg_dkrs=171.74 kl=20.25
+  LS eps=1e-40
+    s=1    vas_one=178.50 pg_ripple=244.16 pg_dkrs=76.72 kl=15.14
+    s=0.3  vas_one=297.68 pg_ripple=444.48 pg_dkrs=120.17 kl=24.18
+    s=0.1  vas_one=373.58 pg_ripple=583.34 pg_dkrs=150.85 kl=30.55
+    s=0.03 vas_one=412.28 pg_ripple=655.83 pg_dkrs=166.93 kl=33.89
+    s=0.01 vas_one=425.24 pg_ripple=679.96 pg_dkrs=172.32 kl=34.96
+    s=0    vas_one=432.10 pg_ripple=692.73 pg_dkrs=175.17 kl=35.53
+  PBC eps=1e-10
+    s=1    vas_one=30.80 pg_ripple=8.35 pg_dkrs=22.39 kl=1.58
+    s=0.3  vas_one=50.55 pg_ripple=16.45 pg_dkrs=29.98 kl=1.34
+    s=0.1  vas_one=66.18 pg_ripple=25.30 pg_dkrs=35.52 kl=1.06
+    s=0.03 vas_one=70.92 pg_ripple=33.37 pg_dkrs=40.18 kl=0.89
+    s=0.01 vas_one=72.74 pg_ripple=38.19 pg_dkrs=42.98 kl=0.84
+    s=0    vas_one=73.91 pg_ripple=40.79 pg_dkrs=43.20 kl=0.81
+  PBC eps=1e-40
+    s=1    vas_one=42.22 pg_ripple=30.62 pg_dkrs=32.21 kl=1.43
+    s=0.3  vas_one=72.45 pg_ripple=65.98 pg_dkrs=43.84 kl=1.14
+    s=0.1  vas_one=92.71 pg_ripple=101.67 pg_dkrs=52.18 kl=0.84
+    s=0.03 vas_one=90.17 pg_ripple=126.66 pg_dkrs=56.47 kl=0.61
+    s=0.01 vas_one=87.65 pg_ripple=135.26 pg_dkrs=56.36 kl=0.52
+    s=0    vas_one=86.22 pg_ripple=139.57 pg_dkrs=55.35 kl=0.47
+  NA eps=1e-10
+    s=1    vas_one=31.14 pg_ripple=9.20 pg_dkrs=20.74 kl=2.44
+    s=0.3  vas_one=54.24 pg_ripple=19.78 pg_dkrs=29.35 kl=3.05
+    s=0.1  vas_one=80.04 pg_ripple=34.31 pg_dkrs=38.37 kl=3.25
+    s=0.03 vas_one=92.93 pg_ripple=49.85 pg_dkrs=47.70 kl=3.39
+    s=0.01 vas_one=99.49 pg_ripple=59.49 pg_dkrs=50.83 kl=3.34
+    s=0    vas_one=104.03 pg_ripple=65.39 pg_dkrs=53.00 kl=3.31
+  NA eps=1e-40
+    s=1    vas_one=42.77 pg_ripple=35.09 pg_dkrs=31.16 kl=3.83
+    s=0.3  vas_one=83.03 pg_ripple=85.10 pg_dkrs=45.68 kl=5.56
+    s=0.1  vas_one=124.12 pg_ripple=153.56 pg_dkrs=64.41 kl=7.21
+    s=0.03 vas_one=146.12 pg_ripple=232.82 pg_dkrs=81.70 kl=8.49
+    s=0.01 vas_one=160.15 pg_ripple=280.25 pg_dkrs=89.30 kl=8.80
+    s=0    vas_one=169.85 pg_ripple=311.70 pg_dkrs=94.55 kl=8.91
+
+(c) p_phys=1e-4 (Litinski T1 1e-4 rows: 15to1_7,3,3 4.4e-8 810q 18.1cyc; 9,3,3 9.3e-10 1150q 18.1; 11,5,5 1.9e-11 2070q 30; 2-level 6.3e-25 18600q 67.8), eps=1e-10
+  LS p=0.001 gs: t=4385 Q=6.31e+03 V=2.77e+07 d=11 | ratios t,Q,V: vas_one=(2.60,53.1,135.8) pg_ripple=(3.42,18.7,64.0) pg_dkrs=(1.66,35.4,55.8) kl=(0.28,33.7,7.5)
+  LS p=0.0001 gs: t=2540 Q=1.11e+03 V=2.82e+06 d=5 | ratios t,Q,V: vas_one=(2.28,59.6,135.9) pg_ripple=(2.89,22.8,66.0) pg_dkrs=(1.43,42.5,55.1) kl=(0.27,40.2,9.7)
+  PBC p=0.001 gs: t=2172 Q=1.09e+04 V=2.37e+07 d=11 | ratios t,Q,V: vas_one=(0.72,70.8,30.8) pg_ripple=(0.75,14.2,8.3) pg_dkrs=(0.63,63.3,22.4) kl=(0.02,81.5,1.6)
+  PBC p=0.0001 gs: t=1530 Q=1.92e+03 V=2.14e+06 d=5 | ratios t,Q,V: vas_one=(0.75,67.5,52.0) pg_ripple=(0.79,15.6,16.5) pg_dkrs=(0.67,42.9,32.3) kl=(0.02,82.4,1.8)
+
+(d) gridsynth with merged Clifford runs (each maximal Clifford run = one single-qubit gate costing c_h) vs letter-by-letter, LS d=17 tau=10
+  k=3: gs letter-by-letter 1881, merged runs 1592 (0.85); vas_one 8918 -> ratio vs merged 5.60
+  k=6: gs letter-by-letter 3694, merged runs 3167 (0.86); vas_one 10710 -> ratio vs merged 3.38
+  k=10: gs letter-by-letter 6188, merged runs 5372 (0.87); vas_one 12534 -> ratio vs merged 2.33
+  k=20: gs letter-by-letter 12353, merged runs 10517 (0.85); vas_one 14381 -> ratio vs merged 1.37
+  k=40: gs letter-by-letter 24607, merged runs 21122 (0.86); vas_one 16228 -> ratio vs merged 0.77
+
+(f) T-state error budget (p_out * N_T <= budget) effect on min volume ratio, PBC tau=10 eps=1e-10
+  budget=0.1: vas_one=30.8(15to1_17,7,7) pg_ripple=8.3(15to1_17,7,7) pg_dkrs=22.4(15to1_17,7,7) kl=1.6(15to1_17,7,7)
+  budget=0.01: vas_one=30.8(15to1_17,7,7) pg_ripple=8.3(15to1_17,7,7) pg_dkrs=22.4(15to1_17,7,7) kl=1.6(15to1_17,7,7)
+  budget=0.001: vas_one=30.8(15to1_17,7,7) pg_ripple=8.3(15to1_17,7,7) pg_dkrs=22.4(15to1_17,7,7) kl=1.6(15to1_17,7,7)
+  budget=0.0001: vas_one=30.8(15to1_17,7,7) pg_ripple=8.3(15to1_17,7,7) pg_dkrs=22.4(15to1_17,7,7) kl=1.6(15to1_17,7,7)

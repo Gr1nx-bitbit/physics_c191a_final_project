@@ -1,0 +1,12 @@
+paper m=335 neg k=2 r0=single bs=[7, 49] | wide: layers=106 wideL=44 maxctl=334 maxfan=47 q=10186 | Gidney: T=192096 Td=109 D=1408 D10=2380 q~57769 | AMM: Td=648 D=2496
+paper m=335 neg k=3 r0=single bs=[3, 6, 28] | wide: layers=118 wideL=56 maxctl=334 maxfan=18 q=6886 | Gidney: T=94968 Td=109 D=1413 D10=2385 q~29440 | AMM: Td=648 D=2496
+paper m=335 neg k=4 r0=single bs=[2, 3, 5, 23] | wide: layers=126 wideL=62 maxctl=334 maxfan=11 q=7003 | Gidney: T=75528 Td=103 D=1347 D10=2265 q~23770 | AMM: Td=612 D=2370
+paper m=335 xor k=2 r0=single bs=[7, 49] | wide: layers=106 wideL=44 maxctl=334 maxfan=48 q=10186 | Gidney: T=168048 Td=64 D=941 D10=1508 q~45745 | AMM: Td=378 D=1584
+paper m=335 xor k=3 r0=single bs=[3, 6, 28] | wide: layers=118 wideL=56 maxctl=334 maxfan=19 q=6886 | Gidney: T=70920 Td=64 D=939 D10=1506 q~17416 | AMM: Td=378 D=1572
+paper m=335 xor k=4 r0=single bs=[2, 3, 5, 23] | wide: layers=126 wideL=62 maxctl=334 maxfan=12 q=7003 | Gidney: T=51480 Td=61 D=897 D10=1437 q~11746 | AMM: Td=360 D=1500
+one   m=335 neg k=2 r0=single bs=[7, 49] | wide: layers=76 wideL=50 maxctl=335 maxfan=334 q=3952 | Gidney: T=69836 Td=112 D=1435 D10=2434 q~20259 | AMM: Td=666 D=2548
+one   m=335 neg k=3 r0=single bs=[3, 6, 28] | wide: layers=88 wideL=62 maxctl=335 maxfan=334 q=2852 | Gidney: T=37460 Td=112 D=1441 D10=2440 q~10816 | AMM: Td=666 D=2554
+one   m=335 neg k=4 r0=single bs=[2, 3, 5, 23] | wide: layers=100 wideL=74 maxctl=335 maxfan=334 q=2891 | Gidney: T=30980 Td=106 D=1375 D10=2320 q~8926 | AMM: Td=630 D=2428
+one   m=335 xor k=2 r0=single bs=[7, 49] | wide: layers=76 wideL=50 maxctl=335 maxfan=334 q=3952 | Gidney: T=61820 Td=67 D=967 D10=1561 q~16251 | AMM: Td=396 D=1630
+one   m=335 xor k=3 r0=single bs=[3, 6, 28] | wide: layers=88 wideL=62 maxctl=335 maxfan=334 q=2852 | Gidney: T=29444 Td=67 D=967 D10=1561 q~6808 | AMM: Td=396 D=1630
+one   m=335 xor k=4 r0=single bs=[2, 3, 5, 23] | wide: layers=100 wideL=74 maxctl=335 maxfan=334 q=2891 | Gidney: T=22964 Td=64 D=925 D10=1492 q~4918 | AMM: Td=378 D=1558

@@ -1,0 +1,14 @@
+---
+id: E501
+title: Ball-arithmetic certification of sup_theta E*2^m over ALL theta: exact values m=3..14, sup <= 2 resp. 2 sqrt2 for m=3..22 (both lattices)
+status: verified
+track: A
+author: prover
+date: 2026-11-21
+evidence: cd track_a/proofs && ../../.venv/bin/python certify_cover.py bisect single 3 14 && ../../.venv/bin/python certify_cover.py bisect even 3 14 && ../../.venv/bin/python certify_cover.py single 15 22 && ../../.venv/bin/python certify_cover.py even 15 22   (logs cover_*.log; needs python-flint; about 10 min total, m=22 dominates)
+supersedes: none (rigorous version of E221/E222 for m <= 22)
+---
+**Claim.** For every m in 3..22 and EVERY theta, the error-optimal single-comparator rounding (A,B in [0,Q], clamping included) has E*2^m <= 2.0, and the paper's even-sum lattice (|a|+|b| <= Q) has E*2^m <= 2.8285. For m <= 14 the certified values coincide (to 1e-5) with the E221 lower bounds, so they are the exact sups.
+**Method.** For lattice point p = (a,b)/Q: E(p,t) <= c/Q iff |arg p - t| <= acos((1 - c^2/(2Q^2))/alpha(|p|/Q)). The lattice+box is invariant under the dihedral group D4 and E(gp, gt) = E(p,t) (and p -> -p covers theta -> theta + 2 pi), so t in [0, pi/4] suffices. With python-flint arb balls (120 bits) I compute, for every candidate p in the annulus |(|p| - 1/2)| Q <= 1.02 c/(2 sqrt3) + 4/Q (lattice units) (candidate set only needs to be a SUBSET of the lattice since we prove existence), the inner interval of good t (lower end rounded up, upper end rounded down), and check by ball comparisons that the union of the intervals contains [0, pi/4]. Success = rigorous certificate that every t has a lattice point with E <= c/Q. Bisection on c gives the smallest certified c to 1e-5.
+**Result.** Certified sup E*2^m, single comparator, m = 3..14: 1.67227, 1.70586, 1.76741, 1.82525, 1.85437, 1.91190, 1.91765, 1.95588, 1.95611, 1.97802, 1.97733, 1.98893 (E221 lower bounds: 1.912 at m=8, 1.918 m=9, 1.9559 m=10, 1.978 m=12, 1.9889 m=14: identical). Even lattice, m = 3..14: 2.21923, 2.49170, 2.37545, 2.67292, 2.58638, 2.80522, 2.72409, 2.75370, 2.76456, 2.78567, 2.79480, 2.81732 (E221: 2.8052 at m=8, 2.7537 m=10, 2.8173 m=14: identical). m = 15..22: covered at c = 2.0 (single) and c = 2.828427 (even) with 37681 ... 4.8M (single) and 22k ... 2.8M (even) candidate points, no gaps. In particular the sup first exceeds 1.95 at m = 10 and the claimed 2.8 (E005) is exceeded from m = 8 (exact, not sampled).
+**Caveats / what would falsify it.** Rigorous up to the correctness of python-flint/arb and of the symmetry reduction and the clamp model (A,B in [0,Q]; |a|+|b| <= Q, a = b mod 2). m >= 23 is covered only analytically (E500: c(m) <= 2.003 single, 8+6.16/Q even), not by this script. The exact sup values for m = 15..22 were not extracted (only the c = 2 / 2 sqrt2 coverage was run).

@@ -1,0 +1,1 @@
+../../.venv/bin/python resources_zeta8.py 19 35 >  2>&1  0.41s user 0.03s system 91% cpu 0.480 total

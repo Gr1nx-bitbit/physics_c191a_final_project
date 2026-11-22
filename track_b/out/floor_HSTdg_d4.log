@@ -1,0 +1,5 @@
+HSTdg d=4: 793 channels, grid 720
+  sup_theta min_E diamond >= 0.39018 at theta=1.9635; rigorous interval [0.39018, 0.39454] (grid 0.0087)
+  worst-angle Choi trace error (lower bound on diamond) on same grid: 0.39018   time 4s
+  fine scan near maximiser: max 0.39018 at theta=1.96350
+  mean over grid of f(theta): 0.1957   (min 0.0000)

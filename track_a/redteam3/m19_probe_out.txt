@@ -1,0 +1,20 @@
+m=18: 3000 random t: mean 2.507 p99 5.475 max 7.205
+   window around t=0.748546: exact window sup 8.6192 at t=0.748538902
+   window around t=0.781454: exact window sup 8.6301 at t=0.781417796
+   window around t=0.686035: exact window sup 8.6298 at t=0.686020947
+   window around t=0.745587: exact window sup 8.6183 at t=0.745618963
+   window around t=0.705084: exact window sup 8.6230 at t=0.705073616
+   window around t=0.718065: exact window sup 8.6179 at t=0.718053965
+   window around t=0.755718: exact window sup 8.6183 at t=0.755683260
+   window around t=0.545036: exact window sup 6.0686 at t=0.545060906
+m=18: best window sup (lower bound for the global sup) 8.6301 at t=0.781417796; mp E*4^m there 8.63012 (double 8.63012), vector n=(119094, 98516, 112308, 3755), any |n_j|=Q/2 : False
+m=19: 3000 random t: mean 2.529 p99 5.892 max 7.534
+   window around t=0.666888: exact window sup 8.6396 at t=0.666860926
+   window around t=0.725055: exact window sup 8.6689 at t=0.725046016
+   window around t=0.622130: exact window sup 7.1978 at t=0.622093728
+   window around t=0.702733: exact window sup 8.6775 at t=0.702729694
+   window around t=0.643468: exact window sup 8.5456 at t=0.643444463
+   window around t=0.688767: exact window sup 8.6813 at t=0.688756744
+   window around t=0.728716: exact window sup 8.6675 at t=0.728701517
+   window around t=0.651561: exact window sup 8.6107 at t=0.651563215
+m=19: best window sup (lower bound for the global sup) 8.6813 at t=0.688756744; mp E*4^m there 8.68122 (double 8.68126), vector n=(182579, 228842, 231785, -85383), any |n_j|=Q/2 : False

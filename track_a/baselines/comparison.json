@@ -1,0 +1,386 @@
+{
+ "1e-03": {
+  "gridsynth (fit of pygridsynth) [M]": {
+   "qubits": 1,
+   "t_count": 32.87653167681815,
+   "t_depth": 32.87653167681815,
+   "depth": 89.84191085920612
+  },
+  "Vasconcelos, paper + all fixes, Gidney AND [M]": {
+   "qubits": 188,
+   "t_count": 880,
+   "t_depth": 40,
+   "depth": 340
+  },
+  "Vasconcelos, one-comparator (E006), Gidney AND [M]": {
+   "qubits": 71,
+   "t_count": 504,
+   "t_depth": 46,
+   "depth": 406
+  },
+  "phase gradient, Gidney ripple adder [B]": {
+   "qubits": 36,
+   "t_count": 44,
+   "t_depth": 22,
+   "depth": 214,
+   "b": 12,
+   "prep_t": 410.3774639306173
+  },
+  "phase gradient, DKRS log-depth adder [B]": {
+   "qubits": 41,
+   "t_count": 294,
+   "t_depth": 36,
+   "depth": 165,
+   "b": 12,
+   "prep_t": 410.3774639306173
+  },
+  "phase gradient, ripple, incl. one-time gradient prep (single use) [B+M]": {
+   "qubits": 36,
+   "t_count": 454.3774639306173,
+   "t_depth": 67.4863848811797,
+   "depth": 335.2956551450855,
+   "b": 12
+  },
+  "Kim-Laakkonen online only, catalyst given (tight b) [B]": {
+   "qubits": 39,
+   "t_count": 52,
+   "t_depth": 2,
+   "depth": 32,
+   "b": 13
+  },
+  "Kim-Laakkonen incl. Section-5 catalyst prep (tight b) [B+M]": {
+   "qubits": 16396,
+   "t_count": 66008.61968619956,
+   "t_depth": 83.58612970765867,
+   "depth": 1172.6119167939378,
+   "b": 13
+  },
+  "Kim-Laakkonen incl. Section-5 prep, Thm-11 constants [B+M]": {
+   "qubits": 268435482,
+   "t_count": 1073743477.66141,
+   "t_depth": 163.8393114833605,
+   "depth": 3901.1085272880214,
+   "b": 27
+  }
+ },
+ "1e-06": {
+  "gridsynth (fit of pygridsynth) [M]": {
+   "qubits": 1,
+   "t_count": 63.013063353636305,
+   "t_depth": 63.013063353636305,
+   "depth": 165.01382171841223
+  },
+  "Vasconcelos, paper + all fixes, Gidney AND [M]": {
+   "qubits": 348,
+   "t_count": 1680,
+   "t_depth": 50,
+   "depth": 416
+  },
+  "Vasconcelos, one-comparator (E006), Gidney AND [M]": {
+   "qubits": 125,
+   "t_count": 900,
+   "t_depth": 56,
+   "depth": 488
+  },
+  "phase gradient, Gidney ripple adder [B]": {
+   "qubits": 66,
+   "t_count": 84,
+   "t_depth": 42,
+   "depth": 406,
+   "b": 22,
+   "prep_t": 1499.773126931504
+  },
+  "phase gradient, DKRS log-depth adder [B]": {
+   "qubits": 80,
+   "t_count": 672,
+   "t_depth": 48,
+   "depth": 211,
+   "b": 22,
+   "prep_t": 1499.773126931504
+  },
+  "phase gradient, ripple, incl. one-time gradient prep (single use) [B+M]": {
+   "qubits": 66,
+   "t_count": 1583.773126931504,
+   "t_depth": 120.8827961542897,
+   "depth": 610.5989389523172,
+   "b": 22
+  },
+  "Kim-Laakkonen online only, catalyst given (tight b) [B]": {
+   "qubits": 69,
+   "t_count": 92,
+   "t_depth": 2,
+   "depth": 38,
+   "b": 23
+  },
+  "Kim-Laakkonen incl. Section-5 catalyst prep (tight b) [B+M]": {
+   "qubits": 16777238,
+   "t_count": 67110117.49078117,
+   "t_depth": 141.1952513551164,
+   "depth": 2962.535727834536,
+   "b": 23
+  },
+  "Kim-Laakkonen incl. Section-5 prep, Thm-11 constants [B+M]": {
+   "qubits": 281474976710702,
+   "t_count": 1125899906847044.5,
+   "t_depth": 276.3941400411095,
+   "depth": 10523.312585426604,
+   "b": 47
+  }
+ },
+ "1e-10": {
+  "gridsynth (fit of pygridsynth) [M]": {
+   "qubits": 1,
+   "t_count": 103.19510558939383,
+   "t_depth": 103.19510558939383,
+   "depth": 265.2430361973538
+  },
+  "Vasconcelos, paper + all fixes, Gidney AND [M]": {
+   "qubits": 556,
+   "t_count": 2720,
+   "t_depth": 60,
+   "depth": 492
+  },
+  "Vasconcelos, one-comparator (E006), Gidney AND [M]": {
+   "qubits": 209,
+   "t_count": 1516,
+   "t_depth": 66,
+   "depth": 570
+  },
+  "phase gradient, Gidney ripple adder [B]": {
+   "qubits": 105,
+   "t_count": 136,
+   "t_depth": 68,
+   "depth": 655,
+   "b": 35,
+   "prep_t": 3883.851378860603
+  },
+  "phase gradient, DKRS log-depth adder [B]": {
+   "qubits": 132,
+   "t_count": 1192,
+   "t_depth": 60,
+   "depth": 257,
+   "b": 35,
+   "prep_t": 3883.851378860603
+  },
+  "phase gradient, ripple, incl. one-time gradient prep (single use) [B+M]": {
+   "qubits": 105,
+   "t_count": 4019.851378860603,
+   "t_depth": 189.33910558939385,
+   "depth": 965.5010361973538,
+   "b": 35
+  },
+  "Kim-Laakkonen online only, catalyst given (tight b) [B]": {
+   "qubits": 108,
+   "t_count": 144,
+   "t_depth": 2,
+   "depth": 49,
+   "b": 36
+  },
+  "Kim-Laakkonen incl. Section-5 catalyst prep (tight b) [B+M]": {
+   "qubits": 137438953507,
+   "t_count": 549755816637.0107,
+   "t_depth": 214.80585320436154,
+   "depth": 6485.440744285873,
+   "b": 36
+  },
+  "Kim-Laakkonen incl. Section-5 prep, Thm-11 constants [B+M]": {
+   "qubits": 37778931862957161709641,
+   "t_count": 1.5111572745182865e+23,
+   "t_depth": 426.5564925670558,
+   "depth": 24525.481442934262,
+   "b": 74
+  }
+ },
+ "1e-15": {
+  "gridsynth (fit of pygridsynth) [M]": {
+   "qubits": 1,
+   "t_count": 153.42265838409077,
+   "t_depth": 153.42265838409077,
+   "depth": 390.5295542960306
+  },
+  "Vasconcelos, paper + all fixes, Gidney AND [M]": {
+   "qubits": 828,
+   "t_count": 4080,
+   "t_depth": 60,
+   "depth": 492
+  },
+  "Vasconcelos, one-comparator (E006), Gidney AND [M]": {
+   "qubits": 305,
+   "t_count": 2220,
+   "t_depth": 66,
+   "depth": 570
+  },
+  "phase gradient, Gidney ripple adder [B]": {
+   "qubits": 156,
+   "t_count": 204,
+   "t_depth": 102,
+   "depth": 978,
+   "b": 52,
+   "prep_t": 8498.851506682064
+  },
+  "phase gradient, DKRS log-depth adder [B]": {
+   "qubits": 198,
+   "t_count": 1828,
+   "t_depth": 66,
+   "depth": 279,
+   "b": 52,
+   "prep_t": 8498.851506682064
+  },
+  "phase gradient, ripple, incl. one-time gradient prep (single use) [B+M]": {
+   "qubits": 156,
+   "t_count": 8702.851506682064,
+   "t_depth": 275.4255409526952,
+   "depth": 1418.4243106501917,
+   "b": 52
+  },
+  "Kim-Laakkonen online only, catalyst given (tight b) [B]": {
+   "qubits": 159,
+   "t_count": 212,
+   "t_depth": 2,
+   "depth": 58,
+   "b": 53
+  },
+  "Kim-Laakkonen incl. Section-5 catalyst prep (tight b) [B+M]": {
+   "qubits": 18014398509482036,
+   "t_count": 7.205759403793344e+16,
+   "t_depth": 310.1972314545991,
+   "depth": 13124.765203988756,
+   "b": 53
+  },
+  "Kim-Laakkonen incl. Section-5 prep, Thm-11 constants [B+M]": {
+   "qubits": 324518553658426726783156020576362,
+   "t_count": 1.298074214633707e+33,
+   "t_depth": 610.3928545509679,
+   "depth": 49546.78093977439,
+   "b": 107
+  }
+ },
+ "1e-20": {
+  "gridsynth (fit of pygridsynth) [M]": {
+   "qubits": 1,
+   "t_count": 203.65021117878769,
+   "t_depth": 203.65021117878769,
+   "depth": 515.8160723947075
+  },
+  "Vasconcelos, paper + all fixes, Gidney AND [M]": {
+   "qubits": 1084,
+   "t_count": 5360,
+   "t_depth": 70,
+   "depth": 568
+  },
+  "Vasconcelos, one-comparator (E006), Gidney AND [M]": {
+   "qubits": 407,
+   "t_count": 2968,
+   "t_depth": 76,
+   "depth": 652
+  },
+  "phase gradient, Gidney ripple adder [B]": {
+   "qubits": 207,
+   "t_count": 272,
+   "t_depth": 136,
+   "depth": 1303,
+   "b": 69,
+   "prep_t": 14847.862293718026
+  },
+  "phase gradient, DKRS log-depth adder [B]": {
+   "qubits": 267,
+   "t_count": 2530,
+   "t_depth": 72,
+   "depth": 303,
+   "b": 69,
+   "prep_t": 14847.862293718026
+  },
+  "phase gradient, ripple, incl. one-time gradient prep (single use) [B+M]": {
+   "qubits": 207,
+   "t_count": 15119.862293718026,
+   "t_depth": 360.9524589957277,
+   "depth": 1871.9519372370282,
+   "b": 69
+  },
+  "Kim-Laakkonen online only, catalyst given (tight b) [B]": {
+   "qubits": 207,
+   "t_count": 276,
+   "t_depth": 2,
+   "depth": 75,
+   "b": 69
+  },
+  "Kim-Laakkonen incl. Section-5 catalyst prep (tight b) [B+M]": {
+   "qubits": 1180591620717411303492,
+   "t_count": 4.722366482869645e+21,
+   "t_depth": 399.5401779572972,
+   "depth": 21492.98009997745,
+   "b": 69
+  },
+  "Kim-Laakkonen incl. Section-5 prep, Thm-11 constants [B+M]": {
+   "qubits": 2787593149816327892691964784081045188247691,
+   "t_count": 1.1150372599265312e+43,
+   "t_depth": 793.7931630220293,
+   "depth": 83289.9927541914,
+   "b": 140
+  }
+ },
+ "1e-30": {
+  "gridsynth (fit of pygridsynth) [M]": {
+   "qubits": 1,
+   "t_count": 304.1053167681815,
+   "t_depth": 304.1053167681815,
+   "depth": 766.3891085920611
+  },
+  "Vasconcelos, paper + all fixes, Gidney AND [M]": {
+   "qubits": 1628,
+   "t_count": 8080,
+   "t_depth": 70,
+   "depth": 568
+  },
+  "Vasconcelos, one-comparator (E006), Gidney AND [M]": {
+   "qubits": 605,
+   "t_count": 4420,
+   "t_depth": 76,
+   "depth": 652
+  },
+  "phase gradient, Gidney ripple adder [B]": {
+   "qubits": 306,
+   "t_count": 404,
+   "t_depth": 202,
+   "depth": 1930,
+   "b": 102,
+   "prep_t": 32391.472627542928
+  },
+  "phase gradient, DKRS log-depth adder [B]": {
+   "qubits": 397,
+   "t_count": 3806,
+   "t_depth": 78,
+   "depth": 325,
+   "b": 102,
+   "prep_t": 32391.472627542928
+  },
+  "phase gradient, ripple, incl. one-time gradient prep (single use) [B+M]": {
+   "qubits": 306,
+   "t_count": 32795.47262754293,
+   "t_depth": 529.1764911873023,
+   "depth": 2753.9373455773216,
+   "b": 102
+  },
+  "Kim-Laakkonen online only, catalyst given (tight b) [B]": {
+   "qubits": 309,
+   "t_count": 412,
+   "t_depth": 2,
+   "depth": 96,
+   "b": 103
+  },
+  "Kim-Laakkonen incl. Section-5 catalyst prep (tight b) [B+M]": {
+   "qubits": 20282409603651670423947251286118,
+   "t_count": 8.112963841460668e+31,
+   "t_depth": 588.6959775942021,
+   "depth": 46058.57077347648,
+   "b": 103
+  },
+  "Kim-Laakkonen incl. Section-5 prep, Thm-11 constants [B+M]": {
+   "qubits": 411376139330301510538742295639337626245683966408394965837152462,
+   "t_count": 1.645504557321206e+63,
+   "t_depth": 1163.9544213276595,
+   "depth": 178588.8215807122,
+   "b": 207
+  }
+ }
+}

@@ -1,0 +1,14 @@
+gidney m= 3 exhaustive  max T 108 vs worst-case construct 108 | max qubits 20 vs 20 | max depth 149 vs 146 | max toffD 26 vs 26
+gidney m= 4 exhaustive  max T 152 vs worst-case construct 152 | max qubits 27 vs 27 | max depth 163 vs 145 | max toffD 30 vs 30
+gidney m= 5 exhaustive  max T 196 vs worst-case construct 196 | max qubits 34 vs 34 | max depth 194 vs 194 | max toffD 36 vs 36
+gidney m= 6 sample300   max T 240 vs worst-case construct 240 | max qubits 41 vs 41 | max depth 193 vs 155 | max toffD 36 vs 36
+gidney m= 8 sample300   max T 328 vs worst-case construct 328 | max qubits 55 vs 55 | max depth 209 vs 172 | max toffD 40 vs 40
+gidney m=12 sample300   max T 492 vs worst-case construct 504 | max qubits 82 vs 83 | max depth 241 vs 181 | max toffD 46 vs 46
+gidney m=16 sample300   max T 656 vs worst-case construct 680 | max qubits 108 vs 111 | max depth 258 vs 204 | max toffD 50 vs 50
+std7   m= 3 exhaustive  max T 378 vs worst-case construct 378 | max qubits 20 vs 20 | max depth 300 vs 299 | max toffD 26 vs 26
+std7   m= 4 exhaustive  max T 532 vs worst-case construct 532 | max qubits 27 vs 27 | max depth 336 vs 335 | max toffD 30 vs 30
+std7   m= 5 exhaustive  max T 686 vs worst-case construct 686 | max qubits 34 vs 34 | max depth 407 vs 407 | max toffD 36 vs 36
+std7   m= 6 sample300   max T 840 vs worst-case construct 840 | max qubits 41 vs 41 | max depth 409 vs 409 | max toffD 36 vs 36
+std7   m= 8 sample300   max T 1106 vs worst-case construct 1148 | max qubits 54 vs 55 | max depth 445 vs 445 | max toffD 40 vs 40
+std7   m=12 sample300   max T 1722 vs worst-case construct 1764 | max qubits 81 vs 83 | max depth 517 vs 517 | max toffD 46 vs 46
+std7   m=16 sample300   max T 2254 vs worst-case construct 2380 | max qubits 107 vs 111 | max depth 553 vs 553 | max toffD 50 vs 50

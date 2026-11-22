@@ -1,0 +1,3 @@
+project-repo/track_b/mixture_floor.py:28: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=cp.CLARABEL)
+HSTdg d=2 (32 channels): best worst-angle diamond error with free mixing >= 0.07608 at theta=1.1868; rigorous sup in [0.07608, 0.09354]  time 5s

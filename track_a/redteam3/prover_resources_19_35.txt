@@ -1,0 +1,4 @@
+zeta8 m=19: qubits max-random 135 (worst-pattern 162)  t_count max-random 772 (worst-pattern 784)  t_depth max-random 26 (worst-pattern 26)  depth max-random 266 (worst-pattern 266)  toff_depth max-random 62 (worst-pattern 62)
+one    m=19: qubits max 108 (worst 121)  t_count max 656 (worst 752)  t_depth max 27 (worst 23)  depth max 252 (worst 219)  toff_depth max 56 (worst 56)
+zeta8 m=35: qubits max-random - (worst-pattern 304)  t_count max-random - (worst-pattern 1476)  t_depth max-random - (worst-pattern 29)  depth max-random - (worst-pattern 296)  toff_depth max-random - (worst-pattern 72)
+one    m=35: qubits max 204 (worst 231)  t_count max 1228 (worst 1444)  t_depth max 30 (worst 26)  depth max 285 (worst 249)  toff_depth max 66 (worst 66)

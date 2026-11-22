@@ -1,0 +1,8 @@
+m=12: 41 thetas; mp E*4^m: mean 2.812 max 8.428 (tabulated worst t: 8.42810); double(optimum, cancellation-free form) vs mp rel diff max 2.3e-09; double argmin == mp argmin in 41/41; naive closed-form double vs mp rel diff max 5.6e-02
+m=13: 40 thetas; mp E*4^m: mean 2.361 max 4.651; double(optimum, cancellation-free form) vs mp rel diff max 2.7e-08; double argmin == mp argmin in 40/40; naive closed-form double vs mp rel diff max 1.0e+00
+m=14: 41 thetas; mp E*4^m: mean 2.760 max 7.792 (tabulated worst t: 7.79203); double(optimum, cancellation-free form) vs mp rel diff max 3.1e-08; double argmin == mp argmin in 41/41; naive closed-form double vs mp rel diff max 1.0e+00
+m=15: 40 thetas; mp E*4^m: mean 2.314 max 4.421; double(optimum, cancellation-free form) vs mp rel diff max 2.3e-07; double argmin == mp argmin in 40/40; naive closed-form double vs mp rel diff max 1.2e+01
+m=16: 41 thetas; mp E*4^m: mean 2.579 max 7.984 (tabulated worst t: 7.98419); double(optimum, cancellation-free form) vs mp rel diff max 4.9e-07; double argmin == mp argmin in 41/41; naive closed-form double vs mp rel diff max 1.1e+02
+m=17: 40 thetas; mp E*4^m: mean 2.565 max 6.095; double(optimum, cancellation-free form) vs mp rel diff max 3.3e-06; double argmin == mp argmin in 40/40; naive closed-form double vs mp rel diff max 1.8e+02
+m=18: 41 thetas; mp E*4^m: mean 2.576 max 8.659 (tabulated worst t: 8.65939); double(optimum, cancellation-free form) vs mp rel diff max 7.9e-06; double argmin == mp argmin in 40/41; naive closed-form double vs mp rel diff max 1.8e+03
+m=19: 40 thetas; mp E*4^m: mean 2.632 max 6.932; double(optimum, cancellation-free form) vs mp rel diff max 4.2e-05; double argmin == mp argmin in 40/40; naive closed-form double vs mp rel diff max 4.7e+03

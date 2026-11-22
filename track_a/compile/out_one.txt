@@ -1,0 +1,121 @@
+m=4 th= 1.616 A=  3 B=  2 std7   unitary  sim=0.07952175 closed=0.07952175 diff=2.4e-15 workspace_leak=0.0e+00 nq=15 supp=64
+m=4 th= 1.616 A=  3 B=  2 gidney unitary  sim=0.07952175 closed=0.07952175 diff=4.3e-16 workspace_leak=0.0e+00 nq=15 supp=64
+m=4 th= 1.616 A=  3 B=  2 gidney meas     sim=0.07952175 closed=0.07952175 diff=1.0e-15 workspace_leak=0.0e+00 nq=15 supp=64
+m=4 th= 6.274 A= 16 B=  8 std7   unitary  sim=0.00453732 closed=0.00453732 diff=2.3e-15 workspace_leak=0.0e+00 nq=12 supp=64
+m=4 th= 6.274 A= 16 B=  8 gidney unitary  sim=0.00453732 closed=0.00453732 diff=1.8e-16 workspace_leak=0.0e+00 nq=12 supp=64
+m=4 th= 6.274 A= 16 B=  8 gidney meas     sim=0.00453732 closed=0.00453732 diff=2.0e-16 workspace_leak=0.0e+00 nq=12 supp=64
+m=4 th= 7.559 A= 14 B= 13 std7   unitary  sim=0.07014558 closed=0.07014558 diff=2.9e-15 workspace_leak=0.0e+00 nq=20 supp=64
+m=4 th= 7.559 A= 14 B= 13 gidney unitary  sim=0.07014558 closed=0.07014558 diff=6.0e-16 workspace_leak=0.0e+00 nq=20 supp=64
+m=4 th= 7.559 A= 14 B= 13 gidney meas     sim=0.07014558 closed=0.07014558 diff=1.5e-15 workspace_leak=0.0e+00 nq=20 supp=64
+m=4 th= 0.000 A=  0 B=  8 std7   unitary  sim=0.00000000 closed=0.00000000 diff=7.7e-15 workspace_leak=0.0e+00 nq=12 supp=64
+m=4 th= 0.000 A=  0 B=  8 gidney unitary  sim=0.00000000 closed=0.00000000 diff=7.4e-15 workspace_leak=0.0e+00 nq=12 supp=64
+m=4 th= 0.000 A=  0 B=  8 gidney meas     sim=0.00000000 closed=0.00000000 diff=4.4e-16 workspace_leak=0.0e+00 nq=12 supp=64
+m=4 th= 6.283 A= 16 B=  8 std7   unitary  sim=0.00000000 closed=0.00000000 diff=7.8e-15 workspace_leak=0.0e+00 nq=12 supp=64
+m=4 th= 6.283 A= 16 B=  8 gidney unitary  sim=0.00000000 closed=0.00000000 diff=7.4e-15 workspace_leak=0.0e+00 nq=12 supp=64
+m=4 th= 6.283 A= 16 B=  8 gidney meas     sim=0.00000000 closed=0.00000000 diff=4.6e-16 workspace_leak=0.0e+00 nq=12 supp=64
+m=4 th= 3.142 A=  8 B=  0 std7   unitary  sim=0.00000000 closed=0.00000000 diff=8.2e-15 workspace_leak=0.0e+00 nq=12 supp=64
+m=4 th= 3.142 A=  8 B=  0 gidney unitary  sim=0.00000000 closed=0.00000000 diff=7.4e-15 workspace_leak=0.0e+00 nq=12 supp=64
+m=4 th= 3.142 A=  8 B=  0 gidney meas     sim=0.00000000 closed=0.00000000 diff=4.5e-16 workspace_leak=0.0e+00 nq=12 supp=64
+m=4 th= 9.425 A=  8 B= 16 std7   unitary  sim=0.00000000 closed=0.00000000 diff=8.2e-15 workspace_leak=0.0e+00 nq=12 supp=64
+m=4 th= 9.425 A=  8 B= 16 gidney unitary  sim=0.00000000 closed=0.00000000 diff=7.4e-15 workspace_leak=0.0e+00 nq=12 supp=64
+m=4 th= 9.425 A=  8 B= 16 gidney meas     sim=0.00000000 closed=0.00000000 diff=4.8e-16 workspace_leak=0.0e+00 nq=12 supp=64
+m=4 th= 9.415 A=  8 B= 16 std7   unitary  sim=0.00499999 closed=0.00499999 diff=1.5e-15 workspace_leak=0.0e+00 nq=12 supp=64
+m=4 th= 9.415 A=  8 B= 16 gidney unitary  sim=0.00499999 closed=0.00499999 diff=4.5e-16 workspace_leak=0.0e+00 nq=12 supp=64
+m=4 th= 9.415 A=  8 B= 16 gidney meas     sim=0.00499999 closed=0.00499999 diff=4.2e-16 workspace_leak=0.0e+00 nq=12 supp=64
+m=5 th= 0.361 A=  0 B= 13 std7   unitary  sim=0.03069545 closed=0.03069545 diff=1.0e-15 workspace_leak=0.0e+00 nq=23 supp=128
+m=5 th= 0.361 A=  0 B= 13 gidney unitary  sim=0.03069545 closed=0.03069545 diff=1.1e-15 workspace_leak=0.0e+00 nq=23 supp=128
+m=5 th= 0.361 A=  0 B= 13 gidney meas     sim=0.03069545 closed=0.03069545 diff=1.1e-15 workspace_leak=0.0e+00 nq=23 supp=128
+m=5 th= 1.859 A=  7 B=  3 std7   unitary  sim=0.04119247 closed=0.04119247 diff=5.7e-16 workspace_leak=0.0e+00 nq=21 supp=128
+m=5 th= 1.859 A=  7 B=  3 gidney unitary  sim=0.04119247 closed=0.04119247 diff=2.4e-15 workspace_leak=0.0e+00 nq=21 supp=128
+m=5 th= 1.859 A=  7 B=  3 gidney meas     sim=0.04119247 closed=0.04119247 diff=2.3e-15 workspace_leak=0.0e+00 nq=21 supp=128
+m=5 th=11.664 A=  2 B= 23 std7   unitary  sim=0.03953871 closed=0.03953871 diff=4.9e-17 workspace_leak=0.0e+00 nq=24 supp=128
+m=5 th=11.664 A=  2 B= 23 gidney unitary  sim=0.03953871 closed=0.03953871 diff=2.2e-15 workspace_leak=0.0e+00 nq=24 supp=128
+m=5 th=11.664 A=  2 B= 23 gidney meas     sim=0.03953871 closed=0.03953871 diff=1.1e-15 workspace_leak=0.0e+00 nq=24 supp=128
+m=5 th= 0.000 A=  0 B= 16 std7   unitary  sim=0.00000000 closed=0.00000000 diff=9.3e-15 workspace_leak=0.0e+00 nq=14 supp=128
+m=5 th= 0.000 A=  0 B= 16 gidney unitary  sim=0.00000000 closed=0.00000000 diff=8.0e-15 workspace_leak=0.0e+00 nq=14 supp=128
+m=5 th= 0.000 A=  0 B= 16 gidney meas     sim=0.00000000 closed=0.00000000 diff=4.4e-16 workspace_leak=0.0e+00 nq=14 supp=128
+m=5 th= 6.283 A= 32 B= 16 std7   unitary  sim=0.00000000 closed=0.00000000 diff=9.3e-15 workspace_leak=0.0e+00 nq=14 supp=128
+m=5 th= 6.283 A= 32 B= 16 gidney unitary  sim=0.00000000 closed=0.00000000 diff=8.0e-15 workspace_leak=0.0e+00 nq=14 supp=128
+m=5 th= 6.283 A= 32 B= 16 gidney meas     sim=0.00000000 closed=0.00000000 diff=4.6e-16 workspace_leak=0.0e+00 nq=14 supp=128
+m=5 th= 3.142 A= 16 B=  0 std7   unitary  sim=0.00000000 closed=0.00000000 diff=8.9e-15 workspace_leak=0.0e+00 nq=14 supp=128
+m=5 th= 3.142 A= 16 B=  0 gidney unitary  sim=0.00000000 closed=0.00000000 diff=8.0e-15 workspace_leak=0.0e+00 nq=14 supp=128
+m=5 th= 3.142 A= 16 B=  0 gidney meas     sim=0.00000000 closed=0.00000000 diff=4.5e-16 workspace_leak=0.0e+00 nq=14 supp=128
+m=5 th= 9.425 A= 16 B= 32 std7   unitary  sim=0.00000000 closed=0.00000000 diff=8.9e-15 workspace_leak=0.0e+00 nq=14 supp=128
+m=5 th= 9.425 A= 16 B= 32 gidney unitary  sim=0.00000000 closed=0.00000000 diff=8.0e-15 workspace_leak=0.0e+00 nq=14 supp=128
+m=5 th= 9.425 A= 16 B= 32 gidney meas     sim=0.00000000 closed=0.00000000 diff=4.8e-16 workspace_leak=0.0e+00 nq=14 supp=128
+m=5 th= 9.415 A= 16 B= 32 std7   unitary  sim=0.00499999 closed=0.00499999 diff=2.0e-15 workspace_leak=0.0e+00 nq=14 supp=128
+m=5 th= 9.415 A= 16 B= 32 gidney unitary  sim=0.00499999 closed=0.00499999 diff=4.5e-16 workspace_leak=0.0e+00 nq=14 supp=128
+m=5 th= 9.415 A= 16 B= 32 gidney meas     sim=0.00499999 closed=0.00499999 diff=4.3e-16 workspace_leak=0.0e+00 nq=14 supp=128
+m=6 th= 0.885 A=  3 B= 18 std7   unitary  sim=0.01317462 closed=0.01317462 diff=7.8e-15 workspace_leak=0.0e+00 nq=25 supp=256
+m=6 th= 0.885 A=  3 B= 18 gidney unitary  sim=0.01317462 closed=0.01317462 diff=8.8e-15 workspace_leak=0.0e+00 nq=25 supp=256
+m=6 th= 0.885 A=  3 B= 18 gidney meas     sim=0.01317462 closed=0.01317462 diff=9.6e-15 workspace_leak=0.0e+00 nq=25 supp=256
+m=6 th= 1.631 A= 10 B=  9 std7   unitary  sim=0.01213825 closed=0.01213825 diff=8.3e-15 workspace_leak=0.0e+00 nq=23 supp=256
+m=6 th= 1.631 A= 10 B=  9 gidney unitary  sim=0.01213825 closed=0.01213825 diff=5.2e-15 workspace_leak=0.0e+00 nq=23 supp=256
+m=6 th= 1.631 A= 10 B=  9 gidney meas     sim=0.01213825 closed=0.01213825 diff=5.7e-15 workspace_leak=0.0e+00 nq=23 supp=256
+m=6 th=11.917 A=  2 B= 42 std7   unitary  sim=0.02058454 closed=0.02058454 diff=2.0e-15 workspace_leak=0.0e+00 nq=22 supp=256
+m=6 th=11.917 A=  2 B= 42 gidney unitary  sim=0.02058454 closed=0.02058454 diff=2.4e-15 workspace_leak=0.0e+00 nq=22 supp=256
+m=6 th=11.917 A=  2 B= 42 gidney meas     sim=0.02058454 closed=0.02058454 diff=1.7e-15 workspace_leak=0.0e+00 nq=22 supp=256
+m=6 th= 0.000 A=  0 B= 32 std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.1e-14 workspace_leak=0.0e+00 nq=17 supp=256
+m=6 th= 0.000 A=  0 B= 32 gidney unitary  sim=0.00000000 closed=0.00000000 diff=9.9e-15 workspace_leak=0.0e+00 nq=17 supp=256
+m=6 th= 0.000 A=  0 B= 32 gidney meas     sim=0.00000000 closed=0.00000000 diff=6.7e-16 workspace_leak=0.0e+00 nq=17 supp=256
+m=6 th= 6.283 A= 64 B= 32 std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.1e-14 workspace_leak=0.0e+00 nq=17 supp=256
+m=6 th= 6.283 A= 64 B= 32 gidney unitary  sim=0.00000000 closed=0.00000000 diff=9.9e-15 workspace_leak=0.0e+00 nq=17 supp=256
+m=6 th= 6.283 A= 64 B= 32 gidney meas     sim=0.00000000 closed=0.00000000 diff=6.8e-16 workspace_leak=0.0e+00 nq=17 supp=256
+m=6 th= 3.142 A= 32 B=  0 std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.2e-14 workspace_leak=0.0e+00 nq=17 supp=256
+m=6 th= 3.142 A= 32 B=  0 gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.0e-14 workspace_leak=0.0e+00 nq=17 supp=256
+m=6 th= 3.142 A= 32 B=  0 gidney meas     sim=0.00000000 closed=0.00000000 diff=6.8e-16 workspace_leak=0.0e+00 nq=17 supp=256
+m=6 th= 9.425 A= 32 B= 64 std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.2e-14 workspace_leak=0.0e+00 nq=17 supp=256
+m=6 th= 9.425 A= 32 B= 64 gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.0e-14 workspace_leak=0.0e+00 nq=17 supp=256
+m=6 th= 9.425 A= 32 B= 64 gidney meas     sim=0.00000000 closed=0.00000000 diff=6.9e-16 workspace_leak=0.0e+00 nq=17 supp=256
+m=6 th= 9.415 A= 32 B= 64 std7   unitary  sim=0.00499999 closed=0.00499999 diff=2.7e-15 workspace_leak=0.0e+00 nq=17 supp=256
+m=6 th= 9.415 A= 32 B= 64 gidney unitary  sim=0.00499999 closed=0.00499999 diff=3.8e-16 workspace_leak=0.0e+00 nq=17 supp=256
+m=6 th= 9.415 A= 32 B= 64 gidney meas     sim=0.00499999 closed=0.00499999 diff=4.2e-16 workspace_leak=0.0e+00 nq=17 supp=256
+m=7 th= 7.815 A=110 B=108 std7   unitary  sim=0.00968578 closed=0.00968578 diff=3.5e-15 workspace_leak=0.0e+00 nq=30 supp=512
+m=7 th= 7.815 A=110 B=108 gidney unitary  sim=0.00968578 closed=0.00968578 diff=1.5e-15 workspace_leak=0.0e+00 nq=30 supp=512
+m=7 th= 7.815 A=110 B=108 gidney meas     sim=0.00968578 closed=0.00968578 diff=2.0e-15 workspace_leak=0.0e+00 nq=30 supp=512
+m=7 th= 4.637 A=107 B= 17 std7   unitary  sim=0.01045363 closed=0.01045363 diff=1.0e-14 workspace_leak=0.0e+00 nq=36 supp=512
+m=7 th= 4.637 A=107 B= 17 gidney unitary  sim=0.01045363 closed=0.01045363 diff=1.4e-14 workspace_leak=0.0e+00 nq=36 supp=512
+m=7 th= 4.637 A=107 B= 17 gidney meas     sim=0.01045363 closed=0.01045363 diff=1.4e-14 workspace_leak=0.0e+00 nq=36 supp=512
+m=7 th= 6.426 A=128 B= 69 std7   unitary  sim=0.00829791 closed=0.00829791 diff=3.3e-16 workspace_leak=0.0e+00 nq=29 supp=512
+m=7 th= 6.426 A=128 B= 69 gidney unitary  sim=0.00829791 closed=0.00829791 diff=3.9e-15 workspace_leak=0.0e+00 nq=29 supp=512
+m=7 th= 6.426 A=128 B= 69 gidney meas     sim=0.00829791 closed=0.00829791 diff=3.8e-15 workspace_leak=0.0e+00 nq=29 supp=512
+m=7 th= 0.000 A=  0 B= 64 std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.4e-14 workspace_leak=0.0e+00 nq=20 supp=512
+m=7 th= 0.000 A=  0 B= 64 gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.2e-14 workspace_leak=0.0e+00 nq=20 supp=512
+m=7 th= 0.000 A=  0 B= 64 gidney meas     sim=0.00000000 closed=0.00000000 diff=6.7e-16 workspace_leak=0.0e+00 nq=20 supp=512
+m=7 th= 6.283 A=128 B= 64 std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.4e-14 workspace_leak=0.0e+00 nq=20 supp=512
+m=7 th= 6.283 A=128 B= 64 gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.2e-14 workspace_leak=0.0e+00 nq=20 supp=512
+m=7 th= 6.283 A=128 B= 64 gidney meas     sim=0.00000000 closed=0.00000000 diff=6.9e-16 workspace_leak=0.0e+00 nq=20 supp=512
+m=7 th= 3.142 A= 64 B=  0 std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.4e-14 workspace_leak=0.0e+00 nq=20 supp=512
+m=7 th= 3.142 A= 64 B=  0 gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.3e-14 workspace_leak=0.0e+00 nq=20 supp=512
+m=7 th= 3.142 A= 64 B=  0 gidney meas     sim=0.00000000 closed=0.00000000 diff=6.7e-16 workspace_leak=0.0e+00 nq=20 supp=512
+m=7 th= 9.425 A= 64 B=128 std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.4e-14 workspace_leak=0.0e+00 nq=20 supp=512
+m=7 th= 9.425 A= 64 B=128 gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.3e-14 workspace_leak=0.0e+00 nq=20 supp=512
+m=7 th= 9.425 A= 64 B=128 gidney meas     sim=0.00000000 closed=0.00000000 diff=7.4e-16 workspace_leak=0.0e+00 nq=20 supp=512
+m=7 th= 9.415 A= 64 B=128 std7   unitary  sim=0.00499999 closed=0.00499999 diff=3.2e-15 workspace_leak=0.0e+00 nq=20 supp=512
+m=7 th= 9.415 A= 64 B=128 gidney unitary  sim=0.00499999 closed=0.00499999 diff=4.8e-16 workspace_leak=0.0e+00 nq=20 supp=512
+m=7 th= 9.415 A= 64 B=128 gidney meas     sim=0.00499999 closed=0.00499999 diff=2.8e-16 workspace_leak=0.0e+00 nq=20 supp=512
+m=8 th= 8.330 A=195 B=237 std7   unitary  sim=0.00359605 closed=0.00359605 diff=3.1e-15 workspace_leak=0.0e+00 nq=41 supp=1024
+m=8 th= 8.330 A=195 B=237 gidney unitary  sim=0.00359605 closed=0.00359605 diff=8.7e-15 workspace_leak=0.0e+00 nq=41 supp=1024
+m=8 th= 8.330 A=195 B=237 gidney meas     sim=0.00359605 closed=0.00359605 diff=8.4e-15 workspace_leak=0.0e+00 nq=41 supp=1024
+m=8 th= 3.460 A=148 B=  2 std7   unitary  sim=0.00593554 closed=0.00593554 diff=5.3e-15 workspace_leak=0.0e+00 nq=37 supp=1024
+m=8 th= 3.460 A=148 B=  2 gidney unitary  sim=0.00593554 closed=0.00593554 diff=7.4e-15 workspace_leak=0.0e+00 nq=37 supp=1024
+m=8 th= 3.460 A=148 B=  2 gidney meas     sim=0.00593554 closed=0.00593554 diff=7.1e-15 workspace_leak=0.0e+00 nq=37 supp=1024
+m=8 th= 1.734 A= 45 B= 30 std7   unitary  sim=0.00587958 closed=0.00587958 diff=8.8e-15 workspace_leak=0.0e+00 nq=40 supp=1024
+m=8 th= 1.734 A= 45 B= 30 gidney unitary  sim=0.00587958 closed=0.00587958 diff=8.2e-15 workspace_leak=0.0e+00 nq=40 supp=1024
+m=8 th= 1.734 A= 45 B= 30 gidney meas     sim=0.00587958 closed=0.00587958 diff=7.3e-15 workspace_leak=0.0e+00 nq=40 supp=1024
+m=8 th= 0.000 A=  0 B=128 std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.7e-14 workspace_leak=0.0e+00 nq=23 supp=1024
+m=8 th= 0.000 A=  0 B=128 gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.4e-14 workspace_leak=0.0e+00 nq=23 supp=1024
+m=8 th= 0.000 A=  0 B=128 gidney meas     sim=0.00000000 closed=0.00000000 diff=7.8e-16 workspace_leak=0.0e+00 nq=23 supp=1024
+m=8 th= 6.283 A=256 B=128 std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.7e-14 workspace_leak=0.0e+00 nq=23 supp=1024
+m=8 th= 6.283 A=256 B=128 gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.4e-14 workspace_leak=0.0e+00 nq=23 supp=1024
+m=8 th= 6.283 A=256 B=128 gidney meas     sim=0.00000000 closed=0.00000000 diff=7.8e-16 workspace_leak=0.0e+00 nq=23 supp=1024
+m=8 th= 3.142 A=128 B=  0 std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.6e-14 workspace_leak=0.0e+00 nq=23 supp=1024
+m=8 th= 3.142 A=128 B=  0 gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.4e-14 workspace_leak=0.0e+00 nq=23 supp=1024
+m=8 th= 3.142 A=128 B=  0 gidney meas     sim=0.00000000 closed=0.00000000 diff=7.9e-16 workspace_leak=0.0e+00 nq=23 supp=1024
+m=8 th= 9.425 A=128 B=256 std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.6e-14 workspace_leak=0.0e+00 nq=23 supp=1024
+m=8 th= 9.425 A=128 B=256 gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.4e-14 workspace_leak=0.0e+00 nq=23 supp=1024
+m=8 th= 9.425 A=128 B=256 gidney meas     sim=0.00000000 closed=0.00000000 diff=7.8e-16 workspace_leak=0.0e+00 nq=23 supp=1024
+m=8 th= 9.415 A=129 B=256 std7   unitary  sim=0.00281284 closed=0.00281284 diff=1.1e-14 workspace_leak=0.0e+00 nq=28 supp=1024
+m=8 th= 9.415 A=129 B=256 gidney unitary  sim=0.00281284 closed=0.00281284 diff=6.0e-15 workspace_leak=0.0e+00 nq=28 supp=1024
+m=8 th= 9.415 A=129 B=256 gidney meas     sim=0.00281284 closed=0.00281284 diff=5.9e-15 workspace_leak=0.0e+00 nq=28 supp=1024
+max |sim - closed form| = 1.6661027043602933e-14

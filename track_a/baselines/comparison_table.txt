@@ -1,0 +1,78 @@
+
+### eps = 1e-03
+| method | b | qubits | T-count | T-depth | total depth | qubits x T-depth |
+|---|---|---|---|---|---|---|
+| gridsynth (fit of pygridsynth) [M] |  | 1 | 33 | 33 | 90 | 33 |
+| Vasconcelos, paper + all fixes, Gidney AND [M] |  | 188 | 880 | 40 | 340 | 7520 |
+| Vasconcelos, one-comparator (E006), Gidney AND [M] |  | 71 | 504 | 46 | 406 | 3266 |
+| phase gradient, Gidney ripple adder [B] | 12 | 36 | 44 | 22 | 214 | 792 |
+| phase gradient, DKRS log-depth adder [B] | 12 | 41 | 294 | 36 | 165 | 1476 |
+| phase gradient, ripple, incl. one-time gradient prep (single use) [B+M] | 12 | 36 | 454 | 67 | 335 | 2430 |
+| Kim-Laakkonen online only, catalyst given (tight b) [B] | 13 | 39 | 52 | 2 | 32 | 78 |
+| Kim-Laakkonen incl. Section-5 catalyst prep (tight b) [B+M] | 13 | 16396 | 66009 | 84 | 1173 | 1.37e+06 |
+| Kim-Laakkonen incl. Section-5 prep, Thm-11 constants [B+M] | 27 | 2.68e+08 | 1.07e+09 | 164 | 3901 | 4.40e+10 |
+
+### eps = 1e-06
+| method | b | qubits | T-count | T-depth | total depth | qubits x T-depth |
+|---|---|---|---|---|---|---|
+| gridsynth (fit of pygridsynth) [M] |  | 1 | 63 | 63 | 165 | 63 |
+| Vasconcelos, paper + all fixes, Gidney AND [M] |  | 348 | 1680 | 50 | 416 | 17400 |
+| Vasconcelos, one-comparator (E006), Gidney AND [M] |  | 125 | 900 | 56 | 488 | 7000 |
+| phase gradient, Gidney ripple adder [B] | 22 | 66 | 84 | 42 | 406 | 2772 |
+| phase gradient, DKRS log-depth adder [B] | 22 | 80 | 672 | 48 | 211 | 3840 |
+| phase gradient, ripple, incl. one-time gradient prep (single use) [B+M] | 22 | 66 | 1584 | 121 | 611 | 7978 |
+| Kim-Laakkonen online only, catalyst given (tight b) [B] | 23 | 69 | 92 | 2 | 38 | 138 |
+| Kim-Laakkonen incl. Section-5 catalyst prep (tight b) [B+M] | 23 | 1.68e+07 | 6.71e+07 | 141 | 2963 | 2.37e+09 |
+| Kim-Laakkonen incl. Section-5 prep, Thm-11 constants [B+M] | 47 | 2.81e+14 | 1.13e+15 | 276 | 10523 | 7.78e+16 |
+
+### eps = 1e-10
+| method | b | qubits | T-count | T-depth | total depth | qubits x T-depth |
+|---|---|---|---|---|---|---|
+| gridsynth (fit of pygridsynth) [M] |  | 1 | 103 | 103 | 265 | 103 |
+| Vasconcelos, paper + all fixes, Gidney AND [M] |  | 556 | 2720 | 60 | 492 | 33360 |
+| Vasconcelos, one-comparator (E006), Gidney AND [M] |  | 209 | 1516 | 66 | 570 | 13794 |
+| phase gradient, Gidney ripple adder [B] | 35 | 105 | 136 | 68 | 655 | 7140 |
+| phase gradient, DKRS log-depth adder [B] | 35 | 132 | 1192 | 60 | 257 | 7920 |
+| phase gradient, ripple, incl. one-time gradient prep (single use) [B+M] | 35 | 105 | 4020 | 189 | 966 | 19881 |
+| Kim-Laakkonen online only, catalyst given (tight b) [B] | 36 | 108 | 144 | 2 | 49 | 216 |
+| Kim-Laakkonen incl. Section-5 catalyst prep (tight b) [B+M] | 36 | 1.37e+11 | 5.50e+11 | 215 | 6485 | 2.95e+13 |
+| Kim-Laakkonen incl. Section-5 prep, Thm-11 constants [B+M] | 74 | 3.78e+22 | 1.51e+23 | 427 | 24525 | 1.61e+25 |
+
+### eps = 1e-15
+| method | b | qubits | T-count | T-depth | total depth | qubits x T-depth |
+|---|---|---|---|---|---|---|
+| gridsynth (fit of pygridsynth) [M] |  | 1 | 153 | 153 | 391 | 153 |
+| Vasconcelos, paper + all fixes, Gidney AND [M] |  | 828 | 4080 | 60 | 492 | 49680 |
+| Vasconcelos, one-comparator (E006), Gidney AND [M] |  | 305 | 2220 | 66 | 570 | 20130 |
+| phase gradient, Gidney ripple adder [B] | 52 | 156 | 204 | 102 | 978 | 15912 |
+| phase gradient, DKRS log-depth adder [B] | 52 | 198 | 1828 | 66 | 279 | 13068 |
+| phase gradient, ripple, incl. one-time gradient prep (single use) [B+M] | 52 | 156 | 8703 | 275 | 1418 | 42966 |
+| Kim-Laakkonen online only, catalyst given (tight b) [B] | 53 | 159 | 212 | 2 | 58 | 318 |
+| Kim-Laakkonen incl. Section-5 catalyst prep (tight b) [B+M] | 53 | 1.80e+16 | 7.21e+16 | 310 | 13125 | 5.59e+18 |
+| Kim-Laakkonen incl. Section-5 prep, Thm-11 constants [B+M] | 107 | 3.25e+32 | 1.30e+33 | 610 | 49547 | 1.98e+35 |
+
+### eps = 1e-20
+| method | b | qubits | T-count | T-depth | total depth | qubits x T-depth |
+|---|---|---|---|---|---|---|
+| gridsynth (fit of pygridsynth) [M] |  | 1 | 204 | 204 | 516 | 204 |
+| Vasconcelos, paper + all fixes, Gidney AND [M] |  | 1084 | 5360 | 70 | 568 | 75880 |
+| Vasconcelos, one-comparator (E006), Gidney AND [M] |  | 407 | 2968 | 76 | 652 | 30932 |
+| phase gradient, Gidney ripple adder [B] | 69 | 207 | 272 | 136 | 1303 | 28152 |
+| phase gradient, DKRS log-depth adder [B] | 69 | 267 | 2530 | 72 | 303 | 19224 |
+| phase gradient, ripple, incl. one-time gradient prep (single use) [B+M] | 69 | 207 | 15120 | 361 | 1872 | 74717 |
+| Kim-Laakkonen online only, catalyst given (tight b) [B] | 69 | 207 | 276 | 2 | 75 | 414 |
+| Kim-Laakkonen incl. Section-5 catalyst prep (tight b) [B+M] | 69 | 1.18e+21 | 4.72e+21 | 400 | 21493 | 4.72e+23 |
+| Kim-Laakkonen incl. Section-5 prep, Thm-11 constants [B+M] | 140 | 2.79e+42 | 1.12e+43 | 794 | 83290 | 2.21e+45 |
+
+### eps = 1e-30
+| method | b | qubits | T-count | T-depth | total depth | qubits x T-depth |
+|---|---|---|---|---|---|---|
+| gridsynth (fit of pygridsynth) [M] |  | 1 | 304 | 304 | 766 | 304 |
+| Vasconcelos, paper + all fixes, Gidney AND [M] |  | 1628 | 8080 | 70 | 568 | 1.14e+05 |
+| Vasconcelos, one-comparator (E006), Gidney AND [M] |  | 605 | 4420 | 76 | 652 | 45980 |
+| phase gradient, Gidney ripple adder [B] | 102 | 306 | 404 | 202 | 1930 | 61812 |
+| phase gradient, DKRS log-depth adder [B] | 102 | 397 | 3806 | 78 | 325 | 30966 |
+| phase gradient, ripple, incl. one-time gradient prep (single use) [B+M] | 102 | 306 | 32795 | 529 | 2754 | 1.62e+05 |
+| Kim-Laakkonen online only, catalyst given (tight b) [B] | 103 | 309 | 412 | 2 | 96 | 618 |
+| Kim-Laakkonen incl. Section-5 catalyst prep (tight b) [B+M] | 103 | 2.03e+31 | 8.11e+31 | 589 | 46059 | 1.19e+34 |
+| Kim-Laakkonen incl. Section-5 prep, Thm-11 constants [B+M] | 207 | 4.11e+62 | 1.65e+63 | 1164 | 1.79e+05 | 4.79e+65 |

@@ -1,0 +1,85 @@
+m= 1 neg k=1    bs=[1]  all thresholds ok: True   [M=Q-1] layers=7 wide=0 maxctrl=0 maxfan=0 qubits=4
+m= 1 neg k=bin  bs=[2]  all thresholds ok: True   [M=Q-1] layers=7 wide=0 maxctrl=0 maxfan=0 qubits=4
+m= 1 xor k=1    bs=[1]  all thresholds ok: True   [M=Q-1] layers=7 wide=0 maxctrl=0 maxfan=0 qubits=4
+m= 1 xor k=bin  bs=[2]  all thresholds ok: True   [M=Q-1] layers=7 wide=0 maxctrl=0 maxfan=0 qubits=4
+m= 2 neg k=1    bs=[2]  all thresholds ok: True   [M=Q-1] layers=14 wide=6 maxctrl=2 maxfan=0 qubits=12
+m= 2 neg k=2    bs=[2, 2]  all thresholds ok: True   [M=Q-1] layers=14 wide=6 maxctrl=2 maxfan=0 qubits=12
+m= 2 neg k=3    bs=[2, 2, 2]  all thresholds ok: True   [M=Q-1] layers=14 wide=6 maxctrl=2 maxfan=0 qubits=12
+m= 2 neg k=4    bs=[2, 2, 2, 2]  all thresholds ok: True   [M=Q-1] layers=14 wide=6 maxctrl=2 maxfan=0 qubits=12
+m= 2 neg k=bin  bs=[2]  all thresholds ok: True   [M=Q-1] layers=14 wide=6 maxctrl=2 maxfan=0 qubits=12
+m= 2 xor k=1    bs=[2]  all thresholds ok: True   [M=Q-1] layers=14 wide=6 maxctrl=2 maxfan=2 qubits=12
+m= 2 xor k=2    bs=[2, 2]  all thresholds ok: True   [M=Q-1] layers=14 wide=6 maxctrl=2 maxfan=2 qubits=12
+m= 2 xor k=3    bs=[2, 2, 2]  all thresholds ok: True   [M=Q-1] layers=14 wide=6 maxctrl=2 maxfan=2 qubits=12
+m= 2 xor k=4    bs=[2, 2, 2, 2]  all thresholds ok: True   [M=Q-1] layers=14 wide=6 maxctrl=2 maxfan=2 qubits=12
+m= 2 xor k=bin  bs=[2]  all thresholds ok: True   [M=Q-1] layers=14 wide=6 maxctrl=2 maxfan=2 qubits=12
+m= 3 neg k=1    bs=[3]  all thresholds ok: True   [M=Q-1] layers=14 wide=10 maxctrl=3 maxfan=2 qubits=18
+m= 3 neg k=2    bs=[2, 3]  all thresholds ok: True   [M=Q-1] layers=18 wide=10 maxctrl=2 maxfan=0 qubits=20
+m= 3 neg k=3    bs=[2, 2, 2]  all thresholds ok: True   [M=Q-1] layers=18 wide=10 maxctrl=2 maxfan=0 qubits=20
+m= 3 neg k=4    bs=[2, 2, 2, 2]  all thresholds ok: True   [M=Q-1] layers=18 wide=10 maxctrl=2 maxfan=0 qubits=20
+m= 3 neg k=bin  bs=[2, 2]  all thresholds ok: True   [M=Q-1] layers=18 wide=10 maxctrl=2 maxfan=0 qubits=20
+m= 3 xor k=1    bs=[3]  all thresholds ok: True   [M=Q-1] layers=14 wide=10 maxctrl=3 maxfan=3 qubits=18
+m= 3 xor k=2    bs=[2, 3]  all thresholds ok: True   [M=Q-1] layers=18 wide=10 maxctrl=2 maxfan=2 qubits=20
+m= 3 xor k=3    bs=[2, 2, 2]  all thresholds ok: True   [M=Q-1] layers=18 wide=10 maxctrl=2 maxfan=2 qubits=20
+m= 3 xor k=4    bs=[2, 2, 2, 2]  all thresholds ok: True   [M=Q-1] layers=18 wide=10 maxctrl=2 maxfan=2 qubits=20
+m= 3 xor k=bin  bs=[2, 2]  all thresholds ok: True   [M=Q-1] layers=18 wide=10 maxctrl=2 maxfan=2 qubits=20
+m= 4 neg k=1    bs=[4]  all thresholds ok: True   [M=Q-1] layers=14 wide=10 maxctrl=4 maxfan=3 qubits=25
+m= 4 neg k=2    bs=[2, 3]  all thresholds ok: True   [M=Q-1] layers=18 wide=10 maxctrl=2 maxfan=0 qubits=28
+m= 4 neg k=3    bs=[2, 2, 3]  all thresholds ok: True   [M=Q-1] layers=18 wide=10 maxctrl=2 maxfan=0 qubits=28
+m= 4 neg k=4    bs=[2, 2, 2, 3]  all thresholds ok: True   [M=Q-1] layers=18 wide=10 maxctrl=2 maxfan=0 qubits=28
+m= 4 neg k=bin  bs=[2, 2]  all thresholds ok: True   [M=Q-1] layers=18 wide=10 maxctrl=2 maxfan=0 qubits=28
+m= 4 xor k=1    bs=[4]  all thresholds ok: True   [M=Q-1] layers=14 wide=10 maxctrl=4 maxfan=4 qubits=25
+m= 4 xor k=2    bs=[2, 3]  all thresholds ok: True   [M=Q-1] layers=18 wide=10 maxctrl=2 maxfan=2 qubits=28
+m= 4 xor k=3    bs=[2, 2, 3]  all thresholds ok: True   [M=Q-1] layers=18 wide=10 maxctrl=2 maxfan=2 qubits=28
+m= 4 xor k=4    bs=[2, 2, 2, 3]  all thresholds ok: True   [M=Q-1] layers=18 wide=10 maxctrl=2 maxfan=2 qubits=28
+m= 4 xor k=bin  bs=[2, 2]  all thresholds ok: True   [M=Q-1] layers=18 wide=10 maxctrl=2 maxfan=2 qubits=28
+m= 5 neg k=1    bs=[5]  all thresholds ok: True   [M=Q-1] layers=14 wide=10 maxctrl=5 maxfan=4 qubits=33
+m= 5 neg k=2    bs=[2, 3]  all thresholds ok: True   [M=Q-1] layers=18 wide=12 maxctrl=3 maxfan=2 qubits=34
+m= 5 neg k=3    bs=[2, 2, 3]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=0 qubits=36
+m= 5 neg k=4    bs=[2, 2, 2, 3]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=0 qubits=36
+m= 5 neg k=bin  bs=[2, 2, 2]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=0 qubits=36
+m= 5 xor k=1    bs=[5]  all thresholds ok: True   [M=Q-1] layers=14 wide=10 maxctrl=5 maxfan=5 qubits=33
+m= 5 xor k=2    bs=[2, 3]  all thresholds ok: True   [M=Q-1] layers=18 wide=12 maxctrl=3 maxfan=3 qubits=34
+m= 5 xor k=3    bs=[2, 2, 3]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=2 qubits=36
+m= 5 xor k=4    bs=[2, 2, 2, 3]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=2 qubits=36
+m= 5 xor k=bin  bs=[2, 2, 2]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=2 qubits=36
+m= 6 neg k=1    bs=[6]  all thresholds ok: True   [M=Q-1] layers=14 wide=10 maxctrl=6 maxfan=5 qubits=42
+m= 6 neg k=2    bs=[2, 4]  all thresholds ok: True   [M=Q-1] layers=18 wide=12 maxctrl=3 maxfan=2 qubits=42
+m= 6 neg k=3    bs=[2, 2, 3]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=0 qubits=44
+m= 6 neg k=4    bs=[2, 2, 2, 3]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=0 qubits=44
+m= 6 neg k=bin  bs=[2, 2, 2]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=0 qubits=44
+m= 6 xor k=1    bs=[6]  all thresholds ok: True   [M=Q-1] layers=14 wide=10 maxctrl=6 maxfan=6 qubits=42
+m= 6 xor k=2    bs=[2, 4]  all thresholds ok: True   [M=Q-1] layers=18 wide=12 maxctrl=3 maxfan=3 qubits=42
+m= 6 xor k=3    bs=[2, 2, 3]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=2 qubits=44
+m= 6 xor k=4    bs=[2, 2, 2, 3]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=2 qubits=44
+m= 6 xor k=bin  bs=[2, 2, 2]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=2 qubits=44
+m= 7 neg k=1    bs=[7]  all thresholds ok: True   [M=Q-1] layers=14 wide=10 maxctrl=7 maxfan=6 qubits=52
+m= 7 neg k=2    bs=[2, 4]  all thresholds ok: True   [M=Q-1] layers=18 wide=12 maxctrl=4 maxfan=3 qubits=49
+m= 7 neg k=3    bs=[2, 2, 4]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=0 qubits=52
+m= 7 neg k=4    bs=[2, 2, 2, 3]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=0 qubits=52
+m= 7 neg k=bin  bs=[2, 2, 2]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=0 qubits=52
+m= 7 xor k=1    bs=[7]  all thresholds ok: True   [M=Q-1] layers=14 wide=10 maxctrl=7 maxfan=7 qubits=52
+m= 7 xor k=2    bs=[2, 4]  all thresholds ok: True   [M=Q-1] layers=18 wide=12 maxctrl=4 maxfan=4 qubits=49
+m= 7 xor k=3    bs=[2, 2, 4]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=2 qubits=52
+m= 7 xor k=4    bs=[2, 2, 2, 3]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=2 qubits=52
+m= 7 xor k=bin  bs=[2, 2, 2]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=2 qubits=52
+m= 8 neg k=1    bs=[8]  all thresholds ok: True   [M=Q-1] layers=14 wide=10 maxctrl=8 maxfan=7 qubits=63
+m= 8 neg k=2    bs=[2, 4]  all thresholds ok: True   [M=Q-1] layers=18 wide=12 maxctrl=4 maxfan=3 qubits=57
+m= 8 neg k=3    bs=[2, 2, 4]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=0 qubits=60
+m= 8 neg k=4    bs=[2, 2, 2, 4]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=0 qubits=60
+m= 8 neg k=bin  bs=[2, 2, 2]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=0 qubits=60
+m= 8 xor k=1    bs=[8]  all thresholds ok: True   [M=Q-1] layers=14 wide=10 maxctrl=8 maxfan=8 qubits=63
+m= 8 xor k=2    bs=[2, 4]  all thresholds ok: True   [M=Q-1] layers=18 wide=12 maxctrl=4 maxfan=4 qubits=57
+m= 8 xor k=3    bs=[2, 2, 4]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=2 qubits=60
+m= 8 xor k=4    bs=[2, 2, 2, 4]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=2 qubits=60
+m= 8 xor k=bin  bs=[2, 2, 2]  all thresholds ok: True   [M=Q-1] layers=22 wide=14 maxctrl=2 maxfan=2 qubits=60
+m= 9 neg k=1    bs=[9]  all thresholds ok: True   [M=Q-1] layers=14 wide=10 maxctrl=9 maxfan=8 qubits=75
+m= 9 neg k=2    bs=[3, 5]  all thresholds ok: True   [M=Q-1] layers=18 wide=14 maxctrl=3 maxfan=2 qubits=60
+m= 9 neg k=3    bs=[2, 2, 4]  all thresholds ok: True   [M=Q-1] layers=22 wide=16 maxctrl=3 maxfan=2 qubits=66
+m= 9 neg k=4    bs=[2, 2, 2, 4]  all thresholds ok: True   [M=Q-1] layers=26 wide=18 maxctrl=2 maxfan=0 qubits=68
+m= 9 neg k=bin  bs=[2, 2, 2, 2]  all thresholds ok: True   [M=Q-1] layers=26 wide=18 maxctrl=2 maxfan=0 qubits=68
+m= 9 xor k=1    bs=[9]  all thresholds ok: True   [M=Q-1] layers=14 wide=10 maxctrl=9 maxfan=9 qubits=75
+m= 9 xor k=2    bs=[3, 5]  all thresholds ok: True   [M=Q-1] layers=18 wide=14 maxctrl=3 maxfan=3 qubits=60
+m= 9 xor k=3    bs=[2, 2, 4]  all thresholds ok: True   [M=Q-1] layers=22 wide=16 maxctrl=3 maxfan=3 qubits=66
+m= 9 xor k=4    bs=[2, 2, 2, 4]  all thresholds ok: True   [M=Q-1] layers=26 wide=18 maxctrl=2 maxfan=2 qubits=68
+m= 9 xor k=bin  bs=[2, 2, 2, 2]  all thresholds ok: True   [M=Q-1] layers=26 wide=18 maxctrl=2 maxfan=2 qubits=68
+total (m,k,M) combinations checked: 10124

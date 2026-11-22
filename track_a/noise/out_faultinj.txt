@@ -1,0 +1,47 @@
+fault-free outcome-independence check (max trace distance between two outcome trajectories): 0.0
+
+== kind one: mean damage (trace distance; single-qubit Pauli on a data qubit = 0.785) and fraction of faults with damage > 1e-6
+ m role     type  n_samp   mean d    +-se  frac>0 gap-wtd mean | locations in circuit (gate/idle layers)
+ 2 sys      gate       2   0.7647  0.0000   1.000       0.7647 | 3 / 120
+ 2 persist  gate      88   0.3623  0.0243   0.795       0.4056 | 171 / 294
+ 2 anc      gate     143   0.3048  0.0188   0.776       0.2056 | 263 / 611
+ 2 anc      meas       7   0.2961  0.0519   0.857          nan | 13 / 611
+ 3 persist  gate      75   0.2124  0.0161   0.773       0.2045 | 230 / 553
+ 3 anc      gate     162   0.1801  0.0099   0.784       0.1408 | 454 / 1401
+ 3 anc      meas       3   0.2165  0.0895   0.667          nan | 21 / 1401
+ 4 sys      gate       1   0.5570  0.0000   1.000          nan | 3 / 170
+ 4 persist  gate      73   0.0924  0.0085   0.753       0.0784 | 283 / 807
+ 4 anc      gate     160   0.1065  0.0053   0.856       0.0754 | 714 / 2403
+ 4 anc      meas       6   0.2135  0.0233   1.000          nan | 32 / 2403
+ 5 sys      gate       1   0.4025  0.0000   1.000       0.4025 | 3 / 196
+ 5 persist  gate      89   0.0920  0.0078   0.775       0.0972 | 342 / 1198
+ 5 anc      gate     262   0.0992  0.0053   0.763       0.0852 | 905 / 3789
+ 5 anc      meas       8   0.1747  0.0533   0.625          nan | 40 / 3789
+ 6 persist  gate      80   0.0547  0.0062   0.775       0.0282 | 395 / 1400
+ 6 anc      gate     209   0.0829  0.0057   0.789       0.0653 | 1165 / 4743
+ 6 anc      meas      11   0.1541  0.0493   0.545          nan | 51 / 4743
+
+== kind four: mean damage (trace distance; single-qubit Pauli on a data qubit = 0.785) and fraction of faults with damage > 1e-6
+ m role     type  n_samp   mean d    +-se  frac>0 gap-wtd mean | locations in circuit (gate/idle layers)
+ 2 sys      gate       5   0.6601  0.0202   1.000          nan | 15 / 122
+ 2 persist  gate      85   0.2590  0.0177   0.812       0.2901 | 251 / 468
+ 2 anc      gate     147   0.2018  0.0138   0.721       0.1043 | 396 / 938
+ 2 anc      meas       3   0.0000  0.0000   0.000          nan | 16 / 938
+ 3 sys      gate       3   0.6479  0.0798   1.000       0.7648 | 15 / 172
+ 3 persist  gate      72   0.3425  0.0199   0.875       0.3659 | 344 / 860
+ 3 anc      gate     156   0.2461  0.0146   0.769       0.2270 | 694 / 2504
+ 3 anc      meas       9   0.1766  0.0671   0.444          nan | 27 / 2504
+ 4 sys      gate       2   0.6695  0.0142   1.000          nan | 15 / 176
+ 4 persist  gate      81   0.2655  0.0177   0.827       0.3373 | 426 / 1053
+ 4 anc      gate     153   0.2060  0.0124   0.758       0.1613 | 940 / 3739
+ 4 anc      meas       4   0.1775  0.0917   0.500          nan | 35 / 3739
+ 5 sys      gate       5   0.5148  0.0471   1.000       0.5823 | 15 / 200
+ 5 persist  gate     105   0.1792  0.0121   0.781       0.1847 | 527 / 1439
+ 5 anc      gate     240   0.1441  0.0078   0.746       0.1312 | 1293 / 5925
+ 5 anc      meas      10   0.1645  0.0418   0.700          nan | 49 / 5925
+ 6 sys      gate       1   0.5357  0.0000   1.000          nan | 15 / 202
+ 6 persist  gate      75   0.1614  0.0139   0.747       0.1942 | 601 / 1670
+ 6 anc      gate     216   0.1454  0.0077   0.769       0.1602 | 1547 / 7493
+ 6 anc      meas       8   0.1744  0.0291   1.000          nan | 57 / 7493
+
+kappa.json: {"gate": {"sys": 0.45869002097709993, "persist": 0.13559417297258666, "anc": 0.12163953716664763}, "idle": {"sys": 0.4924339365906771, "persist": 0.14090722087279614, "anc": 0.10816791300568562}, "meas": 0.16957268897537253, "source": "fault injection m=5 (pooled 'one' and 'four' circuits), E902"}

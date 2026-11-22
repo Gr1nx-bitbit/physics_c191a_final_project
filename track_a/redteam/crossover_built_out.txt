@@ -1,0 +1,25 @@
+crossover k (construction wins for eps <= 10^-k); 'never' = still losing at 1e-300
+
+--- gridsynth baseline: model
+one   gidney c=2.00: T-depth: 3; T-depth, no T-prep hoist: 6; total depth: 21; total depth, meas=3 layers: 24; total depth, meas=10 layers: 34; total depth, meas=30 layers: 81; qubits x T-depth: never
+paper gidney c=2.83: T-depth: 3; T-depth, no T-prep hoist: 4; total depth: 20; total depth, meas=3 layers: 23; total depth, meas=10 layers: 33; total depth, meas=30 layers: 69; qubits x T-depth: never
+one   amm    c=2.00: T-depth: 23; total depth: 41; qubits x T-depth: never
+paper amm    c=2.83: T-depth: 23; total depth: 42; qubits x T-depth: never
+
+--- gridsynth baseline: merged
+one   gidney c=2.00: T-depth: 3; T-depth, no T-prep hoist: 6; total depth: 26; total depth, meas=3 layers: 30; total depth, meas=10 layers: 49; total depth, meas=30 layers: 102; qubits x T-depth: never
+paper gidney c=2.83: T-depth: 3; T-depth, no T-prep hoist: 4; total depth: 26; total depth, meas=3 layers: 29; total depth, meas=10 layers: 47; total depth, meas=30 layers: 97; qubits x T-depth: never
+one   amm    c=2.00: T-depth: 23; total depth: 52; qubits x T-depth: never
+paper amm    c=2.83: T-depth: 23; total depth: 52; qubits x T-depth: never
+
+--- gridsynth baseline: achieved
+one   gidney c=2.00: T-depth: 3; T-depth, no T-prep hoist: 6; total depth: 21; total depth, meas=3 layers: 24; total depth, meas=10 layers: 35; total depth, meas=30 layers: 82; qubits x T-depth: never
+paper gidney c=2.83: T-depth: 3; T-depth, no T-prep hoist: 6; total depth: 21; total depth, meas=3 layers: 23; total depth, meas=10 layers: 33; total depth, meas=30 layers: 78; qubits x T-depth: never
+one   amm    c=2.00: T-depth: 23; total depth: 41; qubits x T-depth: never
+paper amm    c=2.83: T-depth: 23; total depth: 42; qubits x T-depth: never
+
+--- gridsynth baseline: merged+achieved
+one   gidney c=2.00: T-depth: 3; T-depth, no T-prep hoist: 6; total depth: 27; total depth, meas=3 layers: 30; total depth, meas=10 layers: 49; total depth, meas=30 layers: 102; qubits x T-depth: never
+paper gidney c=2.83: T-depth: 3; T-depth, no T-prep hoist: 6; total depth: 26; total depth, meas=3 layers: 30; total depth, meas=10 layers: 47; total depth, meas=30 layers: 97; qubits x T-depth: never
+one   amm    c=2.00: T-depth: 23; total depth: 52; qubits x T-depth: never
+paper amm    c=2.83: T-depth: 23; total depth: 53; qubits x T-depth: never

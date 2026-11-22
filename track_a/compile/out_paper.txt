@@ -1,0 +1,505 @@
+m=4 th=10.116 paper_ns  ns=[5, 3, 0, 8] seq     std7   unitary  sim=0.11389036 closed=0.11389036 diff=1.7e-15 leak=0.0e+00 nq=20
+m=4 th=10.116 paper_ns  ns=[5, 3, 0, 8] seq     gidney unitary  sim=0.11389036 closed=0.11389036 diff=2.3e-15 leak=0.0e+00 nq=20
+m=4 th=10.116 paper_ns  ns=[5, 3, 0, 8] seq     gidney meas     sim=0.11389036 closed=0.11389036 diff=6.0e-16 leak=0.0e+00 nq=20
+m=4 th=10.116 paper_ns  ns=[5, 3, 0, 8] par     std7   unitary  sim=0.11389036 closed=0.11389036 diff=1.2e-15 leak=0.0e+00 nq=28
+m=4 th=10.116 paper_ns  ns=[5, 3, 0, 8] par     gidney unitary  sim=0.11389036 closed=0.11389036 diff=1.3e-15 leak=0.0e+00 nq=28
+m=4 th=10.116 paper_ns  ns=[5, 3, 0, 8] par     gidney meas     sim=0.11389036 closed=0.11389036 diff=6.0e-16 leak=0.0e+00 nq=28
+m=4 th=10.116 paper_ns  ns=[5, 3, 0, 8] persist std7   unitary  sim=0.11389036 closed=0.11389036 diff=6.2e-16 leak=0.0e+00 nq=28
+m=4 th=10.116 paper_ns  ns=[5, 3, 0, 8] persist gidney unitary  sim=0.11389036 closed=0.11389036 diff=1.1e-15 leak=0.0e+00 nq=28
+m=4 th=10.116 paper_ns  ns=[5, 3, 0, 8] persist gidney meas     sim=0.11389036 closed=0.11389036 diff=5.6e-16 leak=0.0e+00 nq=28
+m=4 th=10.116 tight_ns  ns=[6, 3, 0, 7] seq     std7   unitary  sim=0.10155128 closed=0.10155128 diff=2.1e-15 leak=0.0e+00 nq=19
+m=4 th=10.116 tight_ns  ns=[6, 3, 0, 7] seq     gidney unitary  sim=0.10155128 closed=0.10155128 diff=9.3e-16 leak=0.0e+00 nq=19
+m=4 th=10.116 tight_ns  ns=[6, 3, 0, 7] seq     gidney meas     sim=0.10155128 closed=0.10155128 diff=5.7e-16 leak=0.0e+00 nq=19
+m=4 th=10.116 tight_ns  ns=[6, 3, 0, 7] par     std7   unitary  sim=0.10155128 closed=0.10155128 diff=1.6e-15 leak=0.0e+00 nq=33
+m=4 th=10.116 tight_ns  ns=[6, 3, 0, 7] par     gidney unitary  sim=0.10155128 closed=0.10155128 diff=4.9e-16 leak=0.0e+00 nq=33
+m=4 th=10.116 tight_ns  ns=[6, 3, 0, 7] par     gidney meas     sim=0.10155128 closed=0.10155128 diff=6.8e-16 leak=0.0e+00 nq=33
+m=4 th=10.116 tight_ns  ns=[6, 3, 0, 7] persist std7   unitary  sim=0.10155128 closed=0.10155128 diff=1.4e-15 leak=0.0e+00 nq=33
+m=4 th=10.116 tight_ns  ns=[6, 3, 0, 7] persist gidney unitary  sim=0.10155128 closed=0.10155128 diff=1.2e-16 leak=0.0e+00 nq=33
+m=4 th=10.116 tight_ns  ns=[6, 3, 0, 7] persist gidney meas     sim=0.10155128 closed=0.10155128 diff=5.4e-16 leak=0.0e+00 nq=33
+m=4 th=10.153 paper_ns  ns=[5, 3, 0, 8] seq     std7   unitary  sim=0.13043110 closed=0.13043110 diff=1.1e-15 leak=0.0e+00 nq=20
+m=4 th=10.153 paper_ns  ns=[5, 3, 0, 8] seq     gidney unitary  sim=0.13043110 closed=0.13043110 diff=3.0e-15 leak=0.0e+00 nq=20
+m=4 th=10.153 paper_ns  ns=[5, 3, 0, 8] seq     gidney meas     sim=0.13043110 closed=0.13043110 diff=1.1e-15 leak=0.0e+00 nq=20
+m=4 th=10.153 paper_ns  ns=[5, 3, 0, 8] par     std7   unitary  sim=0.13043110 closed=0.13043110 diff=7.5e-16 leak=0.0e+00 nq=28
+m=4 th=10.153 paper_ns  ns=[5, 3, 0, 8] par     gidney unitary  sim=0.13043110 closed=0.13043110 diff=2.0e-15 leak=0.0e+00 nq=28
+m=4 th=10.153 paper_ns  ns=[5, 3, 0, 8] par     gidney meas     sim=0.13043110 closed=0.13043110 diff=1.1e-15 leak=0.0e+00 nq=28
+m=4 th=10.153 paper_ns  ns=[5, 3, 0, 8] persist std7   unitary  sim=0.13043110 closed=0.13043110 diff=1.1e-16 leak=0.0e+00 nq=28
+m=4 th=10.153 paper_ns  ns=[5, 3, 0, 8] persist gidney unitary  sim=0.13043110 closed=0.13043110 diff=1.7e-15 leak=0.0e+00 nq=28
+m=4 th=10.153 paper_ns  ns=[5, 3, 0, 8] persist gidney meas     sim=0.13043110 closed=0.13043110 diff=1.1e-15 leak=0.0e+00 nq=28
+m=4 th=10.153 tight_ns  ns=[6, 3, 0, 7] seq     std7   unitary  sim=0.09203968 closed=0.09203968 diff=1.9e-15 leak=0.0e+00 nq=19
+m=4 th=10.153 tight_ns  ns=[6, 3, 0, 7] seq     gidney unitary  sim=0.09203968 closed=0.09203968 diff=2.9e-16 leak=0.0e+00 nq=19
+m=4 th=10.153 tight_ns  ns=[6, 3, 0, 7] seq     gidney meas     sim=0.09203968 closed=0.09203968 diff=1.1e-15 leak=0.0e+00 nq=19
+m=4 th=10.153 tight_ns  ns=[6, 3, 0, 7] par     std7   unitary  sim=0.09203968 closed=0.09203968 diff=1.6e-15 leak=0.0e+00 nq=33
+m=4 th=10.153 tight_ns  ns=[6, 3, 0, 7] par     gidney unitary  sim=0.09203968 closed=0.09203968 diff=1.1e-16 leak=0.0e+00 nq=33
+m=4 th=10.153 tight_ns  ns=[6, 3, 0, 7] par     gidney meas     sim=0.09203968 closed=0.09203968 diff=1.2e-15 leak=0.0e+00 nq=33
+m=4 th=10.153 tight_ns  ns=[6, 3, 0, 7] persist std7   unitary  sim=0.09203968 closed=0.09203968 diff=1.6e-15 leak=0.0e+00 nq=33
+m=4 th=10.153 tight_ns  ns=[6, 3, 0, 7] persist gidney unitary  sim=0.09203968 closed=0.09203968 diff=4.0e-16 leak=0.0e+00 nq=33
+m=4 th=10.153 tight_ns  ns=[6, 3, 0, 7] persist gidney meas     sim=0.09203968 closed=0.09203968 diff=9.9e-16 leak=0.0e+00 nq=33
+m=4 th= 6.476 paper_ns  ns=[0, 8, 4, 4] seq     std7   unitary  sim=0.09625614 closed=0.09625614 diff=2.9e-15 leak=0.0e+00 nq=17
+m=4 th= 6.476 paper_ns  ns=[0, 8, 4, 4] seq     gidney unitary  sim=0.09625614 closed=0.09625614 diff=1.2e-15 leak=0.0e+00 nq=17
+m=4 th= 6.476 paper_ns  ns=[0, 8, 4, 4] seq     gidney meas     sim=0.09625614 closed=0.09625614 diff=3.6e-16 leak=0.0e+00 nq=17
+m=4 th= 6.476 paper_ns  ns=[0, 8, 4, 4] par     std7   unitary  sim=0.09625614 closed=0.09625614 diff=1.9e-15 leak=0.0e+00 nq=20
+m=4 th= 6.476 paper_ns  ns=[0, 8, 4, 4] par     gidney unitary  sim=0.09625614 closed=0.09625614 diff=8.0e-16 leak=0.0e+00 nq=20
+m=4 th= 6.476 paper_ns  ns=[0, 8, 4, 4] par     gidney meas     sim=0.09625614 closed=0.09625614 diff=2.9e-16 leak=0.0e+00 nq=20
+m=4 th= 6.476 paper_ns  ns=[0, 8, 4, 4] persist std7   unitary  sim=0.09625614 closed=0.09625614 diff=1.3e-15 leak=0.0e+00 nq=21
+m=4 th= 6.476 paper_ns  ns=[0, 8, 4, 4] persist gidney unitary  sim=0.09625614 closed=0.09625614 diff=6.8e-16 leak=0.0e+00 nq=21
+m=4 th= 6.476 paper_ns  ns=[0, 8, 4, 4] persist gidney meas     sim=0.09625614 closed=0.09625614 diff=2.8e-16 leak=0.0e+00 nq=21
+m=4 th= 6.476 tight_ns  ns=[4, 12, 0, 0] seq     std7   unitary  sim=0.09625614 closed=0.09625614 diff=1.9e-15 leak=0.0e+00 nq=15
+m=4 th= 6.476 tight_ns  ns=[4, 12, 0, 0] seq     gidney unitary  sim=0.09625614 closed=0.09625614 diff=8.5e-16 leak=0.0e+00 nq=15
+m=4 th= 6.476 tight_ns  ns=[4, 12, 0, 0] seq     gidney meas     sim=0.09625614 closed=0.09625614 diff=2.8e-16 leak=0.0e+00 nq=15
+m=4 th= 6.476 tight_ns  ns=[4, 12, 0, 0] par     std7   unitary  sim=0.09625614 closed=0.09625614 diff=1.5e-15 leak=0.0e+00 nq=13
+m=4 th= 6.476 tight_ns  ns=[4, 12, 0, 0] par     gidney unitary  sim=0.09625614 closed=0.09625614 diff=6.5e-16 leak=0.0e+00 nq=13
+m=4 th= 6.476 tight_ns  ns=[4, 12, 0, 0] par     gidney meas     sim=0.09625614 closed=0.09625614 diff=2.6e-16 leak=0.0e+00 nq=13
+m=4 th= 6.476 tight_ns  ns=[4, 12, 0, 0] persist std7   unitary  sim=0.09625614 closed=0.09625614 diff=1.0e-15 leak=0.0e+00 nq=15
+m=4 th= 6.476 tight_ns  ns=[4, 12, 0, 0] persist gidney unitary  sim=0.09625614 closed=0.09625614 diff=5.7e-16 leak=0.0e+00 nq=15
+m=4 th= 6.476 tight_ns  ns=[4, 12, 0, 0] persist gidney meas     sim=0.09625614 closed=0.09625614 diff=2.2e-16 leak=0.0e+00 nq=15
+m=4 th= 0.000 paper_ns  ns=[8, 0, 4, 4] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=2.7e-14 leak=0.0e+00 nq=18
+m=4 th= 0.000 paper_ns  ns=[8, 0, 4, 4] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=2.4e-14 leak=0.0e+00 nq=18
+m=4 th= 0.000 paper_ns  ns=[8, 0, 4, 4] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=3.5e-16 leak=0.0e+00 nq=18
+m=4 th= 0.000 paper_ns  ns=[8, 0, 4, 4] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.4e-14 leak=0.0e+00 nq=26
+m=4 th= 0.000 paper_ns  ns=[8, 0, 4, 4] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.2e-14 leak=0.0e+00 nq=26
+m=4 th= 0.000 paper_ns  ns=[8, 0, 4, 4] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.5e-16 leak=0.0e+00 nq=26
+m=4 th= 0.000 paper_ns  ns=[8, 0, 4, 4] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=8.9e-15 leak=0.0e+00 nq=26
+m=4 th= 0.000 paper_ns  ns=[8, 0, 4, 4] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=8.1e-15 leak=0.0e+00 nq=26
+m=4 th= 0.000 paper_ns  ns=[8, 0, 4, 4] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=2.2e-16 leak=0.0e+00 nq=26
+m=4 th= 0.000 tight_ns  ns=[12, 4, 0, 0] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.3e-14 leak=0.0e+00 nq=16
+m=4 th= 0.000 tight_ns  ns=[12, 4, 0, 0] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.2e-14 leak=0.0e+00 nq=16
+m=4 th= 0.000 tight_ns  ns=[12, 4, 0, 0] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=3.3e-16 leak=0.0e+00 nq=16
+m=4 th= 0.000 tight_ns  ns=[12, 4, 0, 0] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=8.9e-15 leak=0.0e+00 nq=14
+m=4 th= 0.000 tight_ns  ns=[12, 4, 0, 0] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=7.7e-15 leak=0.0e+00 nq=14
+m=4 th= 0.000 tight_ns  ns=[12, 4, 0, 0] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=3.3e-16 leak=0.0e+00 nq=14
+m=4 th= 0.000 tight_ns  ns=[12, 4, 0, 0] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=7.1e-15 leak=0.0e+00 nq=16
+m=4 th= 0.000 tight_ns  ns=[12, 4, 0, 0] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=6.0e-15 leak=0.0e+00 nq=16
+m=4 th= 0.000 tight_ns  ns=[12, 4, 0, 0] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=3.4e-16 leak=0.0e+00 nq=16
+m=4 th= 3.142 paper_ns  ns=[4, 4, 8, 0] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.9e-14 leak=0.0e+00 nq=16
+m=4 th= 3.142 paper_ns  ns=[4, 4, 8, 0] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.8e-14 leak=0.0e+00 nq=16
+m=4 th= 3.142 paper_ns  ns=[4, 4, 8, 0] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.5e-16 leak=0.0e+00 nq=16
+m=4 th= 3.142 paper_ns  ns=[4, 4, 8, 0] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.1e-14 leak=0.0e+00 nq=19
+m=4 th= 3.142 paper_ns  ns=[4, 4, 8, 0] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=9.9e-15 leak=0.0e+00 nq=19
+m=4 th= 3.142 paper_ns  ns=[4, 4, 8, 0] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=3.6e-16 leak=0.0e+00 nq=19
+m=4 th= 3.142 paper_ns  ns=[4, 4, 8, 0] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=7.7e-15 leak=0.0e+00 nq=20
+m=4 th= 3.142 paper_ns  ns=[4, 4, 8, 0] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=7.0e-15 leak=0.0e+00 nq=20
+m=4 th= 3.142 paper_ns  ns=[4, 4, 8, 0] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=3.6e-16 leak=0.0e+00 nq=20
+m=4 th= 3.142 tight_ns  ns=[4, 4, 8, 0] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.9e-14 leak=0.0e+00 nq=16
+m=4 th= 3.142 tight_ns  ns=[4, 4, 8, 0] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.8e-14 leak=0.0e+00 nq=16
+m=4 th= 3.142 tight_ns  ns=[4, 4, 8, 0] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.5e-16 leak=0.0e+00 nq=16
+m=4 th= 3.142 tight_ns  ns=[4, 4, 8, 0] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.1e-14 leak=0.0e+00 nq=19
+m=4 th= 3.142 tight_ns  ns=[4, 4, 8, 0] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=9.9e-15 leak=0.0e+00 nq=19
+m=4 th= 3.142 tight_ns  ns=[4, 4, 8, 0] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=3.6e-16 leak=0.0e+00 nq=19
+m=4 th= 3.142 tight_ns  ns=[4, 4, 8, 0] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=7.7e-15 leak=0.0e+00 nq=20
+m=4 th= 3.142 tight_ns  ns=[4, 4, 8, 0] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=7.0e-15 leak=0.0e+00 nq=20
+m=4 th= 3.142 tight_ns  ns=[4, 4, 8, 0] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=3.6e-16 leak=0.0e+00 nq=20
+m=4 th= 6.283 paper_ns  ns=[0, 8, 4, 4] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=2.0e-14 leak=0.0e+00 nq=17
+m=4 th= 6.283 paper_ns  ns=[0, 8, 4, 4] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.8e-14 leak=0.0e+00 nq=17
+m=4 th= 6.283 paper_ns  ns=[0, 8, 4, 4] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=3.9e-16 leak=0.0e+00 nq=17
+m=4 th= 6.283 paper_ns  ns=[0, 8, 4, 4] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.1e-14 leak=0.0e+00 nq=20
+m=4 th= 6.283 paper_ns  ns=[0, 8, 4, 4] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.0e-14 leak=0.0e+00 nq=20
+m=4 th= 6.283 paper_ns  ns=[0, 8, 4, 4] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=3.6e-16 leak=0.0e+00 nq=20
+m=4 th= 6.283 paper_ns  ns=[0, 8, 4, 4] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=7.9e-15 leak=0.0e+00 nq=21
+m=4 th= 6.283 paper_ns  ns=[0, 8, 4, 4] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=6.9e-15 leak=0.0e+00 nq=21
+m=4 th= 6.283 paper_ns  ns=[0, 8, 4, 4] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=2.6e-16 leak=0.0e+00 nq=21
+m=4 th= 6.283 tight_ns  ns=[4, 12, 0, 0] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.3e-14 leak=0.0e+00 nq=15
+m=4 th= 6.283 tight_ns  ns=[4, 12, 0, 0] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.2e-14 leak=0.0e+00 nq=15
+m=4 th= 6.283 tight_ns  ns=[4, 12, 0, 0] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=3.6e-16 leak=0.0e+00 nq=15
+m=4 th= 6.283 tight_ns  ns=[4, 12, 0, 0] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=9.2e-15 leak=0.0e+00 nq=13
+m=4 th= 6.283 tight_ns  ns=[4, 12, 0, 0] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=7.7e-15 leak=0.0e+00 nq=13
+m=4 th= 6.283 tight_ns  ns=[4, 12, 0, 0] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=3.6e-16 leak=0.0e+00 nq=13
+m=4 th= 6.283 tight_ns  ns=[4, 12, 0, 0] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=6.7e-15 leak=0.0e+00 nq=15
+m=4 th= 6.283 tight_ns  ns=[4, 12, 0, 0] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=6.0e-15 leak=0.0e+00 nq=15
+m=4 th= 6.283 tight_ns  ns=[4, 12, 0, 0] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=3.8e-16 leak=0.0e+00 nq=15
+m=4 th= 9.425 paper_ns  ns=[4, 4, 0, 8] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=2.6e-14 leak=0.0e+00 nq=17
+m=4 th= 9.425 paper_ns  ns=[4, 4, 0, 8] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=2.4e-14 leak=0.0e+00 nq=17
+m=4 th= 9.425 paper_ns  ns=[4, 4, 0, 8] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.8e-16 leak=0.0e+00 nq=17
+m=4 th= 9.425 paper_ns  ns=[4, 4, 0, 8] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.3e-14 leak=0.0e+00 nq=25
+m=4 th= 9.425 paper_ns  ns=[4, 4, 0, 8] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.2e-14 leak=0.0e+00 nq=25
+m=4 th= 9.425 paper_ns  ns=[4, 4, 0, 8] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=3.8e-16 leak=0.0e+00 nq=25
+m=4 th= 9.425 paper_ns  ns=[4, 4, 0, 8] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=9.1e-15 leak=0.0e+00 nq=25
+m=4 th= 9.425 paper_ns  ns=[4, 4, 0, 8] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=8.0e-15 leak=0.0e+00 nq=25
+m=4 th= 9.425 paper_ns  ns=[4, 4, 0, 8] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=3.5e-16 leak=0.0e+00 nq=25
+m=4 th= 9.425 tight_ns  ns=[4, 4, 0, 8] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=2.6e-14 leak=0.0e+00 nq=17
+m=4 th= 9.425 tight_ns  ns=[4, 4, 0, 8] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=2.4e-14 leak=0.0e+00 nq=17
+m=4 th= 9.425 tight_ns  ns=[4, 4, 0, 8] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.8e-16 leak=0.0e+00 nq=17
+m=4 th= 9.425 tight_ns  ns=[4, 4, 0, 8] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.3e-14 leak=0.0e+00 nq=25
+m=4 th= 9.425 tight_ns  ns=[4, 4, 0, 8] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.2e-14 leak=0.0e+00 nq=25
+m=4 th= 9.425 tight_ns  ns=[4, 4, 0, 8] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=3.8e-16 leak=0.0e+00 nq=25
+m=4 th= 9.425 tight_ns  ns=[4, 4, 0, 8] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=9.1e-15 leak=0.0e+00 nq=25
+m=4 th= 9.425 tight_ns  ns=[4, 4, 0, 8] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=8.0e-15 leak=0.0e+00 nq=25
+m=4 th= 9.425 tight_ns  ns=[4, 4, 0, 8] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=3.5e-16 leak=0.0e+00 nq=25
+m=5 th= 3.591 paper_ns  ns=[6, 10, 16, 0] seq     std7   unitary  sim=0.05719618 closed=0.05719618 diff=1.5e-15 leak=0.0e+00 nq=22
+m=5 th= 3.591 paper_ns  ns=[6, 10, 16, 0] seq     gidney unitary  sim=0.05719618 closed=0.05719618 diff=4.3e-15 leak=0.0e+00 nq=22
+m=5 th= 3.591 paper_ns  ns=[6, 10, 16, 0] seq     gidney meas     sim=0.05719618 closed=0.05719618 diff=3.1e-15 leak=0.0e+00 nq=22
+m=5 th= 3.591 paper_ns  ns=[6, 10, 16, 0] par     std7   unitary  sim=0.05719618 closed=0.05719618 diff=1.9e-15 leak=0.0e+00 nq=25
+m=5 th= 3.591 paper_ns  ns=[6, 10, 16, 0] par     gidney unitary  sim=0.05719618 closed=0.05719618 diff=3.2e-15 leak=0.0e+00 nq=25
+m=5 th= 3.591 paper_ns  ns=[6, 10, 16, 0] par     gidney meas     sim=0.05719618 closed=0.05719618 diff=3.2e-15 leak=0.0e+00 nq=25
+m=5 th= 3.591 paper_ns  ns=[6, 10, 16, 0] persist std7   unitary  sim=0.05719618 closed=0.05719618 diff=2.6e-15 leak=0.0e+00 nq=26
+m=5 th= 3.591 paper_ns  ns=[6, 10, 16, 0] persist gidney unitary  sim=0.05719618 closed=0.05719618 diff=3.4e-15 leak=0.0e+00 nq=26
+m=5 th= 3.591 paper_ns  ns=[6, 10, 16, 0] persist gidney meas     sim=0.05719618 closed=0.05719618 diff=3.1e-15 leak=0.0e+00 nq=26
+m=5 th= 3.591 tight_ns  ns=[6, 10, 16, 0] seq     std7   unitary  sim=0.05719618 closed=0.05719618 diff=1.5e-15 leak=0.0e+00 nq=22
+m=5 th= 3.591 tight_ns  ns=[6, 10, 16, 0] seq     gidney unitary  sim=0.05719618 closed=0.05719618 diff=4.3e-15 leak=0.0e+00 nq=22
+m=5 th= 3.591 tight_ns  ns=[6, 10, 16, 0] seq     gidney meas     sim=0.05719618 closed=0.05719618 diff=3.1e-15 leak=0.0e+00 nq=22
+m=5 th= 3.591 tight_ns  ns=[6, 10, 16, 0] par     std7   unitary  sim=0.05719618 closed=0.05719618 diff=1.9e-15 leak=0.0e+00 nq=25
+m=5 th= 3.591 tight_ns  ns=[6, 10, 16, 0] par     gidney unitary  sim=0.05719618 closed=0.05719618 diff=3.2e-15 leak=0.0e+00 nq=25
+m=5 th= 3.591 tight_ns  ns=[6, 10, 16, 0] par     gidney meas     sim=0.05719618 closed=0.05719618 diff=3.2e-15 leak=0.0e+00 nq=25
+m=5 th= 3.591 tight_ns  ns=[6, 10, 16, 0] persist std7   unitary  sim=0.05719618 closed=0.05719618 diff=2.6e-15 leak=0.0e+00 nq=26
+m=5 th= 3.591 tight_ns  ns=[6, 10, 16, 0] persist gidney unitary  sim=0.05719618 closed=0.05719618 diff=3.4e-15 leak=0.0e+00 nq=26
+m=5 th= 3.591 tight_ns  ns=[6, 10, 16, 0] persist gidney meas     sim=0.05719618 closed=0.05719618 diff=3.1e-15 leak=0.0e+00 nq=26
+m=5 th= 0.678 paper_ns  ns=[16, 0, 11, 5] seq     std7   unitary  sim=0.12074922 closed=0.12074922 diff=2.5e-15 leak=0.0e+00 nq=25
+m=5 th= 0.678 paper_ns  ns=[16, 0, 11, 5] seq     gidney unitary  sim=0.12074922 closed=0.12074922 diff=2.3e-15 leak=0.0e+00 nq=25
+m=5 th= 0.678 paper_ns  ns=[16, 0, 11, 5] seq     gidney meas     sim=0.12074922 closed=0.12074922 diff=5.3e-16 leak=0.0e+00 nq=25
+m=5 th= 0.678 paper_ns  ns=[16, 0, 11, 5] par     std7   unitary  sim=0.12074922 closed=0.12074922 diff=1.7e-15 leak=0.0e+00 nq=33
+m=5 th= 0.678 paper_ns  ns=[16, 0, 11, 5] par     gidney unitary  sim=0.12074922 closed=0.12074922 diff=1.8e-15 leak=0.0e+00 nq=33
+m=5 th= 0.678 paper_ns  ns=[16, 0, 11, 5] par     gidney meas     sim=0.12074922 closed=0.12074922 diff=4.2e-16 leak=0.0e+00 nq=33
+m=5 th= 0.678 paper_ns  ns=[16, 0, 11, 5] persist std7   unitary  sim=0.12074922 closed=0.12074922 diff=1.2e-15 leak=0.0e+00 nq=33
+m=5 th= 0.678 paper_ns  ns=[16, 0, 11, 5] persist gidney unitary  sim=0.12074922 closed=0.12074922 diff=1.4e-15 leak=0.0e+00 nq=33
+m=5 th= 0.678 paper_ns  ns=[16, 0, 11, 5] persist gidney meas     sim=0.12074922 closed=0.12074922 diff=4.0e-16 leak=0.0e+00 nq=33
+m=5 th= 0.678 tight_ns  ns=[21, 6, 5, 0] seq     std7   unitary  sim=0.02660447 closed=0.02660447 diff=4.2e-15 leak=0.0e+00 nq=24
+m=5 th= 0.678 tight_ns  ns=[21, 6, 5, 0] seq     gidney unitary  sim=0.02660447 closed=0.02660447 diff=1.2e-15 leak=0.0e+00 nq=24
+m=5 th= 0.678 tight_ns  ns=[21, 6, 5, 0] seq     gidney meas     sim=0.02660447 closed=0.02660447 diff=6.3e-16 leak=0.0e+00 nq=24
+m=5 th= 0.678 tight_ns  ns=[21, 6, 5, 0] par     std7   unitary  sim=0.02660447 closed=0.02660447 diff=3.1e-15 leak=0.0e+00 nq=33
+m=5 th= 0.678 tight_ns  ns=[21, 6, 5, 0] par     gidney unitary  sim=0.02660447 closed=0.02660447 diff=1.1e-15 leak=0.0e+00 nq=33
+m=5 th= 0.678 tight_ns  ns=[21, 6, 5, 0] par     gidney meas     sim=0.02660447 closed=0.02660447 diff=4.0e-16 leak=0.0e+00 nq=33
+m=5 th= 0.678 tight_ns  ns=[21, 6, 5, 0] persist std7   unitary  sim=0.02660447 closed=0.02660447 diff=1.6e-15 leak=0.0e+00 nq=34
+m=5 th= 0.678 tight_ns  ns=[21, 6, 5, 0] persist gidney unitary  sim=0.02660447 closed=0.02660447 diff=8.6e-16 leak=0.0e+00 nq=34
+m=5 th= 0.678 tight_ns  ns=[21, 6, 5, 0] persist gidney meas     sim=0.02660447 closed=0.02660447 diff=6.5e-16 leak=0.0e+00 nq=34
+m=5 th= 4.818 paper_ns  ns=[2, 14, 13, 3] seq     std7   unitary  sim=0.05588240 closed=0.05588240 diff=3.4e-15 leak=0.0e+00 nq=26
+m=5 th= 4.818 paper_ns  ns=[2, 14, 13, 3] seq     gidney unitary  sim=0.05588240 closed=0.05588240 diff=5.2e-16 leak=0.0e+00 nq=26
+m=5 th= 4.818 paper_ns  ns=[2, 14, 13, 3] seq     gidney meas     sim=0.05588240 closed=0.05588240 diff=5.3e-16 leak=0.0e+00 nq=26
+m=5 th= 4.818 paper_ns  ns=[2, 14, 13, 3] par     std7   unitary  sim=0.05588240 closed=0.05588240 diff=3.0e-15 leak=0.0e+00 nq=37
+m=5 th= 4.818 paper_ns  ns=[2, 14, 13, 3] par     gidney unitary  sim=0.05588240 closed=0.05588240 diff=4.3e-16 leak=0.0e+00 nq=37
+m=5 th= 4.818 paper_ns  ns=[2, 14, 13, 3] par     gidney meas     sim=0.05588240 closed=0.05588240 diff=5.8e-16 leak=0.0e+00 nq=37
+m=5 th= 4.818 paper_ns  ns=[2, 14, 13, 3] persist std7   unitary  sim=0.05588240 closed=0.05588240 diff=2.1e-15 leak=0.0e+00 nq=37
+m=5 th= 4.818 paper_ns  ns=[2, 14, 13, 3] persist gidney unitary  sim=0.05588240 closed=0.05588240 diff=5.3e-16 leak=0.0e+00 nq=37
+m=5 th= 4.818 paper_ns  ns=[2, 14, 13, 3] persist gidney meas     sim=0.05588240 closed=0.05588240 diff=4.9e-16 leak=0.0e+00 nq=37
+m=5 th= 4.818 tight_ns  ns=[5, 17, 10, 0] seq     std7   unitary  sim=0.05588240 closed=0.05588240 diff=3.6e-15 leak=0.0e+00 nq=23
+m=5 th= 4.818 tight_ns  ns=[5, 17, 10, 0] seq     gidney unitary  sim=0.05588240 closed=0.05588240 diff=4.0e-16 leak=0.0e+00 nq=23
+m=5 th= 4.818 tight_ns  ns=[5, 17, 10, 0] seq     gidney meas     sim=0.05588240 closed=0.05588240 diff=7.4e-16 leak=0.0e+00 nq=23
+m=5 th= 4.818 tight_ns  ns=[5, 17, 10, 0] par     std7   unitary  sim=0.05588240 closed=0.05588240 diff=3.1e-15 leak=0.0e+00 nq=32
+m=5 th= 4.818 tight_ns  ns=[5, 17, 10, 0] par     gidney unitary  sim=0.05588240 closed=0.05588240 diff=4.9e-17 leak=0.0e+00 nq=32
+m=5 th= 4.818 tight_ns  ns=[5, 17, 10, 0] par     gidney meas     sim=0.05588240 closed=0.05588240 diff=5.6e-16 leak=0.0e+00 nq=32
+m=5 th= 4.818 tight_ns  ns=[5, 17, 10, 0] persist std7   unitary  sim=0.05588240 closed=0.05588240 diff=2.1e-15 leak=0.0e+00 nq=33
+m=5 th= 4.818 tight_ns  ns=[5, 17, 10, 0] persist gidney unitary  sim=0.05588240 closed=0.05588240 diff=4.6e-16 leak=0.0e+00 nq=33
+m=5 th= 4.818 tight_ns  ns=[5, 17, 10, 0] persist gidney meas     sim=0.05588240 closed=0.05588240 diff=4.4e-16 leak=0.0e+00 nq=33
+m=5 th= 0.000 paper_ns  ns=[16, 0, 8, 8] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=3.3e-14 leak=0.0e+00 nq=21
+m=5 th= 0.000 paper_ns  ns=[16, 0, 8, 8] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=3.1e-14 leak=0.0e+00 nq=21
+m=5 th= 0.000 paper_ns  ns=[16, 0, 8, 8] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.7e-16 leak=0.0e+00 nq=21
+m=5 th= 0.000 paper_ns  ns=[16, 0, 8, 8] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.4e-14 leak=0.0e+00 nq=29
+m=5 th= 0.000 paper_ns  ns=[16, 0, 8, 8] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.3e-14 leak=0.0e+00 nq=29
+m=5 th= 0.000 paper_ns  ns=[16, 0, 8, 8] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.4e-16 leak=0.0e+00 nq=29
+m=5 th= 0.000 paper_ns  ns=[16, 0, 8, 8] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.0e-14 leak=0.0e+00 nq=29
+m=5 th= 0.000 paper_ns  ns=[16, 0, 8, 8] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=9.2e-15 leak=0.0e+00 nq=29
+m=5 th= 0.000 paper_ns  ns=[16, 0, 8, 8] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=4.5e-16 leak=0.0e+00 nq=29
+m=5 th= 0.000 tight_ns  ns=[24, 8, 0, 0] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.7e-14 leak=0.0e+00 nq=19
+m=5 th= 0.000 tight_ns  ns=[24, 8, 0, 0] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.5e-14 leak=0.0e+00 nq=19
+m=5 th= 0.000 tight_ns  ns=[24, 8, 0, 0] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.4e-16 leak=0.0e+00 nq=19
+m=5 th= 0.000 tight_ns  ns=[24, 8, 0, 0] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.0e-14 leak=0.0e+00 nq=15
+m=5 th= 0.000 tight_ns  ns=[24, 8, 0, 0] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=9.1e-15 leak=0.0e+00 nq=15
+m=5 th= 0.000 tight_ns  ns=[24, 8, 0, 0] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.4e-16 leak=0.0e+00 nq=15
+m=5 th= 0.000 tight_ns  ns=[24, 8, 0, 0] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=7.8e-15 leak=0.0e+00 nq=17
+m=5 th= 0.000 tight_ns  ns=[24, 8, 0, 0] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=6.8e-15 leak=0.0e+00 nq=17
+m=5 th= 0.000 tight_ns  ns=[24, 8, 0, 0] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=4.4e-16 leak=0.0e+00 nq=17
+m=5 th= 3.142 paper_ns  ns=[8, 8, 16, 0] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=2.5e-14 leak=0.0e+00 nq=19
+m=5 th= 3.142 paper_ns  ns=[8, 8, 16, 0] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=2.4e-14 leak=0.0e+00 nq=19
+m=5 th= 3.142 paper_ns  ns=[8, 8, 16, 0] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.5e-16 leak=0.0e+00 nq=19
+m=5 th= 3.142 paper_ns  ns=[8, 8, 16, 0] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.2e-14 leak=0.0e+00 nq=21
+m=5 th= 3.142 paper_ns  ns=[8, 8, 16, 0] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.1e-14 leak=0.0e+00 nq=21
+m=5 th= 3.142 paper_ns  ns=[8, 8, 16, 0] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.7e-16 leak=0.0e+00 nq=21
+m=5 th= 3.142 paper_ns  ns=[8, 8, 16, 0] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=8.9e-15 leak=0.0e+00 nq=22
+m=5 th= 3.142 paper_ns  ns=[8, 8, 16, 0] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=8.0e-15 leak=0.0e+00 nq=22
+m=5 th= 3.142 paper_ns  ns=[8, 8, 16, 0] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=3.6e-16 leak=0.0e+00 nq=22
+m=5 th= 3.142 tight_ns  ns=[8, 8, 16, 0] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=2.5e-14 leak=0.0e+00 nq=19
+m=5 th= 3.142 tight_ns  ns=[8, 8, 16, 0] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=2.4e-14 leak=0.0e+00 nq=19
+m=5 th= 3.142 tight_ns  ns=[8, 8, 16, 0] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.5e-16 leak=0.0e+00 nq=19
+m=5 th= 3.142 tight_ns  ns=[8, 8, 16, 0] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.2e-14 leak=0.0e+00 nq=21
+m=5 th= 3.142 tight_ns  ns=[8, 8, 16, 0] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.1e-14 leak=0.0e+00 nq=21
+m=5 th= 3.142 tight_ns  ns=[8, 8, 16, 0] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.7e-16 leak=0.0e+00 nq=21
+m=5 th= 3.142 tight_ns  ns=[8, 8, 16, 0] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=8.9e-15 leak=0.0e+00 nq=22
+m=5 th= 3.142 tight_ns  ns=[8, 8, 16, 0] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=8.0e-15 leak=0.0e+00 nq=22
+m=5 th= 3.142 tight_ns  ns=[8, 8, 16, 0] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=3.6e-16 leak=0.0e+00 nq=22
+m=5 th= 6.283 paper_ns  ns=[0, 16, 8, 8] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=2.5e-14 leak=0.0e+00 nq=20
+m=5 th= 6.283 paper_ns  ns=[0, 16, 8, 8] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=2.4e-14 leak=0.0e+00 nq=20
+m=5 th= 6.283 paper_ns  ns=[0, 16, 8, 8] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.6e-16 leak=0.0e+00 nq=20
+m=5 th= 6.283 paper_ns  ns=[0, 16, 8, 8] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.3e-14 leak=0.0e+00 nq=22
+m=5 th= 6.283 paper_ns  ns=[0, 16, 8, 8] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.1e-14 leak=0.0e+00 nq=22
+m=5 th= 6.283 paper_ns  ns=[0, 16, 8, 8] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.6e-16 leak=0.0e+00 nq=22
+m=5 th= 6.283 paper_ns  ns=[0, 16, 8, 8] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=9.4e-15 leak=0.0e+00 nq=23
+m=5 th= 6.283 paper_ns  ns=[0, 16, 8, 8] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=8.1e-15 leak=0.0e+00 nq=23
+m=5 th= 6.283 paper_ns  ns=[0, 16, 8, 8] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=3.6e-16 leak=0.0e+00 nq=23
+m=5 th= 6.283 tight_ns  ns=[8, 24, 0, 0] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.7e-14 leak=0.0e+00 nq=18
+m=5 th= 6.283 tight_ns  ns=[8, 24, 0, 0] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.5e-14 leak=0.0e+00 nq=18
+m=5 th= 6.283 tight_ns  ns=[8, 24, 0, 0] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.6e-16 leak=0.0e+00 nq=18
+m=5 th= 6.283 tight_ns  ns=[8, 24, 0, 0] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.0e-14 leak=0.0e+00 nq=14
+m=5 th= 6.283 tight_ns  ns=[8, 24, 0, 0] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=9.0e-15 leak=0.0e+00 nq=14
+m=5 th= 6.283 tight_ns  ns=[8, 24, 0, 0] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.6e-16 leak=0.0e+00 nq=14
+m=5 th= 6.283 tight_ns  ns=[8, 24, 0, 0] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=8.1e-15 leak=0.0e+00 nq=16
+m=5 th= 6.283 tight_ns  ns=[8, 24, 0, 0] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=6.8e-15 leak=0.0e+00 nq=16
+m=5 th= 6.283 tight_ns  ns=[8, 24, 0, 0] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=4.6e-16 leak=0.0e+00 nq=16
+m=5 th= 9.425 paper_ns  ns=[8, 8, 0, 16] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=3.3e-14 leak=0.0e+00 nq=20
+m=5 th= 9.425 paper_ns  ns=[8, 8, 0, 16] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=3.1e-14 leak=0.0e+00 nq=20
+m=5 th= 9.425 paper_ns  ns=[8, 8, 0, 16] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=5.8e-16 leak=0.0e+00 nq=20
+m=5 th= 9.425 paper_ns  ns=[8, 8, 0, 16] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.4e-14 leak=0.0e+00 nq=28
+m=5 th= 9.425 paper_ns  ns=[8, 8, 0, 16] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.3e-14 leak=0.0e+00 nq=28
+m=5 th= 9.425 paper_ns  ns=[8, 8, 0, 16] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.8e-16 leak=0.0e+00 nq=28
+m=5 th= 9.425 paper_ns  ns=[8, 8, 0, 16] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.1e-14 leak=0.0e+00 nq=28
+m=5 th= 9.425 paper_ns  ns=[8, 8, 0, 16] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=9.0e-15 leak=0.0e+00 nq=28
+m=5 th= 9.425 paper_ns  ns=[8, 8, 0, 16] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=4.6e-16 leak=0.0e+00 nq=28
+m=5 th= 9.425 tight_ns  ns=[8, 8, 0, 16] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=3.3e-14 leak=0.0e+00 nq=20
+m=5 th= 9.425 tight_ns  ns=[8, 8, 0, 16] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=3.1e-14 leak=0.0e+00 nq=20
+m=5 th= 9.425 tight_ns  ns=[8, 8, 0, 16] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=5.8e-16 leak=0.0e+00 nq=20
+m=5 th= 9.425 tight_ns  ns=[8, 8, 0, 16] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.4e-14 leak=0.0e+00 nq=28
+m=5 th= 9.425 tight_ns  ns=[8, 8, 0, 16] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.3e-14 leak=0.0e+00 nq=28
+m=5 th= 9.425 tight_ns  ns=[8, 8, 0, 16] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.8e-16 leak=0.0e+00 nq=28
+m=5 th= 9.425 tight_ns  ns=[8, 8, 0, 16] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.1e-14 leak=0.0e+00 nq=28
+m=5 th= 9.425 tight_ns  ns=[8, 8, 0, 16] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=9.0e-15 leak=0.0e+00 nq=28
+m=5 th= 9.425 tight_ns  ns=[8, 8, 0, 16] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=4.6e-16 leak=0.0e+00 nq=28
+m=6 th= 5.133 paper_ns  ns=[3, 29, 25, 7] seq     std7   unitary  sim=0.03664822 closed=0.03664822 diff=5.2e-15 leak=0.0e+00 nq=29
+m=6 th= 5.133 paper_ns  ns=[3, 29, 25, 7] seq     gidney unitary  sim=0.03664822 closed=0.03664822 diff=2.4e-15 leak=0.0e+00 nq=29
+m=6 th= 5.133 paper_ns  ns=[3, 29, 25, 7] seq     gidney meas     sim=0.03664822 closed=0.03664822 diff=1.6e-15 leak=0.0e+00 nq=29
+m=6 th= 5.133 paper_ns  ns=[3, 29, 25, 7] par     std7   unitary  sim=0.03664822 closed=0.03664822 diff=4.0e-15 leak=0.0e+00 nq=46
+m=6 th= 5.133 paper_ns  ns=[3, 29, 25, 7] par     gidney unitary  sim=0.03664822 closed=0.03664822 diff=1.6e-15 leak=0.0e+00 nq=46
+m=6 th= 5.133 paper_ns  ns=[3, 29, 25, 7] par     gidney meas     sim=0.03664822 closed=0.03664822 diff=1.5e-15 leak=0.0e+00 nq=46
+m=6 th= 5.133 paper_ns  ns=[3, 29, 25, 7] persist std7   unitary  sim=0.03664822 closed=0.03664822 diff=2.2e-15 leak=0.0e+00 nq=46
+m=6 th= 5.133 paper_ns  ns=[3, 29, 25, 7] persist gidney unitary  sim=0.03664822 closed=0.03664822 diff=9.9e-16 leak=0.0e+00 nq=46
+m=6 th= 5.133 paper_ns  ns=[3, 29, 25, 7] persist gidney meas     sim=0.03664822 closed=0.03664822 diff=1.6e-15 leak=0.0e+00 nq=46
+m=6 th= 5.133 tight_ns  ns=[10, 37, 17, 0] seq     std7   unitary  sim=0.01410441 closed=0.01410441 diff=1.1e-14 leak=0.0e+00 nq=29
+m=6 th= 5.133 tight_ns  ns=[10, 37, 17, 0] seq     gidney unitary  sim=0.01410441 closed=0.01410441 diff=3.0e-15 leak=0.0e+00 nq=29
+m=6 th= 5.133 tight_ns  ns=[10, 37, 17, 0] seq     gidney meas     sim=0.01410441 closed=0.01410441 diff=4.2e-15 leak=0.0e+00 nq=29
+m=6 th= 5.133 tight_ns  ns=[10, 37, 17, 0] par     std7   unitary  sim=0.01410441 closed=0.01410441 diff=9.6e-15 leak=0.0e+00 nq=37
+m=6 th= 5.133 tight_ns  ns=[10, 37, 17, 0] par     gidney unitary  sim=0.01410441 closed=0.01410441 diff=2.9e-15 leak=0.0e+00 nq=37
+m=6 th= 5.133 tight_ns  ns=[10, 37, 17, 0] par     gidney meas     sim=0.01410441 closed=0.01410441 diff=4.0e-15 leak=0.0e+00 nq=37
+m=6 th= 5.133 tight_ns  ns=[10, 37, 17, 0] persist std7   unitary  sim=0.01410441 closed=0.01410441 diff=7.7e-15 leak=0.0e+00 nq=38
+m=6 th= 5.133 tight_ns  ns=[10, 37, 17, 0] persist gidney unitary  sim=0.01410441 closed=0.01410441 diff=3.9e-15 leak=0.0e+00 nq=38
+m=6 th= 5.133 tight_ns  ns=[10, 37, 17, 0] persist gidney meas     sim=0.01410441 closed=0.01410441 diff=4.0e-15 leak=0.0e+00 nq=38
+m=6 th= 0.569 paper_ns  ns=[31, 1, 20, 12] seq     std7   unitary  sim=0.05653265 closed=0.05653265 diff=2.1e-17 leak=0.0e+00 nq=31
+m=6 th= 0.569 paper_ns  ns=[31, 1, 20, 12] seq     gidney unitary  sim=0.05653265 closed=0.05653265 diff=4.0e-15 leak=0.0e+00 nq=31
+m=6 th= 0.569 paper_ns  ns=[31, 1, 20, 12] seq     gidney meas     sim=0.05653265 closed=0.05653265 diff=1.9e-15 leak=0.0e+00 nq=31
+m=6 th= 0.569 paper_ns  ns=[31, 1, 20, 12] par     std7   unitary  sim=0.05653265 closed=0.05653265 diff=9.0e-17 leak=0.0e+00 nq=52
+m=6 th= 0.569 paper_ns  ns=[31, 1, 20, 12] par     gidney unitary  sim=0.05653265 closed=0.05653265 diff=1.8e-15 leak=0.0e+00 nq=52
+m=6 th= 0.569 paper_ns  ns=[31, 1, 20, 12] par     gidney meas     sim=0.05653265 closed=0.05653265 diff=2.2e-15 leak=0.0e+00 nq=52
+m=6 th= 0.569 paper_ns  ns=[31, 1, 20, 12] persist std7   unitary  sim=0.05653265 closed=0.05653265 diff=4.6e-16 leak=0.0e+00 nq=52
+m=6 th= 0.569 paper_ns  ns=[31, 1, 20, 12] persist gidney unitary  sim=0.05653265 closed=0.05653265 diff=2.2e-15 leak=0.0e+00 nq=52
+m=6 th= 0.569 paper_ns  ns=[31, 1, 20, 12] persist gidney meas     sim=0.05653265 closed=0.05653265 diff=2.1e-15 leak=0.0e+00 nq=52
+m=6 th= 0.569 tight_ns  ns=[43, 12, 9, 0] seq     std7   unitary  sim=0.01529950 closed=0.01529950 diff=2.4e-15 leak=0.0e+00 nq=30
+m=6 th= 0.569 tight_ns  ns=[43, 12, 9, 0] seq     gidney unitary  sim=0.01529950 closed=0.01529950 diff=1.4e-15 leak=0.0e+00 nq=30
+m=6 th= 0.569 tight_ns  ns=[43, 12, 9, 0] seq     gidney meas     sim=0.01529950 closed=0.01529950 diff=2.2e-15 leak=0.0e+00 nq=30
+m=6 th= 0.569 tight_ns  ns=[43, 12, 9, 0] par     std7   unitary  sim=0.01529950 closed=0.01529950 diff=2.7e-15 leak=0.0e+00 nq=42
+m=6 th= 0.569 tight_ns  ns=[43, 12, 9, 0] par     gidney unitary  sim=0.01529950 closed=0.01529950 diff=1.3e-15 leak=0.0e+00 nq=42
+m=6 th= 0.569 tight_ns  ns=[43, 12, 9, 0] par     gidney meas     sim=0.01529950 closed=0.01529950 diff=2.4e-15 leak=0.0e+00 nq=42
+m=6 th= 0.569 tight_ns  ns=[43, 12, 9, 0] persist std7   unitary  sim=0.01529950 closed=0.01529950 diff=2.3e-15 leak=0.0e+00 nq=43
+m=6 th= 0.569 tight_ns  ns=[43, 12, 9, 0] persist gidney unitary  sim=0.01529950 closed=0.01529950 diff=1.8e-15 leak=0.0e+00 nq=43
+m=6 th= 0.569 tight_ns  ns=[43, 12, 9, 0] persist gidney meas     sim=0.01529950 closed=0.01529950 diff=2.3e-15 leak=0.0e+00 nq=43
+m=6 th= 0.613 paper_ns  ns=[31, 1, 21, 11] seq     std7   unitary  sim=0.02553933 closed=0.02553933 diff=5.5e-15 leak=0.0e+00 nq=31
+m=6 th= 0.613 paper_ns  ns=[31, 1, 21, 11] seq     gidney unitary  sim=0.02553933 closed=0.02553933 diff=1.1e-15 leak=0.0e+00 nq=31
+m=6 th= 0.613 paper_ns  ns=[31, 1, 21, 11] seq     gidney meas     sim=0.02553933 closed=0.02553933 diff=2.3e-16 leak=0.0e+00 nq=31
+m=6 th= 0.613 paper_ns  ns=[31, 1, 21, 11] par     std7   unitary  sim=0.02553933 closed=0.02553933 diff=4.7e-15 leak=0.0e+00 nq=55
+m=6 th= 0.613 paper_ns  ns=[31, 1, 21, 11] par     gidney unitary  sim=0.02553933 closed=0.02553933 diff=1.2e-15 leak=0.0e+00 nq=55
+m=6 th= 0.613 paper_ns  ns=[31, 1, 21, 11] par     gidney meas     sim=0.02553933 closed=0.02553933 diff=1.1e-16 leak=0.0e+00 nq=55
+m=6 th= 0.613 paper_ns  ns=[31, 1, 21, 11] persist std7   unitary  sim=0.02553933 closed=0.02553933 diff=2.5e-15 leak=0.0e+00 nq=55
+m=6 th= 0.613 paper_ns  ns=[31, 1, 21, 11] persist gidney unitary  sim=0.02553933 closed=0.02553933 diff=1.8e-16 leak=0.0e+00 nq=55
+m=6 th= 0.613 paper_ns  ns=[31, 1, 21, 11] persist gidney meas     sim=0.02553933 closed=0.02553933 diff=1.7e-16 leak=0.0e+00 nq=55
+m=6 th= 0.613 tight_ns  ns=[42, 12, 10, 0] seq     std7   unitary  sim=0.02553933 closed=0.02553933 diff=3.4e-15 leak=0.0e+00 nq=28
+m=6 th= 0.613 tight_ns  ns=[42, 12, 10, 0] seq     gidney unitary  sim=0.02553933 closed=0.02553933 diff=1.0e-15 leak=0.0e+00 nq=28
+m=6 th= 0.613 tight_ns  ns=[42, 12, 10, 0] seq     gidney meas     sim=0.02553933 closed=0.02553933 diff=5.5e-16 leak=0.0e+00 nq=28
+m=6 th= 0.613 tight_ns  ns=[42, 12, 10, 0] par     std7   unitary  sim=0.02553933 closed=0.02553933 diff=2.9e-15 leak=0.0e+00 nq=38
+m=6 th= 0.613 tight_ns  ns=[42, 12, 10, 0] par     gidney unitary  sim=0.02553933 closed=0.02553933 diff=9.2e-16 leak=0.0e+00 nq=38
+m=6 th= 0.613 tight_ns  ns=[42, 12, 10, 0] par     gidney meas     sim=0.02553933 closed=0.02553933 diff=6.6e-17 leak=0.0e+00 nq=38
+m=6 th= 0.613 tight_ns  ns=[42, 12, 10, 0] persist std7   unitary  sim=0.02553933 closed=0.02553933 diff=1.9e-15 leak=0.0e+00 nq=39
+m=6 th= 0.613 tight_ns  ns=[42, 12, 10, 0] persist gidney unitary  sim=0.02553933 closed=0.02553933 diff=7.1e-16 leak=0.0e+00 nq=39
+m=6 th= 0.613 tight_ns  ns=[42, 12, 10, 0] persist gidney meas     sim=0.02553933 closed=0.02553933 diff=1.0e-16 leak=0.0e+00 nq=39
+m=6 th= 0.000 paper_ns  ns=[32, 0, 16, 16] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=4.1e-14 leak=0.0e+00 nq=24
+m=6 th= 0.000 paper_ns  ns=[32, 0, 16, 16] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=3.9e-14 leak=0.0e+00 nq=24
+m=6 th= 0.000 paper_ns  ns=[32, 0, 16, 16] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=6.7e-16 leak=0.0e+00 nq=24
+m=6 th= 0.000 paper_ns  ns=[32, 0, 16, 16] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=2.3e-14 leak=0.0e+00 nq=37
+m=6 th= 0.000 paper_ns  ns=[32, 0, 16, 16] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=2.0e-14 leak=0.0e+00 nq=37
+m=6 th= 0.000 paper_ns  ns=[32, 0, 16, 16] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=6.7e-16 leak=0.0e+00 nq=37
+m=6 th= 0.000 paper_ns  ns=[32, 0, 16, 16] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.5e-14 leak=0.0e+00 nq=37
+m=6 th= 0.000 paper_ns  ns=[32, 0, 16, 16] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.3e-14 leak=0.0e+00 nq=37
+m=6 th= 0.000 paper_ns  ns=[32, 0, 16, 16] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=4.5e-16 leak=0.0e+00 nq=37
+m=6 th= 0.000 tight_ns  ns=[48, 16, 0, 0] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=2.0e-14 leak=0.0e+00 nq=22
+m=6 th= 0.000 tight_ns  ns=[48, 16, 0, 0] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.8e-14 leak=0.0e+00 nq=22
+m=6 th= 0.000 tight_ns  ns=[48, 16, 0, 0] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=6.7e-16 leak=0.0e+00 nq=22
+m=6 th= 0.000 tight_ns  ns=[48, 16, 0, 0] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.4e-14 leak=0.0e+00 nq=19
+m=6 th= 0.000 tight_ns  ns=[48, 16, 0, 0] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.2e-14 leak=0.0e+00 nq=19
+m=6 th= 0.000 tight_ns  ns=[48, 16, 0, 0] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=5.6e-16 leak=0.0e+00 nq=19
+m=6 th= 0.000 tight_ns  ns=[48, 16, 0, 0] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.0e-14 leak=0.0e+00 nq=21
+m=6 th= 0.000 tight_ns  ns=[48, 16, 0, 0] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=9.0e-15 leak=0.0e+00 nq=21
+m=6 th= 0.000 tight_ns  ns=[48, 16, 0, 0] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=4.4e-16 leak=0.0e+00 nq=21
+m=6 th= 3.142 paper_ns  ns=[16, 16, 32, 0] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=3.1e-14 leak=0.0e+00 nq=22
+m=6 th= 3.142 paper_ns  ns=[16, 16, 32, 0] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=2.9e-14 leak=0.0e+00 nq=22
+m=6 th= 3.142 paper_ns  ns=[16, 16, 32, 0] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=5.3e-16 leak=0.0e+00 nq=22
+m=6 th= 3.142 paper_ns  ns=[16, 16, 32, 0] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.8e-14 leak=0.0e+00 nq=27
+m=6 th= 3.142 paper_ns  ns=[16, 16, 32, 0] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.6e-14 leak=0.0e+00 nq=27
+m=6 th= 3.142 paper_ns  ns=[16, 16, 32, 0] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.5e-16 leak=0.0e+00 nq=27
+m=6 th= 3.142 paper_ns  ns=[16, 16, 32, 0] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.2e-14 leak=0.0e+00 nq=28
+m=6 th= 3.142 paper_ns  ns=[16, 16, 32, 0] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.1e-14 leak=0.0e+00 nq=28
+m=6 th= 3.142 paper_ns  ns=[16, 16, 32, 0] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=4.5e-16 leak=0.0e+00 nq=28
+m=6 th= 3.142 tight_ns  ns=[16, 16, 32, 0] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=3.1e-14 leak=0.0e+00 nq=22
+m=6 th= 3.142 tight_ns  ns=[16, 16, 32, 0] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=2.9e-14 leak=0.0e+00 nq=22
+m=6 th= 3.142 tight_ns  ns=[16, 16, 32, 0] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=5.3e-16 leak=0.0e+00 nq=22
+m=6 th= 3.142 tight_ns  ns=[16, 16, 32, 0] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.8e-14 leak=0.0e+00 nq=27
+m=6 th= 3.142 tight_ns  ns=[16, 16, 32, 0] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.6e-14 leak=0.0e+00 nq=27
+m=6 th= 3.142 tight_ns  ns=[16, 16, 32, 0] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.5e-16 leak=0.0e+00 nq=27
+m=6 th= 3.142 tight_ns  ns=[16, 16, 32, 0] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.2e-14 leak=0.0e+00 nq=28
+m=6 th= 3.142 tight_ns  ns=[16, 16, 32, 0] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.1e-14 leak=0.0e+00 nq=28
+m=6 th= 3.142 tight_ns  ns=[16, 16, 32, 0] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=4.5e-16 leak=0.0e+00 nq=28
+m=6 th= 6.283 paper_ns  ns=[0, 32, 16, 16] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=3.1e-14 leak=0.0e+00 nq=23
+m=6 th= 6.283 paper_ns  ns=[0, 32, 16, 16] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=2.9e-14 leak=0.0e+00 nq=23
+m=6 th= 6.283 paper_ns  ns=[0, 32, 16, 16] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=5.9e-16 leak=0.0e+00 nq=23
+m=6 th= 6.283 paper_ns  ns=[0, 32, 16, 16] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.8e-14 leak=0.0e+00 nq=28
+m=6 th= 6.283 paper_ns  ns=[0, 32, 16, 16] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.6e-14 leak=0.0e+00 nq=28
+m=6 th= 6.283 paper_ns  ns=[0, 32, 16, 16] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=5.8e-16 leak=0.0e+00 nq=28
+m=6 th= 6.283 paper_ns  ns=[0, 32, 16, 16] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.3e-14 leak=0.0e+00 nq=29
+m=6 th= 6.283 paper_ns  ns=[0, 32, 16, 16] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.1e-14 leak=0.0e+00 nq=29
+m=6 th= 6.283 paper_ns  ns=[0, 32, 16, 16] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=5.7e-16 leak=0.0e+00 nq=29
+m=6 th= 6.283 tight_ns  ns=[16, 48, 0, 0] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=2.0e-14 leak=0.0e+00 nq=21
+m=6 th= 6.283 tight_ns  ns=[16, 48, 0, 0] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.8e-14 leak=0.0e+00 nq=21
+m=6 th= 6.283 tight_ns  ns=[16, 48, 0, 0] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=6.8e-16 leak=0.0e+00 nq=21
+m=6 th= 6.283 tight_ns  ns=[16, 48, 0, 0] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.4e-14 leak=0.0e+00 nq=18
+m=6 th= 6.283 tight_ns  ns=[16, 48, 0, 0] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.2e-14 leak=0.0e+00 nq=18
+m=6 th= 6.283 tight_ns  ns=[16, 48, 0, 0] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=5.7e-16 leak=0.0e+00 nq=18
+m=6 th= 6.283 tight_ns  ns=[16, 48, 0, 0] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.0e-14 leak=0.0e+00 nq=20
+m=6 th= 6.283 tight_ns  ns=[16, 48, 0, 0] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=9.0e-15 leak=0.0e+00 nq=20
+m=6 th= 6.283 tight_ns  ns=[16, 48, 0, 0] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=4.6e-16 leak=0.0e+00 nq=20
+m=6 th= 9.425 paper_ns  ns=[16, 16, 0, 32] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=4.1e-14 leak=0.0e+00 nq=23
+m=6 th= 9.425 paper_ns  ns=[16, 16, 0, 32] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=3.9e-14 leak=0.0e+00 nq=23
+m=6 th= 9.425 paper_ns  ns=[16, 16, 0, 32] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.5e-16 leak=0.0e+00 nq=23
+m=6 th= 9.425 paper_ns  ns=[16, 16, 0, 32] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=2.3e-14 leak=0.0e+00 nq=36
+m=6 th= 9.425 paper_ns  ns=[16, 16, 0, 32] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=2.0e-14 leak=0.0e+00 nq=36
+m=6 th= 9.425 paper_ns  ns=[16, 16, 0, 32] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.8e-16 leak=0.0e+00 nq=36
+m=6 th= 9.425 paper_ns  ns=[16, 16, 0, 32] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.5e-14 leak=0.0e+00 nq=36
+m=6 th= 9.425 paper_ns  ns=[16, 16, 0, 32] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.3e-14 leak=0.0e+00 nq=36
+m=6 th= 9.425 paper_ns  ns=[16, 16, 0, 32] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=5.5e-16 leak=0.0e+00 nq=36
+m=6 th= 9.425 tight_ns  ns=[16, 16, 0, 32] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=4.1e-14 leak=0.0e+00 nq=23
+m=6 th= 9.425 tight_ns  ns=[16, 16, 0, 32] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=3.9e-14 leak=0.0e+00 nq=23
+m=6 th= 9.425 tight_ns  ns=[16, 16, 0, 32] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.5e-16 leak=0.0e+00 nq=23
+m=6 th= 9.425 tight_ns  ns=[16, 16, 0, 32] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=2.3e-14 leak=0.0e+00 nq=36
+m=6 th= 9.425 tight_ns  ns=[16, 16, 0, 32] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=2.0e-14 leak=0.0e+00 nq=36
+m=6 th= 9.425 tight_ns  ns=[16, 16, 0, 32] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=4.8e-16 leak=0.0e+00 nq=36
+m=6 th= 9.425 tight_ns  ns=[16, 16, 0, 32] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.5e-14 leak=0.0e+00 nq=36
+m=6 th= 9.425 tight_ns  ns=[16, 16, 0, 32] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.3e-14 leak=0.0e+00 nq=36
+m=6 th= 9.425 tight_ns  ns=[16, 16, 0, 32] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=5.5e-16 leak=0.0e+00 nq=36
+m=7 th=12.556 paper_ns  ns=[64, 0, 32, 32] seq     std7   unitary  sim=0.00517662 closed=0.00517662 diff=1.7e-14 leak=0.0e+00 nq=27
+m=7 th=12.556 paper_ns  ns=[64, 0, 32, 32] seq     gidney unitary  sim=0.00517662 closed=0.00517662 diff=8.4e-15 leak=0.0e+00 nq=27
+m=7 th=12.556 paper_ns  ns=[64, 0, 32, 32] seq     gidney meas     sim=0.00517662 closed=0.00517662 diff=8.3e-15 leak=0.0e+00 nq=27
+m=7 th=12.556 paper_ns  ns=[64, 0, 32, 32] par     std7   unitary  sim=0.00517662 closed=0.00517662 diff=1.5e-14 leak=0.0e+00 nq=44
+m=7 th=12.556 paper_ns  ns=[64, 0, 32, 32] par     gidney unitary  sim=0.00517662 closed=0.00517662 diff=8.3e-15 leak=0.0e+00 nq=44
+m=7 th=12.556 paper_ns  ns=[64, 0, 32, 32] par     gidney meas     sim=0.00517662 closed=0.00517662 diff=8.3e-15 leak=0.0e+00 nq=44
+m=7 th=12.556 paper_ns  ns=[64, 0, 32, 32] persist std7   unitary  sim=0.00517662 closed=0.00517662 diff=1.3e-14 leak=0.0e+00 nq=44
+m=7 th=12.556 paper_ns  ns=[64, 0, 32, 32] persist gidney unitary  sim=0.00517662 closed=0.00517662 diff=8.4e-15 leak=0.0e+00 nq=44
+m=7 th=12.556 paper_ns  ns=[64, 0, 32, 32] persist gidney meas     sim=0.00517662 closed=0.00517662 diff=8.3e-15 leak=0.0e+00 nq=44
+m=7 th=12.556 tight_ns  ns=[96, 32, 0, 0] seq     std7   unitary  sim=0.00517662 closed=0.00517662 diff=1.3e-14 leak=0.0e+00 nq=25
+m=7 th=12.556 tight_ns  ns=[96, 32, 0, 0] seq     gidney unitary  sim=0.00517662 closed=0.00517662 diff=8.3e-15 leak=0.0e+00 nq=25
+m=7 th=12.556 tight_ns  ns=[96, 32, 0, 0] seq     gidney meas     sim=0.00517662 closed=0.00517662 diff=8.4e-15 leak=0.0e+00 nq=25
+m=7 th=12.556 tight_ns  ns=[96, 32, 0, 0] par     std7   unitary  sim=0.00517662 closed=0.00517662 diff=1.3e-14 leak=0.0e+00 nq=22
+m=7 th=12.556 tight_ns  ns=[96, 32, 0, 0] par     gidney unitary  sim=0.00517662 closed=0.00517662 diff=8.3e-15 leak=0.0e+00 nq=22
+m=7 th=12.556 tight_ns  ns=[96, 32, 0, 0] par     gidney meas     sim=0.00517662 closed=0.00517662 diff=8.4e-15 leak=0.0e+00 nq=22
+m=7 th=12.556 tight_ns  ns=[96, 32, 0, 0] persist std7   unitary  sim=0.00517662 closed=0.00517662 diff=1.2e-14 leak=0.0e+00 nq=24
+m=7 th=12.556 tight_ns  ns=[96, 32, 0, 0] persist gidney unitary  sim=0.00517662 closed=0.00517662 diff=8.3e-15 leak=0.0e+00 nq=24
+m=7 th=12.556 tight_ns  ns=[96, 32, 0, 0] persist gidney meas     sim=0.00517662 closed=0.00517662 diff=8.4e-15 leak=0.0e+00 nq=24
+m=7 th= 8.198 paper_ns  ns=[14, 50, 6, 58] seq     std7   unitary  sim=0.02185088 closed=0.02185088 diff=1.4e-15 leak=0.0e+00 nq=30
+m=7 th= 8.198 paper_ns  ns=[14, 50, 6, 58] seq     gidney unitary  sim=0.02185088 closed=0.02185088 diff=5.8e-15 leak=0.0e+00 nq=30
+m=7 th= 8.198 paper_ns  ns=[14, 50, 6, 58] seq     gidney meas     sim=0.02185088 closed=0.02185088 diff=5.4e-15 leak=0.0e+00 nq=30
+m=7 th= 8.198 paper_ns  ns=[14, 50, 6, 58] par     std7   unitary  sim=0.02185088 closed=0.02185088 diff=2.1e-15 leak=0.0e+00 nq=53
+m=7 th= 8.198 paper_ns  ns=[14, 50, 6, 58] par     gidney unitary  sim=0.02185088 closed=0.02185088 diff=5.4e-15 leak=0.0e+00 nq=53
+m=7 th= 8.198 paper_ns  ns=[14, 50, 6, 58] par     gidney meas     sim=0.02185088 closed=0.02185088 diff=5.6e-15 leak=0.0e+00 nq=53
+m=7 th= 8.198 paper_ns  ns=[14, 50, 6, 58] persist std7   unitary  sim=0.02185088 closed=0.02185088 diff=3.2e-15 leak=0.0e+00 nq=53
+m=7 th= 8.198 paper_ns  ns=[14, 50, 6, 58] persist gidney unitary  sim=0.02185088 closed=0.02185088 diff=4.6e-15 leak=0.0e+00 nq=53
+m=7 th= 8.198 paper_ns  ns=[14, 50, 6, 58] persist gidney meas     sim=0.02185088 closed=0.02185088 diff=5.6e-15 leak=0.0e+00 nq=53
+m=7 th= 8.198 tight_ns  ns=[19, 56, 0, 53] seq     std7   unitary  sim=0.01773122 closed=0.01773122 diff=6.0e-15 leak=0.0e+00 nq=32
+m=7 th= 8.198 tight_ns  ns=[19, 56, 0, 53] seq     gidney unitary  sim=0.01773122 closed=0.01773122 diff=2.5e-15 leak=0.0e+00 nq=32
+m=7 th= 8.198 tight_ns  ns=[19, 56, 0, 53] seq     gidney meas     sim=0.01773122 closed=0.01773122 diff=3.4e-15 leak=0.0e+00 nq=32
+m=7 th= 8.198 tight_ns  ns=[19, 56, 0, 53] par     std7   unitary  sim=0.01773122 closed=0.01773122 diff=5.7e-15 leak=0.0e+00 nq=62
+m=7 th= 8.198 tight_ns  ns=[19, 56, 0, 53] par     gidney unitary  sim=0.01773122 closed=0.01773122 diff=3.5e-15 leak=0.0e+00 nq=62
+m=7 th= 8.198 tight_ns  ns=[19, 56, 0, 53] par     gidney meas     sim=0.01773122 closed=0.01773122 diff=3.8e-15 leak=0.0e+00 nq=62
+m=7 th= 8.198 tight_ns  ns=[19, 56, 0, 53] persist std7   unitary  sim=0.01773122 closed=0.01773122 diff=4.9e-15 leak=0.0e+00 nq=62
+m=7 th= 8.198 tight_ns  ns=[19, 56, 0, 53] persist gidney unitary  sim=0.01773122 closed=0.01773122 diff=3.2e-15 leak=0.0e+00 nq=62
+m=7 th= 8.198 tight_ns  ns=[19, 56, 0, 53] persist gidney meas     sim=0.01773122 closed=0.01773122 diff=3.4e-15 leak=0.0e+00 nq=62
+m=7 th= 2.947 paper_ns  ns=[35, 29, 64, 0] seq     std7   unitary  sim=0.00851923 closed=0.00851923 diff=7.7e-15 leak=0.0e+00 nq=30
+m=7 th= 2.947 paper_ns  ns=[35, 29, 64, 0] seq     gidney unitary  sim=0.00851923 closed=0.00851923 diff=1.1e-14 leak=0.0e+00 nq=30
+m=7 th= 2.947 paper_ns  ns=[35, 29, 64, 0] seq     gidney meas     sim=0.00851923 closed=0.00851923 diff=1.1e-14 leak=0.0e+00 nq=30
+m=7 th= 2.947 paper_ns  ns=[35, 29, 64, 0] par     std7   unitary  sim=0.00851923 closed=0.00851923 diff=8.2e-15 leak=0.0e+00 nq=37
+m=7 th= 2.947 paper_ns  ns=[35, 29, 64, 0] par     gidney unitary  sim=0.00851923 closed=0.00851923 diff=1.1e-14 leak=0.0e+00 nq=37
+m=7 th= 2.947 paper_ns  ns=[35, 29, 64, 0] par     gidney meas     sim=0.00851923 closed=0.00851923 diff=1.1e-14 leak=0.0e+00 nq=37
+m=7 th= 2.947 paper_ns  ns=[35, 29, 64, 0] persist std7   unitary  sim=0.00851923 closed=0.00851923 diff=9.6e-15 leak=0.0e+00 nq=38
+m=7 th= 2.947 paper_ns  ns=[35, 29, 64, 0] persist gidney unitary  sim=0.00851923 closed=0.00851923 diff=1.1e-14 leak=0.0e+00 nq=38
+m=7 th= 2.947 paper_ns  ns=[35, 29, 64, 0] persist gidney meas     sim=0.00851923 closed=0.00851923 diff=1.1e-14 leak=0.0e+00 nq=38
+m=7 th= 2.947 tight_ns  ns=[35, 29, 64, 0] seq     std7   unitary  sim=0.00851923 closed=0.00851923 diff=7.7e-15 leak=0.0e+00 nq=30
+m=7 th= 2.947 tight_ns  ns=[35, 29, 64, 0] seq     gidney unitary  sim=0.00851923 closed=0.00851923 diff=1.1e-14 leak=0.0e+00 nq=30
+m=7 th= 2.947 tight_ns  ns=[35, 29, 64, 0] seq     gidney meas     sim=0.00851923 closed=0.00851923 diff=1.1e-14 leak=0.0e+00 nq=30
+m=7 th= 2.947 tight_ns  ns=[35, 29, 64, 0] par     std7   unitary  sim=0.00851923 closed=0.00851923 diff=8.2e-15 leak=0.0e+00 nq=37
+m=7 th= 2.947 tight_ns  ns=[35, 29, 64, 0] par     gidney unitary  sim=0.00851923 closed=0.00851923 diff=1.1e-14 leak=0.0e+00 nq=37
+m=7 th= 2.947 tight_ns  ns=[35, 29, 64, 0] par     gidney meas     sim=0.00851923 closed=0.00851923 diff=1.1e-14 leak=0.0e+00 nq=37
+m=7 th= 2.947 tight_ns  ns=[35, 29, 64, 0] persist std7   unitary  sim=0.00851923 closed=0.00851923 diff=9.6e-15 leak=0.0e+00 nq=38
+m=7 th= 2.947 tight_ns  ns=[35, 29, 64, 0] persist gidney unitary  sim=0.00851923 closed=0.00851923 diff=1.1e-14 leak=0.0e+00 nq=38
+m=7 th= 2.947 tight_ns  ns=[35, 29, 64, 0] persist gidney meas     sim=0.00851923 closed=0.00851923 diff=1.1e-14 leak=0.0e+00 nq=38
+m=7 th= 0.000 paper_ns  ns=[64, 0, 32, 32] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=4.8e-14 leak=0.0e+00 nq=27
+m=7 th= 0.000 paper_ns  ns=[64, 0, 32, 32] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=4.6e-14 leak=0.0e+00 nq=27
+m=7 th= 0.000 paper_ns  ns=[64, 0, 32, 32] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=7.8e-16 leak=0.0e+00 nq=27
+m=7 th= 0.000 paper_ns  ns=[64, 0, 32, 32] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=3.0e-14 leak=0.0e+00 nq=44
+m=7 th= 0.000 paper_ns  ns=[64, 0, 32, 32] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=2.7e-14 leak=0.0e+00 nq=44
+m=7 th= 0.000 paper_ns  ns=[64, 0, 32, 32] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=6.7e-16 leak=0.0e+00 nq=44
+m=7 th= 0.000 paper_ns  ns=[64, 0, 32, 32] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.9e-14 leak=0.0e+00 nq=44
+m=7 th= 0.000 paper_ns  ns=[64, 0, 32, 32] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.7e-14 leak=0.0e+00 nq=44
+m=7 th= 0.000 paper_ns  ns=[64, 0, 32, 32] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=6.7e-16 leak=0.0e+00 nq=44
+m=7 th= 0.000 tight_ns  ns=[96, 32, 0, 0] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=2.3e-14 leak=0.0e+00 nq=25
+m=7 th= 0.000 tight_ns  ns=[96, 32, 0, 0] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=2.1e-14 leak=0.0e+00 nq=25
+m=7 th= 0.000 tight_ns  ns=[96, 32, 0, 0] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=6.7e-16 leak=0.0e+00 nq=25
+m=7 th= 0.000 tight_ns  ns=[96, 32, 0, 0] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.8e-14 leak=0.0e+00 nq=22
+m=7 th= 0.000 tight_ns  ns=[96, 32, 0, 0] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.5e-14 leak=0.0e+00 nq=22
+m=7 th= 0.000 tight_ns  ns=[96, 32, 0, 0] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=6.7e-16 leak=0.0e+00 nq=22
+m=7 th= 0.000 tight_ns  ns=[96, 32, 0, 0] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.3e-14 leak=0.0e+00 nq=24
+m=7 th= 0.000 tight_ns  ns=[96, 32, 0, 0] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.1e-14 leak=0.0e+00 nq=24
+m=7 th= 0.000 tight_ns  ns=[96, 32, 0, 0] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=6.7e-16 leak=0.0e+00 nq=24
+m=7 th= 3.142 paper_ns  ns=[32, 32, 64, 0] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=3.5e-14 leak=0.0e+00 nq=25
+m=7 th= 3.142 paper_ns  ns=[32, 32, 64, 0] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=3.3e-14 leak=0.0e+00 nq=25
+m=7 th= 3.142 paper_ns  ns=[32, 32, 64, 0] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=6.7e-16 leak=0.0e+00 nq=25
+m=7 th= 3.142 paper_ns  ns=[32, 32, 64, 0] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=2.3e-14 leak=0.0e+00 nq=32
+m=7 th= 3.142 paper_ns  ns=[32, 32, 64, 0] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=2.2e-14 leak=0.0e+00 nq=32
+m=7 th= 3.142 paper_ns  ns=[32, 32, 64, 0] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=5.6e-16 leak=0.0e+00 nq=32
+m=7 th= 3.142 paper_ns  ns=[32, 32, 64, 0] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.6e-14 leak=0.0e+00 nq=33
+m=7 th= 3.142 paper_ns  ns=[32, 32, 64, 0] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.4e-14 leak=0.0e+00 nq=33
+m=7 th= 3.142 paper_ns  ns=[32, 32, 64, 0] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=6.7e-16 leak=0.0e+00 nq=33
+m=7 th= 3.142 tight_ns  ns=[32, 32, 64, 0] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=3.5e-14 leak=0.0e+00 nq=25
+m=7 th= 3.142 tight_ns  ns=[32, 32, 64, 0] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=3.3e-14 leak=0.0e+00 nq=25
+m=7 th= 3.142 tight_ns  ns=[32, 32, 64, 0] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=6.7e-16 leak=0.0e+00 nq=25
+m=7 th= 3.142 tight_ns  ns=[32, 32, 64, 0] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=2.3e-14 leak=0.0e+00 nq=32
+m=7 th= 3.142 tight_ns  ns=[32, 32, 64, 0] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=2.2e-14 leak=0.0e+00 nq=32
+m=7 th= 3.142 tight_ns  ns=[32, 32, 64, 0] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=5.6e-16 leak=0.0e+00 nq=32
+m=7 th= 3.142 tight_ns  ns=[32, 32, 64, 0] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.6e-14 leak=0.0e+00 nq=33
+m=7 th= 3.142 tight_ns  ns=[32, 32, 64, 0] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.4e-14 leak=0.0e+00 nq=33
+m=7 th= 3.142 tight_ns  ns=[32, 32, 64, 0] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=6.7e-16 leak=0.0e+00 nq=33
+m=7 th= 6.283 paper_ns  ns=[0, 64, 32, 32] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=3.5e-14 leak=0.0e+00 nq=26
+m=7 th= 6.283 paper_ns  ns=[0, 64, 32, 32] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=3.3e-14 leak=0.0e+00 nq=26
+m=7 th= 6.283 paper_ns  ns=[0, 64, 32, 32] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=7.9e-16 leak=0.0e+00 nq=26
+m=7 th= 6.283 paper_ns  ns=[0, 64, 32, 32] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=2.4e-14 leak=0.0e+00 nq=33
+m=7 th= 6.283 paper_ns  ns=[0, 64, 32, 32] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=2.2e-14 leak=0.0e+00 nq=33
+m=7 th= 6.283 paper_ns  ns=[0, 64, 32, 32] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=6.9e-16 leak=0.0e+00 nq=33
+m=7 th= 6.283 paper_ns  ns=[0, 64, 32, 32] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.6e-14 leak=0.0e+00 nq=34
+m=7 th= 6.283 paper_ns  ns=[0, 64, 32, 32] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.4e-14 leak=0.0e+00 nq=34
+m=7 th= 6.283 paper_ns  ns=[0, 64, 32, 32] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=5.8e-16 leak=0.0e+00 nq=34
+m=7 th= 6.283 tight_ns  ns=[32, 96, 0, 0] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=2.4e-14 leak=0.0e+00 nq=24
+m=7 th= 6.283 tight_ns  ns=[32, 96, 0, 0] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=2.1e-14 leak=0.0e+00 nq=24
+m=7 th= 6.283 tight_ns  ns=[32, 96, 0, 0] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=6.8e-16 leak=0.0e+00 nq=24
+m=7 th= 6.283 tight_ns  ns=[32, 96, 0, 0] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.7e-14 leak=0.0e+00 nq=21
+m=7 th= 6.283 tight_ns  ns=[32, 96, 0, 0] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.5e-14 leak=0.0e+00 nq=21
+m=7 th= 6.283 tight_ns  ns=[32, 96, 0, 0] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=6.8e-16 leak=0.0e+00 nq=21
+m=7 th= 6.283 tight_ns  ns=[32, 96, 0, 0] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.3e-14 leak=0.0e+00 nq=23
+m=7 th= 6.283 tight_ns  ns=[32, 96, 0, 0] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.1e-14 leak=0.0e+00 nq=23
+m=7 th= 6.283 tight_ns  ns=[32, 96, 0, 0] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=6.8e-16 leak=0.0e+00 nq=23
+m=7 th= 9.425 paper_ns  ns=[32, 32, 0, 64] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=4.8e-14 leak=0.0e+00 nq=26
+m=7 th= 9.425 paper_ns  ns=[32, 32, 0, 64] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=4.5e-14 leak=0.0e+00 nq=26
+m=7 th= 9.425 paper_ns  ns=[32, 32, 0, 64] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=6.9e-16 leak=0.0e+00 nq=26
+m=7 th= 9.425 paper_ns  ns=[32, 32, 0, 64] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=3.0e-14 leak=0.0e+00 nq=43
+m=7 th= 9.425 paper_ns  ns=[32, 32, 0, 64] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=2.8e-14 leak=0.0e+00 nq=43
+m=7 th= 9.425 paper_ns  ns=[32, 32, 0, 64] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=5.9e-16 leak=0.0e+00 nq=43
+m=7 th= 9.425 paper_ns  ns=[32, 32, 0, 64] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.9e-14 leak=0.0e+00 nq=43
+m=7 th= 9.425 paper_ns  ns=[32, 32, 0, 64] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.7e-14 leak=0.0e+00 nq=43
+m=7 th= 9.425 paper_ns  ns=[32, 32, 0, 64] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=6.9e-16 leak=0.0e+00 nq=43
+m=7 th= 9.425 tight_ns  ns=[32, 32, 0, 64] seq     std7   unitary  sim=0.00000000 closed=0.00000000 diff=4.8e-14 leak=0.0e+00 nq=26
+m=7 th= 9.425 tight_ns  ns=[32, 32, 0, 64] seq     gidney unitary  sim=0.00000000 closed=0.00000000 diff=4.5e-14 leak=0.0e+00 nq=26
+m=7 th= 9.425 tight_ns  ns=[32, 32, 0, 64] seq     gidney meas     sim=0.00000000 closed=0.00000000 diff=6.9e-16 leak=0.0e+00 nq=26
+m=7 th= 9.425 tight_ns  ns=[32, 32, 0, 64] par     std7   unitary  sim=0.00000000 closed=0.00000000 diff=3.0e-14 leak=0.0e+00 nq=43
+m=7 th= 9.425 tight_ns  ns=[32, 32, 0, 64] par     gidney unitary  sim=0.00000000 closed=0.00000000 diff=2.8e-14 leak=0.0e+00 nq=43
+m=7 th= 9.425 tight_ns  ns=[32, 32, 0, 64] par     gidney meas     sim=0.00000000 closed=0.00000000 diff=5.9e-16 leak=0.0e+00 nq=43
+m=7 th= 9.425 tight_ns  ns=[32, 32, 0, 64] persist std7   unitary  sim=0.00000000 closed=0.00000000 diff=1.9e-14 leak=0.0e+00 nq=43
+m=7 th= 9.425 tight_ns  ns=[32, 32, 0, 64] persist gidney unitary  sim=0.00000000 closed=0.00000000 diff=1.7e-14 leak=0.0e+00 nq=43
+m=7 th= 9.425 tight_ns  ns=[32, 32, 0, 64] persist gidney meas     sim=0.00000000 closed=0.00000000 diff=6.9e-16 leak=0.0e+00 nq=43
+max |sim - closed form| = 4.828432594575401e-14

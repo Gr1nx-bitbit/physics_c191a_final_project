@@ -1,0 +1,5 @@
+single K=4 m=15 certified sup_theta min_shift E*2^m <= 1.5257
+single K=4 m=16 certified sup_theta min_shift E*2^m <= 1.5691
+single K=4 m=17 certified sup_theta min_shift E*2^m <= 1.5953
+single K=4 m=18 certified sup_theta min_shift E*2^m <= 1.5888
+single K=4 m=19 certified sup_theta min_shift E*2^m <= 1.5959

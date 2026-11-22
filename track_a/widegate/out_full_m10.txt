@@ -1,0 +1,19 @@
+paper neg m=10 th= 4.069 k=1 bs=[10] persist=True  sim=0.002272 closed=0.002272 diff=-2.7e-14 layers=94 wide=32 maxctrl=10 maxfan=7 q=170
+paper neg m=10 th= 4.069 k=1 bs=[10] persist=False sim=0.002272 closed=0.002272 diff=-2.7e-14 layers=286 wide=182 maxctrl=10 maxfan=7 q=170
+one   neg m=10 th= 4.069 k=1 bs=[10] sim=0.000327 closed=0.000327 diff=-2.4e-13 layers=64 wide=38 maxctrl=10 maxfan=7 q=83
+paper neg m=10 th= 4.069 k=2 bs=[3, 5] persist=True  sim=0.002272 closed=0.002272 diff=-2.7e-14 layers=102 wide=44 maxctrl=9 maxfan=3 q=147
+paper neg m=10 th= 4.069 k=2 bs=[3, 5] persist=False sim=0.002272 closed=0.002272 diff=-2.7e-14 layers=354 wide=254 maxctrl=9 maxfan=3 q=147
+one   neg m=10 th= 4.069 k=2 bs=[3, 5] sim=0.000327 closed=0.000327 diff=-2.4e-13 layers=76 wide=50 maxctrl=10 maxfan=5 q=67
+paper neg m=10 th= 4.069 k=3 bs=[2, 2, 4] persist=True  sim=0.002272 closed=0.002272 diff=-2.7e-14 layers=114 wide=50 maxctrl=9 maxfan=2 q=154
+paper neg m=10 th= 4.069 k=3 bs=[2, 2, 4] persist=False sim=0.002272 closed=0.002272 diff=-2.7e-14 layers=426 wide=278 maxctrl=9 maxfan=2 q=154
+one   neg m=10 th= 4.069 k=3 bs=[2, 2, 4] sim=0.000327 closed=0.000327 diff=-2.4e-13 layers=88 wide=62 maxctrl=10 maxfan=5 q=72
+paper xor m=10 th= 4.069 k=1 bs=[10] persist=True  sim=0.002272 closed=0.002272 diff=-2.7e-14 layers=94 wide=32 maxctrl=10 maxfan=7 q=170
+paper xor m=10 th= 4.069 k=1 bs=[10] persist=False sim=0.002272 closed=0.002272 diff=-2.7e-14 layers=286 wide=182 maxctrl=10 maxfan=7 q=170
+one   xor m=10 th= 4.069 k=1 bs=[10] sim=0.000327 closed=0.000327 diff=-2.4e-13 layers=64 wide=38 maxctrl=10 maxfan=8 q=83
+paper xor m=10 th= 4.069 k=2 bs=[3, 5] persist=True  sim=0.002272 closed=0.002272 diff=-2.7e-14 layers=102 wide=44 maxctrl=9 maxfan=4 q=147
+paper xor m=10 th= 4.069 k=2 bs=[3, 5] persist=False sim=0.002272 closed=0.002272 diff=-2.7e-14 layers=354 wide=254 maxctrl=9 maxfan=4 q=147
+one   xor m=10 th= 4.069 k=2 bs=[3, 5] sim=0.000327 closed=0.000327 diff=-2.4e-13 layers=76 wide=50 maxctrl=10 maxfan=5 q=67
+paper xor m=10 th= 4.069 k=3 bs=[2, 2, 4] persist=True  sim=0.002272 closed=0.002272 diff=-2.7e-14 layers=114 wide=50 maxctrl=9 maxfan=3 q=154
+paper xor m=10 th= 4.069 k=3 bs=[2, 2, 4] persist=False sim=0.002272 closed=0.002272 diff=-2.7e-14 layers=426 wide=278 maxctrl=9 maxfan=3 q=154
+one   xor m=10 th= 4.069 k=3 bs=[2, 2, 4] sim=0.000327 closed=0.000327 diff=-2.4e-13 layers=88 wide=62 maxctrl=10 maxfan=5 q=72
+circuits simulated: 18; max |sim - closed form| = 2.41e-13

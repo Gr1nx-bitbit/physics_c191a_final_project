@@ -1,0 +1,137 @@
+== 1. fault locations per rotation at eps=1e-10 (wmeas=1)
+method     qubits  depth  1q-type  2q-type   meas  idle q-layers  Lambda(p=1e-3,pess) Lambda/Lambda_gs
+gs              1    253      253        0      0              0       0.025      1.0
+vas_one       203    442     2746     3358    361          76566      11.650    460.5
+vas_paper     436    441     4598     6296    626         168660      24.248    958.4
+four          149    411     1535     2641    200          46105       7.605    300.6
+pg_ripple     105    554      238      509     34          42856       4.852    191.8
+pg_dkrs       132    237     1696     1781     88          23799       4.418    174.6
+kl            108     49      252      912     36           1223       1.096     43.3
+
+== 2. min over eps of (eps + failure) for ONE rotation, pessimistic w=1, default ratios (p1q=0.1p, pidle=0.1p, pmeas=p); entries: total error (eps* as 10^-k)
+p                      gs          vas_one        vas_paper             four        pg_ripple          pg_dkrs               kl
+   1e-02  5.96e-02(k= 1.9)  1.00e+00(k=16.0)  1.00e+00(k=16.0)  1.00e+00(k=16.0)  8.20e-01(k= 1.0)  1.00e+00(k=16.0)  7.22e-01(k= 1.0)
+   3e-03  2.23e-02(k= 2.5)  1.00e+00(k=16.0)  1.00e+00(k=16.0)  9.97e-01(k= 2.0)  4.18e-01(k= 1.0)  6.33e-01(k= 1.0)  3.49e-01(k= 1.2)
+   1e-03  8.76e-03(k= 2.9)  7.18e-01(k= 1.0)  9.48e-01(k= 1.0)  7.34e-01(k= 1.2)  2.20e-01(k= 1.0)  3.24e-01(k= 1.0)  1.58e-01(k= 1.5)
+   3e-04  3.03e-03(k= 3.5)  3.48e-01(k= 1.1)  5.32e-01(k= 1.0)  3.42e-01(k= 1.4)  1.04e-01(k= 1.5)  1.60e-01(k= 1.3)  6.03e-02(k= 2.0)
+   1e-04  1.13e-03(k= 4.0)  1.59e-01(k= 1.5)  2.71e-01(k= 1.1)  1.44e-01(k= 1.8)  4.67e-02(k= 2.0)  7.50e-02(k= 1.7)  2.49e-02(k= 2.4)
+   3e-05  3.82e-04(k= 4.4)  6.16e-02(k= 2.0)  1.21e-01(k= 1.5)  5.27e-02(k= 2.1)  1.82e-02(k= 2.5)  2.71e-02(k= 2.6)  7.71e-03(k= 4.0)
+   1e-05  1.41e-04(k= 4.9)  2.51e-02(k= 2.4)  5.21e-02(k= 2.2)  2.11e-02(k= 2.5)  7.36e-03(k= 2.9)  1.01e-02(k= 3.0)  2.64e-03(k= 4.0)
+   1e-06  1.62e-05(k= 6.0)  3.54e-03(k= 3.3)  7.00e-03(k= 3.1)  2.94e-03(k= 3.4)  1.06e-03(k= 3.8)  1.41e-03(k= 3.7)  3.54e-04(k= 4.1)
+   1e-07  1.88e-06(k= 6.9)  4.73e-04(k= 4.2)  8.76e-04(k= 4.0)  3.59e-04(k= 4.8)  1.54e-04(k= 4.6)  1.95e-04(k= 4.6)  5.31e-05(k= 5.4)
+   1e-08  2.10e-07(k= 8.0)  5.95e-05(k= 5.4)  1.22e-04(k= 4.8)  4.17e-05(k= 5.5)  2.05e-05(k= 5.7)  2.35e-05(k= 5.9)  5.74e-06(k= 9.0)
+   1e-10  2.62e-09(k= 9.9)  8.11e-07(k= 7.4)  1.62e-06(k= 7.0)  5.50e-07(k= 7.6)  3.27e-07(k= 7.4)  3.39e-07(k= 7.7)  5.84e-08(k= 9.0)
+
+== 2. min over eps of (eps + failure) for ONE rotation, pessimistic, coherent error enters as eps^2; entries: total error (eps* as 10^-k)
+p                      gs          vas_one        vas_paper             four        pg_ripple          pg_dkrs               kl
+   1e-02  3.18e-02(k= 1.1)  1.00e+00(k= 8.0)  1.00e+00(k= 8.0)  1.00e+00(k= 8.0)  7.30e-01(k= 1.0)  9.31e-01(k= 1.0)  6.32e-01(k= 1.0)
+   3e-03  1.18e-02(k= 1.4)  9.54e-01(k= 1.0)  1.00e+00(k= 8.0)  9.64e-01(k= 1.0)  3.28e-01(k= 1.0)  5.43e-01(k= 1.0)  2.63e-01(k= 1.0)
+   1e-03  4.60e-03(k= 1.6)  6.28e-01(k= 1.0)  8.58e-01(k= 1.0)  6.51e-01(k= 1.0)  1.30e-01(k= 1.0)  2.34e-01(k= 1.0)  1.03e-01(k= 1.0)
+   3e-04  1.60e-03(k= 1.9)  2.61e-01(k= 1.0)  4.42e-01(k= 1.0)  2.75e-01(k= 1.0)  4.75e-02(k= 1.0)  8.34e-02(k= 1.0)  3.71e-02(k= 1.2)
+   1e-04  6.00e-04(k= 2.1)  1.02e-01(k= 1.0)  1.82e-01(k= 1.0)  1.07e-01(k= 1.0)  2.14e-02(k= 1.1)  3.51e-02(k= 1.0)  1.42e-02(k= 1.4)
+   3e-05  2.01e-04(k= 2.4)  3.71e-02(k= 1.1)  6.50e-02(k= 1.0)  3.66e-02(k= 1.3)  8.34e-03(k= 1.4)  1.41e-02(k= 1.3)  4.88e-03(k= 1.7)
+   1e-05  7.35e-05(k= 2.6)  1.43e-02(k= 1.4)  2.74e-02(k= 1.1)  1.33e-02(k= 1.5)  3.38e-03(k= 1.6)  5.76e-03(k= 1.5)  1.80e-03(k= 1.9)
+   1e-06  8.68e-06(k= 3.1)  1.84e-03(k= 1.9)  3.99e-03(k= 1.6)  1.55e-03(k= 2.0)  4.63e-04(k= 2.1)  7.83e-04(k= 2.2)  2.27e-04(k= 2.3)
+   1e-07  9.93e-07(k= 3.6)  2.30e-04(k= 2.3)  5.08e-04(k= 2.2)  1.90e-04(k= 2.4)  5.95e-05(k= 2.6)  8.93e-05(k= 2.7)  2.55e-05(k= 4.0)
+   1e-08  1.12e-07(k= 4.1)  2.76e-05(k= 2.8)  5.94e-05(k= 2.7)  2.25e-05(k= 2.9)  7.34e-06(k= 3.1)  1.02e-05(k= 3.0)  2.56e-06(k= 4.0)
+   1e-10  1.39e-09(k= 5.2)  3.86e-07(k= 3.8)  7.65e-07(k= 3.7)  3.18e-07(k= 3.8)  1.06e-07(k= 4.0)  1.44e-07(k= 4.0)  3.34e-08(k= 4.2)
+
+== 2. min over eps of (eps + failure) for ONE rotation, OPTIMISTIC measured fault damage (kappa.json); entries: total error (eps* as 10^-k)
+p                      gs          vas_one        vas_paper             four        pg_ripple          pg_dkrs               kl
+   1e-02  3.18e-02(k= 2.3)  8.13e-01(k= 1.0)  9.99e-01(k= 1.0)  8.26e-01(k= 1.3)  2.38e-01(k= 1.0)  3.57e-01(k= 1.0)  1.84e-01(k= 1.5)
+   3e-03  1.15e-02(k= 2.8)  4.12e-01(k= 1.1)  5.97e-01(k= 1.0)  4.11e-01(k= 1.4)  1.14e-01(k= 1.5)  1.77e-01(k= 1.2)  7.13e-02(k= 2.0)
+   1e-03  4.42e-03(k= 3.3)  1.91e-01(k= 1.4)  3.05e-01(k= 1.0)  1.77e-01(k= 1.7)  5.17e-02(k= 1.9)  8.39e-02(k= 1.7)  2.94e-02(k= 2.3)
+   3e-04  1.51e-03(k= 3.8)  7.44e-02(k= 1.9)  1.38e-01(k= 1.5)  6.43e-02(k= 2.0)  2.02e-02(k= 2.4)  3.11e-02(k= 2.5)  9.44e-03(k= 4.0)
+   1e-04  5.61e-04(k= 4.3)  3.03e-02(k= 2.3)  6.03e-02(k= 2.1)  2.58e-02(k= 2.4)  8.14e-03(k= 2.9)  1.17e-02(k= 3.0)  3.22e-03(k= 4.0)
+   3e-05  1.88e-04(k= 4.8)  1.09e-02(k= 2.8)  2.15e-02(k= 2.6)  9.11e-03(k= 3.0)  2.98e-03(k= 3.3)  4.14e-03(k= 3.2)  1.04e-03(k= 4.0)
+   1e-05  6.79e-05(k= 5.4)  4.24e-03(k= 3.2)  8.14e-03(k= 3.1)  3.55e-03(k= 3.3)  1.17e-03(k= 3.8)  1.61e-03(k= 3.7)  4.13e-04(k= 4.0)
+   1e-06  7.83e-06(k= 6.3)  5.66e-04(k= 4.2)  1.02e-03(k= 4.0)  4.38e-04(k= 4.7)  1.69e-04(k= 4.6)  2.22e-04(k= 4.5)  6.38e-05(k= 5.3)
+   1e-07  8.97e-07(k= 7.4)  7.15e-05(k= 5.3)  1.40e-04(k= 4.8)  5.04e-05(k= 5.5)  2.25e-05(k= 5.6)  2.70e-05(k= 5.8)  7.02e-06(k= 9.0)
+   1e-08  9.96e-08(k= 8.4)  8.34e-06(k= 6.2)  1.65e-05(k= 6.0)  5.88e-06(k= 6.4)  2.83e-06(k= 6.6)  3.29e-06(k= 6.5)  7.03e-07(k= 9.0)
+   1e-10  1.25e-09(k=10.2)  1.09e-07(k= 8.3)  2.18e-07(k= 7.9)  7.59e-08(k= 8.2)  4.42e-08(k= 8.5)  4.22e-08(k= 8.9)  8.02e-09(k= 9.0)
+
+ratio of min total error to gridsynth's (pessimistic)
+   1e-02             1.00            16.77            16.77            16.77            13.75            16.77            12.11
+   3e-03             1.00            44.79            44.79            44.67            18.71            28.36            15.64
+   1e-03             1.00            81.99           108.23            83.78            25.07            37.02            18.00
+   3e-04             1.00           115.00           175.68           112.83            34.38            52.82            19.93
+   1e-04             1.00           140.92           240.24           127.37            41.36            66.37            22.07
+   3e-05             1.00           161.10           316.04           137.86            47.67            70.98            20.16
+   1e-05             1.00           178.63           369.99           149.84            52.25            72.08            18.77
+   1e-06             1.00           218.27           431.85           181.58            65.25            87.09            21.84
+   1e-07             1.00           251.79           466.10           191.18            82.06           103.89            28.25
+   1e-08             1.00           283.51           580.26           198.72            97.59           111.89            27.33
+   1e-10             1.00           309.18           618.41           209.76           124.80           129.08            22.25
+
+== 3. sensitivity (single rotation, eps free): best ratio method/gs over p in 1e-10..1e-2 and ratios; <1 would mean the method wins
+vas_one    min ratio 3.27 at (p,r1,rm,ri,wmeas,mode)=(0.01, 1.0, 0.1, 0.0, 1, 'pess')
+vas_paper  min ratio 3.27 at (p,r1,rm,ri,wmeas,mode)=(0.01, 1.0, 0.1, 0.0, 1, 'pess')
+four       min ratio 3.27 at (p,r1,rm,ri,wmeas,mode)=(0.01, 1.0, 0.1, 0.0, 1, 'pess')
+pg_ripple  min ratio 0.81 at (p,r1,rm,ri,wmeas,mode)=(1e-08, 1.0, 0.1, 0.0, 1, 'opt')
+pg_dkrs    min ratio 1.95 at (p,r1,rm,ri,wmeas,mode)=(0.01, 1.0, 0.1, 0.0, 1, 'opt')
+kl         min ratio 0.87 at (p,r1,rm,ri,wmeas,mode)=(0.0001, 1.0, 0.1, 0.0, 1, 'opt')
+
+== 3b. how harmless would a fault in the ancilla circuit have to be for it to tie gridsynth at the same eps (single rotation, default ratios)?
+   required average damage per fault w* = 0.785 * Lambda_gs / Lambda_m(w=1);  measured fault-injection damage (E902) for comparison: kappa gate/idle/meas = {'gate': {'sys': 0.45869002097709993, 'persist': 0.13559417297258666, 'anc': 0.12163953716664763}, 'idle': {'sys': 0.4924339365906771, 'persist': 0.14090722087279614, 'anc': 0.10816791300568562}, 'meas': 0.16957268897537253}
+   eps=1e-6: vas_one:0.0020  vas_paper:0.0009  four:0.0028  pg_ripple:0.0060  pg_dkrs:0.0053  kl:0.0218
+   eps=1e-10: vas_one:0.0017  vas_paper:0.0008  four:0.0026  pg_ripple:0.0041  pg_dkrs:0.0045  kl:0.0181
+   eps=1e-30: vas_one:0.0016  vas_paper:0.0007  four:0.0025  pg_ripple:0.0015  pg_dkrs:0.0037  kl:0.0079
+   optimistic-damage stress test: scale all non-system damage weights by kscale; best-of-eps total error ratio to gridsynth at p = 1e-3 / 1e-6
+   kscale=1     vas_one:43.27/72.26  vas_paper:69.06/130.00  four:39.98/55.88  pg_ripple:11.70/21.62  pg_dkrs:19.00/28.40  kl:6.66/8.14
+   kscale=0.3   vas_one:18.43/26.14  vas_paper:32.80/47.48  four:16.33/19.12  pg_ripple:4.57/7.66  pg_dkrs:7.05/9.70  kl:2.14/2.68
+   kscale=0.1   vas_one:9.06/10.79  vas_paper:16.07/19.59  four:8.30/8.12  pg_ripple:1.84/2.88  pg_dkrs:2.65/3.45  kl:0.73/0.90
+   kscale=0.03  vas_one:5.01/4.75  vas_paper:7.60/7.81  four:4.90/3.91  pg_ripple:0.68/0.97  pg_dkrs:0.94/1.13  kl:0.24/0.27
+   kscale=0.01  vas_one:3.65/2.90  vas_paper:4.67/4.04  four:3.79/2.60  pg_ripple:0.26/0.36  pg_dkrs:0.36/0.42  kl:0.09/0.09
+
+== 4. depth (layers) versus eps and wall-clock crossover with gridsynth (unit layers; wmeas = measurement+feed-forward latency in layers)
+wmeas=1: eps          gs    vas_one  vas_paper       four  pg_ripple    pg_dkrs         kl
+  1e-3             78        312        315        300        182        145         32
+  1e-6            152        377        378        342        344        191         38
+  1e-10           253        442        441        411        554        237         49
+  1e-15           381        442        441        411        826        259         58
+  1e-20           509        507        504        480       1100        283         75
+  1e-30           762        507        504        480       1628        305         96
+  1e-40          1010        572        567        549       2158        329        115
+  1e-60          1503        572        567        549       3214        351        144
+  depth(method) < depth(gs) from eps = 1e-17.6
+  depth(method) < depth(gs) from eps = 1e-17.6
+  depth(method) < depth(gs) from eps = 1e-16.7
+  pg_ripple: never below gridsynth depth up to 1e-60
+  depth(method) < depth(gs) from eps = 1e-8.7
+  depth(method) < depth(gs) from eps = 1e-2.0
+wmeas=10: eps          gs    vas_one  vas_paper       four  pg_ripple    pg_dkrs         kl
+  1e-3             78        519        495        462        281        155         41
+  1e-6            152        629        603        531        533        202         47
+  1e-10           253        739        711        645        860        249         58
+  1e-15           381        739        711        645       1285        271         67
+  1e-20           509        849        819        759       1712        296         84
+  1e-30           762        849        819        759       2537        318        105
+  1e-40          1010        959        927        873       3364        343        124
+  1e-60          1503        959        927        873       5014        365        153
+  depth(method) < depth(gs) from eps = 1e-33.8
+  depth(method) < depth(gs) from eps = 1e-32.7
+  depth(method) < depth(gs) from eps = 1e-29.9
+  pg_ripple: never below gridsynth depth up to 1e-60
+  depth(method) < depth(gs) from eps = 1e-9.5
+  depth(method) < depth(gs) from eps = 1e-2.0
+
+== 5. bystander crossover: N* data qubits idling during the rotation above which method beats gridsynth in TOTAL failure (same eps)
+   N* = (Lambda_m - Lambda_gs) / (p_idle * (D_gs - D_m));  failure_at_N* = bystander failure + both rotation failures (gs side)
+vas_one  p=1e-04 wmeas=1  1e-10: none | 1e-20: N*=1.27e+05 (fail 1) | 1e-30: N*=1.49e+03 (fail 1) | 1e-40: N*=1.27e+03 (fail 1) | 1e-60: N*=9.00e+02 (fail 1)
+vas_one  p=1e-06 wmeas=1  1e-10: none | 1e-20: N*=1.27e+05 (fail 1) | 1e-30: N*=1.49e+03 (fail 0.11) | 1e-40: N*=1.27e+03 (fail 0.12) | 1e-60: N*=9.00e+02 (fail 0.13)
+vas_one  p=1e-08 wmeas=1  1e-10: none | 1e-20: N*=1.27e+05 (fail 0.063) | 1e-30: N*=1.49e+03 (fail 0.0011) | 1e-40: N*=1.27e+03 (fail 0.0013) | 1e-60: N*=9.00e+02 (fail 0.0014)
+four     p=1e-04 wmeas=1  1e-10: none | 1e-20: N*=5.45e+03 (fail 1) | 1e-30: N*=8.50e+02 (fail 1) | 1e-40: N*=7.52e+02 (fail 1) | 1e-60: N*=5.49e+02 (fail 1)
+four     p=1e-06 wmeas=1  1e-10: none | 1e-20: N*=5.45e+03 (fail 0.24) | 1e-30: N*=8.50e+02 (fail 0.063) | 1e-40: N*=7.52e+02 (fail 0.073) | 1e-60: N*=5.49e+02 (fail 0.079)
+four     p=1e-08 wmeas=1  1e-10: none | 1e-20: N*=5.45e+03 (fail 0.0028) | 1e-30: N*=8.50e+02 (fail 0.00065) | 1e-40: N*=7.52e+02 (fail 0.00076) | 1e-60: N*=5.49e+02 (fail 0.00083)
+pg_dkrs  p=1e-04 wmeas=1  1e-10: N*=2.75e+03 (fail 1) | 1e-20: N*=4.51e+02 (fail 0.9) | 1e-30: N*=3.49e+02 (fail 0.93) | 1e-40: N*=3.33e+02 (fail 0.97) | 1e-60: N*=3.09e+02 (fail 0.99)
+pg_dkrs  p=1e-06 wmeas=1  1e-10: N*=2.75e+03 (fail 0.067) | 1e-20: N*=4.51e+02 (fail 0.023) | 1e-30: N*=3.49e+02 (fail 0.026) | 1e-40: N*=3.33e+02 (fail 0.033) | 1e-60: N*=3.09e+02 (fail 0.046)
+pg_dkrs  p=1e-08 wmeas=1  1e-10: N*=2.75e+03 (fail 0.00069) | 1e-20: N*=4.51e+02 (fail 0.00023) | 1e-30: N*=3.49e+02 (fail 0.00027) | 1e-40: N*=3.33e+02 (fail 0.00034) | 1e-60: N*=3.09e+02 (fail 0.00047)
+kl       p=1e-04 wmeas=1  1e-10: N*=5.25e+01 (fail 0.13) | 1e-20: N*=8.20e+01 (fail 0.34) | 1e-30: N*=1.13e+02 (fail 0.58) | 1e-40: N*=1.28e+02 (fail 0.73) | 1e-60: N*=1.73e+02 (fail 0.93)
+kl       p=1e-06 wmeas=1  1e-10: N*=5.25e+01 (fail 0.0014) | 1e-20: N*=8.20e+01 (fail 0.0042) | 1e-30: N*=1.13e+02 (fail 0.0086) | 1e-40: N*=1.28e+02 (fail 0.013) | 1e-60: N*=1.73e+02 (fail 0.026)
+kl       p=1e-08 wmeas=1  1e-10: N*=5.25e+01 (fail 1.4e-05) | 1e-20: N*=8.20e+01 (fail 4.2e-05) | 1e-30: N*=1.13e+02 (fail 8.7e-05) | 1e-40: N*=1.28e+02 (fail 0.00013) | 1e-60: N*=1.73e+02 (fail 0.00026)
+
+== 6. largest p for which the break-even point itself has total failure <= 10% (gridsynth side: rotation + N* bystanders), p_idle = 0.1 p, wmeas = 1
+vas_one  1e-10: none | 1e-20: N*=1.3e+05, p_max=1.6e-08 | 1e-30: N*=1.5e+03, p_max=9.2e-07 | 1e-40: N*=1.3e+03, p_max=8.2e-07 | 1e-60: N*=9e+02, p_max=7.7e-07
+four     1e-10: none | 1e-20: N*=5.4e+03, p_max=3.8e-07 | 1e-30: N*=8.5e+02, p_max=1.6e-06 | 1e-40: N*=7.5e+02, p_max=1.4e-06 | 1e-60: N*=5.5e+02, p_max=1.3e-06
+pg_dkrs  1e-10: N*=2.7e+03, p_max=1.5e-06 | 1e-20: N*=4.5e+02, p_max=4.6e-06 | 1e-30: N*=3.5e+02, p_max=3.9e-06 | 1e-40: N*=3.3e+02, p_max=3.1e-06 | 1e-60: N*=3.1e+02, p_max=2.3e-06
+kl       1e-10: N*=52, p_max=7.8e-05 | 1e-20: N*=82, p_max=2.5e-05 | 1e-30: N*=1.1e+02, p_max=1.2e-05 | 1e-40: N*=1.3e+02, p_max=8.1e-06 | 1e-60: N*=1.7e+02, p_max=4.0e-06

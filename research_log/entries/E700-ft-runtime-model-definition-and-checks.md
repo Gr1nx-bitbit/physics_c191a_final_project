@@ -1,0 +1,27 @@
+---
+id: E700
+title: fault-tolerant runtime model (latency-annotated DAG scheduler with finite magic-state supply): definition, every assumption, and the checks it passes
+status: verified
+track: A
+author: ft-modeler
+date: 2026-11-21
+evidence: cd track_a/ftmodel && ../../.venv/bin/python verify_ftmodel.py   (output saved in verify_out.txt; about 1 minute)
+supersedes: none
+---
+**Claim:** The built gate lists of E100-E206 and E300-E306 can be re-scheduled under explicit hardware latencies and a finite supply of magic states, and the scheduler reproduces the previous unit-latency depths to within 0.5-3 percent. All later E70x numbers come from this code (track_a/ftmodel/{hw,sched,circuits,model}.py).
+
+**Method (what is reused, what is new).**
+- Reused gate lists, not re-derived: Vasconcelos paper and one-comparator circuits from redteam/build.py at worst-case thresholds (no E_hi copy, E201); phase-gradient rotation from baselines/phase_gradient.py (ripple and DKRS adders, all c bits set); Kim-Laakkonen online step from baselines/kl.py cmap_circuit (catalyst supplied); gridsynth words from pygridsynth (6 fixed angles per precision, median-T word, requested precision 2 eps because the achieved error is 0.48 of requested, E205).
+- Lowering (sched.lower): Gidney AND = one magic state prepared in place (MAG, latency 0, hoisted, the T|+>) plus three T gates on live qubits; measurement uncompute = H, measure, classically controlled CZ that waits for the measurement (the E203 dependency); non-fresh Toffoli = AMM 7T circuit.
+- Scheduler: ASAP longest path with per-gate-class latencies (H, S, CX/CZ/FCZ, T, MEAS, MAG). Finite supply: N_f factories each deliver one state per t_f cycles, warm start (factories ran one period before t=0, i.e. steady state inside a longer computation); tokens are handed out in order of requested start time, iterated to a fixed point (valid schedule, so an upper bound on the optimum). Peak magic-state storage by an as-late-as-possible production schedule.
+- Space: data = tiles(n_logical) * 2 d^2 with Litinski's layout tiles = 2n + ceil(sqrt(8n)) + 1; factories N_f * F_f; stored states * 2 d^2. Code distance d chosen per run so that patches * cycles * 0.1 (p/p_th)^((d+1)/2) <= 1 percent (p = 1e-3, p_th = 1e-2). T-state error: cheapest listed factory with p_out * N_T <= 1 percent.
+- Factories: Table 1 of Litinski, Quantum 3, 205 (arXiv:1905.06903), p_phys = 1e-3 rows, read from the PDF text: (15-to-1)_{17,7,7}: 4.5e-8, 4620 qubits, 42.6 cycles; (15-to-1)_{11,5,5} x (15-to-1)_{25,11,11}: 2.7e-12, 30,700 qubits, 82.5 cycles; 3.3e-14, 39,100, 97.5; 4.5e-20, 73,400, 128. The p = 1e-4 rows (E704) are from the same table. These are the only literature numbers used.
+- **Hardware latency sets (ALL ASSUMPTIONS, in code cycles, hw.py).** SC-LS (gate-based lattice surgery, superconducting-like, 1 us/cycle): CNOT/CZ = 2d, H = S = d, T = 1.5 d + tau_r (merge d, reaction tau_r, expected adaptive S d/2), measurement = 1 + tau_r, Pauli gates free. SC-PBC (Pauli-based, Clifford-free): all Cliffords 0, T = measurement = d + tau_r. This is the optimistic bound: it also assumes unlimited parallel Pauli-product measurements (no routing conflicts). NA-transversal (neutral atoms, 1 ms/round, Cliffords independent of d): CNOT 2, H = S = 1, T = 2.5 + tau_r, measurement 1 + tau_r, same factory table (assumed, not from a neutral-atom paper). tau_r (reaction time) = 10 cycles default, swept 1-100. unit(w): E203 convention (every gate 1 layer, measurement w layers).
+
+**Result of the checks (verify_out.txt).**
+1. New circuits are functionally correct: shared-gradient carry-save multi-rotation circuit (G += sum q_i c_i mod 2^b, n <= 13, b <= 7, both adders, random constants) and the popcount circuit (n <= 100): classical basis simulation with the circ.py assertions that every AND target is fresh and every uncompute target equals the AND, all clean.
+2. Calibration against redteam/metrics_cache.json at m = 35 with unit latency and meas = 1/3/10/30: one-comparator 444/510/741/1401 vs E203's 457/523/754/1414; paper 443/503/713/1313 vs 450/510/720/1320. Constant offsets -13 and -7 layers (-0.5 to -2.8 percent; the red team charges the in-place prep gates h,t as real gates). Token counts equal E204 T counts exactly (1444, 2504); T-depth counting the MAG layer equals the cache (38, 35).
+3. Toy cases with known answers (single qubit, 10 T gates, T = 7: 70 unlimited, 187 with one factory at t_f = 20) pass.
+4. Over a sweep (gridsynth, one-comparator, DKRS phase gradient, KL; SC-LS and SC-PBC; 1-256 factories): time >= max(critical path, token-rate bound) at all points; median time / token-rate lower bound 1.03, 90th percentile 1.25, worst 1.99 (KL, whose 72 T gates are consumed in two bursts). Measured on the E702 frontier points.
+
+**Caveats / what would falsify it.** (1) Verification covers the machinery, not the hardware numbers; those are assumptions and E701/E704 vary them. (2) No qubit routing or connectivity, unlimited gate parallelism (generous to wide circuits). (3) The scheduler's token handout is a heuristic; the frontier points are upper bounds on time. (4) Gridsynth baseline is the ancilla-free serial word; ancilla-assisted T-depth reductions of single-qubit circuits are not modelled (they would make the baseline faster, so conclusions that gridsynth is hard to beat in wall-clock would weaken). (5) The Gidney-AND magic-state input is treated as a factory-delivered state with zero latency (hoisted); the no-hoist case of E202 is only in the unit-latency calibration.

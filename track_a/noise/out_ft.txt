@@ -1,0 +1,75 @@
+== A. one rotation + N idle bystander data qubits, delta = 1e-10 total failure budget, p = 1e-3, SC-LS and SC-PBC (tau_r = 10)
+-- hardware LS: ratios to gridsynth: V (qubits*time), t (time), q (qubits); d of method / gridsynth
+N                           vas_one                  vas_paper                       four                  pg_ripple                    pg_dkrs                         kl
+0        V  59.11 t 2.24 q 26.40 d33/29 V 142.40 t 2.27 q 62.77 d33/29 V  40.20 t 2.21 q 18.15 d33/29 V  34.60 t 2.98 q 11.60 d33/29 V  29.37 t 1.41 q 20.79 d33/29 V   3.80 t 0.28 q 13.74 d31/29
+10       V  31.81 t 2.24 q 14.21 d33/29 V  75.14 t 2.27 q 33.12 d33/29 V  21.97 t 2.21 q  9.92 d33/29 V  19.43 t 2.98 q  6.51 d33/29 V  15.95 t 1.41 q 11.29 d33/29 V   2.10 t 0.28 q  7.57 d31/29
+100      V   7.90 t 2.18 q  3.62 d33/31 V  16.34 t 2.21 q  7.38 d33/31 V   6.02 t 2.16 q  2.78 d33/31 V   6.18 t 2.91 q  2.12 d33/31 V   4.21 t 1.38 q  3.05 d33/31 V   0.60 t 0.27 q  2.23 d31/31
+1000     V   2.77 t 2.06 q  1.34 d33/33 V   3.52 t 2.09 q  1.68 d33/33 V   2.40 t 2.04 q  1.18 d33/33 V   3.36 t 3.02 q  1.11 d33/33 V   1.58 t 1.30 q  1.21 d33/33 V   0.28 t 0.28 q  1.02 d31/33
+10000    V   2.18 t 2.12 q  1.03 d35/35 V   2.28 t 2.15 q  1.06 d35/35 V   2.13 t 2.09 q  1.02 d35/35 V   3.00 t 2.98 q  1.01 d35/35 V   1.36 t 1.34 q  1.02 d35/35 V   0.25 t 0.28 q  0.90 d33/35
+100000   V   2.09 t 2.08 q  1.00 d37/37 V   2.12 t 2.11 q  1.01 d37/37 V   2.06 t 2.06 q  1.00 d37/37 V   2.93 t 2.92 q  1.00 d37/37 V   1.31 t 1.31 q  1.00 d37/37 V   0.24 t 0.27 q  0.90 d35/37
+1000000  V   2.09 t 2.09 q  1.00 d39/39 V   2.11 t 2.11 q  1.00 d39/39 V   2.06 t 2.06 q  1.00 d39/39 V   3.06 t 3.06 q  1.00 d39/39 V   1.31 t 1.31 q  1.00 d39/39 V   0.25 t 0.27 q  0.90 d37/39
+100000000 V   2.10 t 2.10 q  1.00 d43/43 V   2.12 t 2.12 q  1.00 d43/43 V   2.07 t 2.07 q  1.00 d43/43 V   3.07 t 3.07 q  1.00 d43/43 V   1.32 t 1.32 q  1.00 d43/43 V   0.26 t 0.29 q  0.91 d41/43
+-- hardware PBC: ratios to gridsynth: V (qubits*time), t (time), q (qubits); d of method / gridsynth
+N                           vas_one                  vas_paper                       four                  pg_ripple                    pg_dkrs                         kl
+0        V  17.07 t 0.54 q 31.68 d31/39 V  58.83 t 0.49 q120.06 d31/39 V   9.82 t 0.50 q 19.71 d31/39 V   3.88 t 0.56 q  6.89 d31/39 V  12.70 t 0.47 q 26.81 d31/39 V   1.21 t 0.02 q 77.70 d29/39
+10       V  12.04 t 0.67 q 17.91 d31/29 V  41.08 t 0.61 q 67.25 d31/29 V   6.98 t 0.62 q 11.24 d31/29 V   2.87 t 0.70 q  4.08 d31/29 V   8.98 t 0.59 q 15.20 d31/29 V   0.84 t 0.02 q 43.57 d29/29
+100      V   3.92 t 0.64 q  6.14 d31/31 V  12.62 t 0.58 q 21.72 d31/31 V   2.42 t 0.59 q  4.09 d31/31 V   1.27 t 0.67 q  1.90 d31/31 V   3.08 t 0.56 q  5.48 d31/31 V   0.26 t 0.02 q 13.94 d29/31
+1000     V   1.04 t 0.64 q  1.62 d33/33 V   1.92 t 0.55 q  3.46 d31/33 V   0.71 t 0.56 q  1.27 d31/33 V   0.67 t 0.67 q  1.00 d31/33 V   0.85 t 0.56 q  1.51 d33/33 V   0.04 t 0.02 q  2.36 d29/33
+10000    V   0.62 t 0.62 q  1.01 d33/35 V   0.63 t 0.56 q  1.12 d33/35 V   0.53 t 0.57 q  0.92 d33/35 V   0.61 t 0.68 q  0.90 d33/35 V   0.54 t 0.54 q  0.99 d33/35 V   0.02 t 0.02 q  0.93 d31/35
+100000   V   0.56 t 0.62 q  0.91 d35/37 V   0.51 t 0.56 q  0.92 d35/37 V   0.51 t 0.57 q  0.90 d35/37 V   0.61 t 0.68 q  0.90 d35/37 V   0.49 t 0.54 q  0.90 d35/37 V   0.01 t 0.02 q  0.81 d33/37
+1000000  V   0.55 t 0.61 q  0.90 d37/39 V   0.50 t 0.56 q  0.90 d37/39 V   0.51 t 0.57 q  0.90 d37/39 V   0.61 t 0.68 q  0.90 d37/39 V   0.49 t 0.54 q  0.90 d37/39 V   0.01 t 0.02 q  0.81 d35/39
+100000000 V   0.56 t 0.62 q  0.91 d41/43 V   0.51 t 0.56 q  0.91 d41/43 V   0.52 t 0.57 q  0.91 d41/43 V   0.62 t 0.68 q  0.91 d41/43 V   0.49 t 0.54 q  0.91 d41/43 V   0.01 t 0.02 q  0.82 d39/43
+
+== B. crossover N* (V_method < V_gridsynth) vs precision delta (eps ~ delta/2), p = 1e-3.  '-' = never up to N=1e9.  [N*=0 means already at N=0]
+-- LS:  delta      1e-6     1e-10     1e-15     1e-20     1e-30     1e-40     1e-60
+   vas_one            -         -         -         -      5623      3162         -
+   vas_paper          -         -         -         -     10000      5623         -
+   four               -         -         -         -      3162      1778         -
+   pg_ripple          -         -         -         -         -         -         -
+   pg_dkrs            -         -     17782      3162      1000       562         -
+   kl                31        56        56        56       100       100         -
+-- PBC:  delta      1e-6     1e-10     1e-15     1e-20     1e-30     1e-40     1e-60
+   vas_one         5623      1778      1000      1000       562       316         -
+   vas_paper       5623      5623      1778      1778      1000      1000         -
+   four            1778       562       562       562       316       177         -
+   pg_ripple        316       316       562       562      1000      1000         -
+   pg_dkrs         1778      1000       562      1000       562       316         -
+   kl                17         5        10        10         3         1         -
+
+== B2. wall-clock ratio t_method/t_gridsynth at N -> infinity (this is the large-N limit of the volume ratio), by delta (factories beyond 4.5e-20 are EXTRAPOLATED)
+-- LS: delta     1e-6    1e-10    1e-20    1e-30    1e-40    1e-60
+   vas_one        3.02     2.10     1.26     0.85     0.72    infeas
+   vas_paper      3.07     2.12     1.27     0.86     0.72    infeas
+   four           2.93     2.07     1.26     0.85     0.73    infeas
+   pg_ripple      3.00     3.07     2.88     2.89     2.92    infeas
+   pg_dkrs        1.85     1.32     0.80     0.60     0.48    infeas
+   kl             0.34     0.29     0.22     0.17     0.18    infeas
+-- PBC: delta     1e-6    1e-10    1e-20    1e-30    1e-40    1e-60
+   vas_one        0.85     0.62     0.37     0.25     0.21    infeas
+   vas_paper      0.76     0.56     0.34     0.23     0.20    infeas
+   four           0.77     0.57     0.35     0.23     0.20    infeas
+   pg_ripple      0.66     0.68     0.67     0.66     0.66    infeas
+   pg_dkrs        0.72     0.54     0.34     0.25     0.20    infeas
+   kl             0.03     0.02     0.01     0.01     0.00    infeas
+
+== C. sensitivity of N* at delta = 1e-30 (LS) / 1e-10 (PBC): physical error p, exposure model, factory scaling
+LS delta=1e-30 p=1e-03 exposure=volume N* vas_one:5623  four:3162  pg_dkrs:1000
+LS delta=1e-30 p=1e-03 exposure=ops    N* vas_one:5623  four:3162  pg_dkrs:1000
+LS delta=1e-30 p=1e-04 exposure=volume N* vas_one:5623  four:3162  pg_dkrs:1778
+LS delta=1e-30 p=1e-04 exposure=ops    N* vas_one:5623  four:3162  pg_dkrs:1778
+LS delta=1e-30 p=1e-03 exposure=ops+kappa(measured) N* vas_one:5623  four:3162  pg_dkrs:1000
+PBC delta=1e-10 p=1e-03 exposure=volume N* vas_one:1778  four:562  pg_dkrs:1000
+PBC delta=1e-10 p=1e-03 exposure=ops    N* vas_one:1778  four:562  pg_dkrs:1000
+PBC delta=1e-10 p=1e-04 exposure=volume N* vas_one:5623  four:1778  pg_dkrs:1778
+PBC delta=1e-10 p=1e-04 exposure=ops    N* vas_one:5623  four:3162  pg_dkrs:3162
+PBC delta=1e-10 p=1e-03 exposure=ops+kappa(measured) N* vas_one:1778  four:562  pg_dkrs:1000
+
+== D. n rotations in one layer (no bystanders), SC-LS, p=1e-3.  (i) per-rotation budget fixed 1e-10 (total n*1e-10); (ii) total budget fixed 1e-10 (per-rotation 1e-10/n)
+n=1      (i)  gs: d=29 eps_rot=10.6 | vas_one V 59.11 t 2.24 | four V 40.20 t 2.21 | pg_dkrs V 29.37 t 1.41 | kl V  3.80 t 0.28
+n=1      (ii) gs: d=29 eps_rot=10.6 | vas_one V 59.11 t 2.24 | four V 40.20 t 2.21 | pg_dkrs V 29.37 t 1.41 | kl V  3.80 t 0.28
+n=10     (i)  gs: d=27 eps_rot=10.3 | vas_one V 62.97 t 2.47 | four V 42.09 t 2.45 | pg_dkrs V 29.46 t 1.47 | kl V  3.88 t 0.30
+n=10     (ii) gs: d=29 eps_rot=11.6 | vas_one V 85.66 t 2.19 | four V 53.20 t 2.04 | pg_dkrs V 45.65 t 1.30 | kl V  5.18 t 0.30
+n=100    (i)  gs: d=27 eps_rot=10.1 | vas_one V 65.74 t 2.53 | four V 43.80 t 2.50 | pg_dkrs V 30.70 t 1.50 | kl V  4.02 t 0.31
+n=100    (ii) gs: d=33 eps_rot=12.0 | vas_one V 42.96 t 2.00 | four V 28.07 t 1.98 | pg_dkrs V 22.71 t 1.19 | kl V  3.35 t 0.28
+n=10000  (i)  gs: d=27 eps_rot=10.1 | vas_one V 66.18 t 2.53 | four V 44.01 t 2.50 | pg_dkrs V 30.92 t 1.50 | kl V  4.04 t 0.31
+n=10000  (ii) gs: d=37 eps_rot=14.0 | vas_one V 52.30 t 1.72 | four V 34.15 t 1.70 | pg_dkrs V 28.10 t 1.12 | kl V  4.08 t 0.26

@@ -1,0 +1,8 @@
+even m=15 c=2.828427 candidates=22133 covered=True gaps=[]
+even m=16 c=2.828427 candidates=44395 covered=True gaps=[]
+even m=17 c=2.828427 candidates=88633 covered=True gaps=[]
+even m=18 c=2.828427 candidates=177453 covered=True gaps=[]
+even m=19 c=2.828427 candidates=354973 covered=True gaps=[]
+even m=20 c=2.828427 candidates=710132 covered=True gaps=[]
+even m=21 c=2.828427 candidates=1419401 covered=True gaps=[]
+even m=22 c=2.828427 candidates=2838877 covered=True gaps=[]

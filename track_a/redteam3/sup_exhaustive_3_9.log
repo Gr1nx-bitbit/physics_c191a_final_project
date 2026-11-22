@@ -1,0 +1,7 @@
+m= 3 points=      181 c_hi= 12.8  sup E*4^m =   2.4371  worst t = 0.785398163 (theta=1.570796327; t/(pi/8) = 2.000000)   [0s]
+m= 4 points=      285 c_hi= 14.0  sup E*4^m =   4.2960  worst t = 0.772611782 (theta=1.545223563; t/(pi/8) = 1.967440)   [0s]
+m= 5 points=      564 c_hi= 14.0  sup E*4^m =   4.8507  worst t = 0.558220852 (theta=1.116441704; t/(pi/8) = 1.421498)   [0s]
+m= 6 points=     1782 c_hi= 14.0  sup E*4^m =   6.4852  worst t = 0.649137026 (theta=1.298274053; t/(pi/8) = 1.653014)   [0s]
+m= 7 points=     6352 c_hi= 14.0  sup E*4^m =   6.4463  worst t = 0.752538481 (theta=1.505076962; t/(pi/8) = 1.916324)   [0s]
+m= 8 points=    24488 c_hi= 14.0  sup E*4^m =   7.3373  worst t = 0.741136935 (theta=1.482273871; t/(pi/8) = 1.887290)   [0s]
+m= 9 points=    95620 c_hi= 14.0  sup E*4^m =   8.0273  worst t = 0.617278535 (theta=1.234557070; t/(pi/8) = 1.571887)   [1s]

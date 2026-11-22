@@ -1,0 +1,108 @@
+
+=== eps = 1e-3 ===
+paper as written (std Toffoli, amm): m=14
+   model : qubits    84  Toffolis  1132  Toffoli depth  304  T   7924  T-depth  912  depth 3380
+   built : qubits    71  Toffolis   844  Toffoli depth  196  T   5908  T-depth  588  depth 2294
+   built : qubits    54  Toffolis   556  Toffoli depth  184  T   3892  T-depth  552  depth 2186
+   built : qubits    62  Toffolis   640  Toffoli depth  196  T   4480  T-depth  588  depth 2294
+paper all fixes (std Toffoli, amm): m=12
+   model : qubits   188  Toffolis   440  Toffoli depth   40  T   3080  T-depth  120  depth 500
+   built : qubits   164  Toffolis   368  Toffoli depth   40  T   2576  T-depth  120  depth 536
+   built : qubits   127  Toffolis   308  Toffoli depth   40  T   2156  T-depth  120  depth 530
+   built : qubits   135  Toffolis   320  Toffoli depth   40  T   2240  T-depth  120  depth 530
+paper all fixes (Gidney AND): m=12
+   model : qubits   188  Toffolis   440  Toffoli depth   40  T    880  T-depth   40  depth 340
+   built : qubits   164  Toffolis   368  Toffoli depth   40  T    736  T-depth   25  depth 330
+   built : qubits   116  Toffolis   278  Toffoli depth   40  T    556  T-depth   25  depth 330
+   built : qubits   142  Toffolis   338  Toffoli depth   40  T    676  T-depth   25  depth 333
+one comparator (std Toffoli, amm): m=12
+   model : qubits    71  Toffolis   252  Toffoli depth   46  T   1764  T-depth  138  depth 590
+   built : qubits    74  Toffolis   228  Toffoli depth   46  T   1596  T-depth  138  depth 561
+   built : qubits    65  Toffolis   192  Toffoli depth   46  T   1344  T-depth  138  depth 549
+   built : qubits    72  Toffolis   216  Toffoli depth   46  T   1512  T-depth  138  depth 561
+one comparator (Gidney AND): m=12
+   model : qubits    71  Toffolis   252  Toffoli depth   46  T    504  T-depth   46  depth 406
+   built : qubits    74  Toffolis   228  Toffoli depth   46  T    456  T-depth   28  depth 327
+   built : qubits    59  Toffolis   180  Toffoli depth   46  T    360  T-depth   28  depth 319
+   built : qubits    62  Toffolis   192  Toffoli depth   40  T    384  T-depth   25  depth 293
+
+=== eps = 1e-10 ===
+paper as written (std Toffoli, amm): m=38
+   model : qubits   300  Toffolis  4684  Toffoli depth  456  T  32788  T-depth 1368  depth 5052
+   built : qubits   189  Toffolis  2596  Toffoli depth  276  T  18172  T-depth  828  depth 3246
+   built : qubits   154  Toffolis  2044  Toffoli depth  276  T  14308  T-depth  828  depth 3246
+   built : qubits   163  Toffolis  2188  Toffoli depth  276  T  15316  T-depth  828  depth 3246
+paper all fixes (std Toffoli, amm): m=35
+   model : qubits   556  Toffolis  1360  Toffoli depth   60  T   9520  T-depth  180  depth 732
+   built : qubits   520  Toffolis  1252  Toffoli depth   60  T   8764  T-depth  180  depth 768
+   built : qubits   381  Toffolis  1012  Toffoli depth   60  T   7084  T-depth  180  depth 762
+   built : qubits   375  Toffolis  1000  Toffoli depth   60  T   7000  T-depth  180  depth 768
+paper all fixes (Gidney AND): m=35
+   model : qubits   556  Toffolis  1360  Toffoli depth   60  T   2720  T-depth   60  depth 492
+   built : qubits   520  Toffolis  1252  Toffoli depth   60  T   2504  T-depth   35  depth 462
+   built : qubits   395  Toffolis  1042  Toffoli depth   60  T   2084  T-depth   35  depth 455
+   built : qubits   401  Toffolis  1048  Toffoli depth   60  T   2096  T-depth   35  depth 462
+one comparator (std Toffoli, amm): m=35
+   model : qubits   209  Toffolis   758  Toffoli depth   66  T   5306  T-depth  198  depth 834
+   built : qubits   231  Toffolis   722  Toffoli depth   66  T   5054  T-depth  198  depth 797
+   built : qubits   201  Toffolis   602  Toffoli depth   66  T   4214  T-depth  198  depth 789
+   built : qubits   194  Toffolis   584  Toffoli depth   66  T   4088  T-depth  198  depth 791
+one comparator (Gidney AND): m=35
+   model : qubits   209  Toffolis   758  Toffoli depth   66  T   1516  T-depth   66  depth 570
+   built : qubits   231  Toffolis   722  Toffoli depth   66  T   1444  T-depth   38  depth 457
+   built : qubits   187  Toffolis   566  Toffoli depth   60  T   1132  T-depth   35  depth 427
+   built : qubits   202  Toffolis   608  Toffoli depth   66  T   1216  T-depth   38  depth 443
+
+=== eps = 1e-20 ===
+paper as written (std Toffoli, amm): m=71
+   model : qubits   589  Toffolis  9424  Toffoli depth  532  T  65968  T-depth 1596  depth 5888
+   built : qubits   353  Toffolis  5068  Toffoli depth  316  T  35476  T-depth  948  depth 3722
+   built : qubits   298  Toffolis  4240  Toffoli depth  316  T  29680  T-depth  948  depth 3746
+   built : qubits   302  Toffolis  4216  Toffoli depth  316  T  29512  T-depth  948  depth 3746
+paper all fixes (std Toffoli, amm): m=68
+   model : qubits  1084  Toffolis  2680  Toffoli depth   70  T  18760  T-depth  210  depth 848
+   built : qubits  1042  Toffolis  2554  Toffoli depth   70  T  17878  T-depth  210  depth 884
+   built : qubits   780  Toffolis  2092  Toffoli depth   70  T  14644  T-depth  210  depth 878
+   built : qubits   806  Toffolis  2158  Toffoli depth   70  T  15106  T-depth  210  depth 884
+paper all fixes (Gidney AND): m=68
+   model : qubits  1084  Toffolis  2680  Toffoli depth   70  T   5360  T-depth   70  depth 568
+   built : qubits  1042  Toffolis  2554  Toffoli depth   70  T   5108  T-depth   40  depth 528
+   built : qubits   804  Toffolis  2152  Toffoli depth   70  T   4304  T-depth   40  depth 523
+   built : qubits   812  Toffolis  2176  Toffoli depth   70  T   4352  T-depth   40  depth 527
+one comparator (std Toffoli, amm): m=68
+   model : qubits   407  Toffolis  1484  Toffoli depth   76  T  10388  T-depth  228  depth 956
+   built : qubits   460  Toffolis  1442  Toffoli depth   76  T  10094  T-depth  228  depth 915
+   built : qubits   389  Toffolis  1172  Toffoli depth   76  T   8204  T-depth  228  depth 907
+   built : qubits   412  Toffolis  1262  Toffoli depth   76  T   8834  T-depth  228  depth 909
+one comparator (Gidney AND): m=68
+   model : qubits   407  Toffolis  1484  Toffoli depth   76  T   2968  T-depth   76  depth 652
+   built : qubits   460  Toffolis  1442  Toffoli depth   76  T   2884  T-depth   43  depth 522
+   built : qubits   380  Toffolis  1154  Toffoli depth   76  T   2308  T-depth   43  depth 520
+   built : qubits   400  Toffolis  1220  Toffoli depth   70  T   2440  T-depth   40  depth 492
+
+=== eps = 1e-100 ===
+paper as written (std Toffoli, amm): m=337
+   model : qubits  2391  Toffolis 38136  Toffoli depth  684  T 266952  T-depth 2052  depth 7560
+   built : qubits  1681  Toffolis 25212  Toffoli depth  396  T 176484  T-depth 1188  depth 4674
+   built : qubits  1417  Toffolis 21324  Toffoli depth  396  T 149268  T-depth 1188  depth 4662
+   built : qubits  1408  Toffolis 21504  Toffoli depth  396  T 150528  T-depth 1188  depth 4686
+paper all fixes (std Toffoli, amm): m=334
+   model : qubits  5340  Toffolis 13320  Toffoli depth   90  T  93240  T-depth  270  depth 1080
+   built : qubits  5286  Toffolis 13158  Toffoli depth   90  T  92106  T-depth  270  depth 1116
+   built : qubits  4129  Toffolis 11178  Toffoli depth   90  T  78246  T-depth  270  depth 1116
+   built : qubits  4118  Toffolis 11208  Toffoli depth   90  T  78456  T-depth  270  depth 1110
+paper all fixes (Gidney AND): m=334
+   model : qubits  5340  Toffolis 13320  Toffoli depth   90  T  26640  T-depth   90  depth 720
+   built : qubits  5286  Toffolis 13158  Toffoli depth   90  T  26316  T-depth   50  depth 660
+   built : qubits  4125  Toffolis 11184  Toffoli depth   90  T  22368  T-depth   50  depth 658
+   built : qubits  4186  Toffolis 11352  Toffoli depth   90  T  22704  T-depth   50  depth 660
+one comparator (std Toffoli, amm): m=334
+   model : qubits  2003  Toffolis  7336  Toffoli depth   96  T  51352  T-depth  288  depth 1200
+   built : qubits  2318  Toffolis  7282  Toffoli depth   96  T  50974  T-depth  288  depth 1151
+   built : qubits  1988  Toffolis  6088  Toffoli depth   96  T  42616  T-depth  288  depth 1145
+   built : qubits  1998  Toffolis  6064  Toffoli depth   96  T  42448  T-depth  288  depth 1145
+one comparator (Gidney AND): m=334
+   model : qubits  2003  Toffolis  7336  Toffoli depth   96  T  14672  T-depth   96  depth 816
+   built : qubits  2318  Toffolis  7282  Toffoli depth   96  T  14564  T-depth   53  depth 652
+   built : qubits  2003  Toffolis  6064  Toffoli depth   90  T  12128  T-depth   50  depth 630
+   built : qubits  1998  Toffolis  6094  Toffoli depth   90  T  12188  T-depth   50  depth 629

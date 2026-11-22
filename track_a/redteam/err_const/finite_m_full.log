@@ -1,0 +1,60 @@
+
+== lattice single  (claimed sup 1.95); sup over theta of E*2^m ==
+m= 3  plain-random max 1.67227   best found 1.672267  theta=5.388145357
+m= 4  plain-random max 1.70585   best found 1.705862  theta=0.674506377
+m= 5  plain-random max 1.76740   best found 1.767406  theta=3.604712625
+m= 6  plain-random max 1.82524   best found 1.825249  theta=3.490057458
+m= 7  plain-random max 1.85433   best found 1.854366  theta=2.903413084
+m= 8  plain-random max 1.91106   best found 1.911902  theta=2.962400516
+m= 9  plain-random max 1.91695   best found 1.917647  theta=3.263206091
+m=10  plain-random max 1.95496   best found 1.955877  theta=3.229568406   EXCEEDS CLAIM
+m=11  plain-random max 1.95410   best found 1.956102  theta=3.080001235   EXCEEDS CLAIM
+m=12  plain-random max 1.97285   best found 1.978017  theta=6.238763684   EXCEEDS CLAIM
+m=13  plain-random max 1.97679   best found 1.977323  theta=3.172607209   EXCEEDS CLAIM
+m=14  plain-random max 1.98585   best found 1.988923  theta=0.022095235   EXCEEDS CLAIM
+m=15  plain-random max 1.98432   best found 1.988474  theta=3.126027589   EXCEEDS CLAIM
+m=16  plain-random max 1.96694   best found 1.992071  theta=6.272107706   EXCEEDS CLAIM
+m=17  plain-random max 1.97818   best found 1.994189  theta=6.275387928   EXCEEDS CLAIM
+m=18  plain-random max 1.97111   best found 1.996187  theta=3.147123930   EXCEEDS CLAIM
+m=19  plain-random max 1.98545   best found 1.997082  theta=3.137690201   EXCEEDS CLAIM
+m=20  plain-random max 1.96686   best found 1.998251  theta=3.138828910   EXCEEDS CLAIM
+m=21  plain-random max 1.97951   best found 1.998538  theta=3.139640480   EXCEEDS CLAIM
+m=22  plain-random max 1.97560   best found 1.999285  theta=0.001381397   EXCEEDS CLAIM
+m=23  plain-random max 1.99055   best found 1.999268  theta=0.000976324   EXCEEDS CLAIM
+m=24  plain-random max 1.98864   best found 1.999655  theta=0.000690579   EXCEEDS CLAIM
+m=25  plain-random max 1.97595   best found 1.999120  theta=6.281424765   EXCEEDS CLAIM
+m=26  plain-random max 1.97756   best found 1.999544  theta=6.282839988   EXCEEDS CLAIM
+m=27  plain-random max 1.97546   best found 1.999658  theta=0.000422880   EXCEEDS CLAIM
+m=28  plain-random max 1.97484   best found 1.999573  theta=3.140840167   EXCEEDS CLAIM
+m=29  plain-random max 1.97035   best found 1.999763  theta=6.282862343   EXCEEDS CLAIM
+m=30  plain-random max 1.99206   best found 1.999378  theta=6.282956941   EXCEEDS CLAIM
+
+== lattice even  (claimed sup 2.8); sup over theta of E*2^m ==
+m= 3  plain-random max 2.21921   best found 2.219219  theta=0.556599318
+m= 4  plain-random max 2.49167   best found 2.491693  theta=5.208615879
+m= 5  plain-random max 2.37539   best found 2.375440  theta=3.927900502
+m= 6  plain-random max 2.67275   best found 2.672915  theta=1.788982717
+m= 7  plain-random max 2.58625   best found 2.586370  theta=4.339562390
+m= 8  plain-random max 2.80455   best found 2.805218  theta=1.603706269   EXCEEDS CLAIM
+m= 9  plain-random max 2.72333   best found 2.724088  theta=1.421069534
+m=10  plain-random max 2.75312   best found 2.753694  theta=1.678767438
+m=11  plain-random max 2.76236   best found 2.764558  theta=4.791235487
+m=12  plain-random max 2.77874   best found 2.785661  theta=4.772479014
+m=13  plain-random max 2.78510   best found 2.794800  theta=1.523491944
+m=14  plain-random max 2.81530   best found 2.817322  theta=1.557850948   EXCEEDS CLAIM
+m=15  plain-random max 2.80195   best found 2.812553  theta=4.689858576   EXCEEDS CLAIM
+m=16  plain-random max 2.81083   best found 2.815433  theta=1.552453622   EXCEEDS CLAIM
+m=17  plain-random max 2.79363   best found 2.822204  theta=4.703563221   EXCEEDS CLAIM
+m=18  plain-random max 2.82209   best found 2.824272  theta=1.564916027   EXCEEDS CLAIM
+m=19  plain-random max 2.80955   best found 2.825882  theta=1.567197994   EXCEEDS CLAIM
+m=20  plain-random max 2.80675   best found 2.825072  theta=1.572271800   EXCEEDS CLAIM
+m=21  plain-random max 2.79895   best found 2.825393  theta=1.568046332   EXCEEDS CLAIM
+m=22  plain-random max 2.79458   best found 2.826673  theta=4.710184533   EXCEEDS CLAIM
+m=23  plain-random max 2.81315   best found 2.826022  theta=1.574202132   EXCEEDS CLAIM
+m=24  plain-random max 2.80335   best found 2.827362  theta=4.711170262   EXCEEDS CLAIM
+m=25  plain-random max 2.80413   best found 2.826200  theta=4.715537773   EXCEEDS CLAIM
+m=26  plain-random max 2.80848   best found 2.824468  theta=4.711102701   EXCEEDS CLAIM
+m=27  plain-random max 2.78675   best found 2.826472  theta=4.715152866   EXCEEDS CLAIM
+m=28  plain-random max 2.80742   best found 2.827968  theta=4.712491366   EXCEEDS CLAIM
+m=29  plain-random max 2.79634   best found 2.825737  theta=1.567975843   EXCEEDS CLAIM
+m=30  plain-random max 2.78390   best found 2.825728  theta=1.571901862   EXCEEDS CLAIM

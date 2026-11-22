@@ -1,0 +1,2 @@
+  prob.solve(solver=cp.CLARABEL)
+HSTdg d=4 (793 channels): best worst-angle diamond error with free mixing >= 0.07608 at theta=1.1868; rigorous sup in [0.07608, 0.09354]  time 18s

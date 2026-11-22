@@ -1,0 +1,48 @@
+m=19 kinds=4 thresholds=worst  fanout copies= 1 pool=True : T=  806  T-depth= 95  depth(FF)=1830  peak qubits=76
+m=19 kinds=4 thresholds=worst  fanout copies= 1 pool=False: T=  806  T-depth= 81  depth(FF)=1699  peak qubits=76
+m=19 kinds=4 thresholds=worst  fanout copies= 4 pool=True : T=  806  T-depth= 95  depth(FF)=1842  peak qubits=85
+m=19 kinds=4 thresholds=worst  fanout copies= 4 pool=False: T=  806  T-depth= 45  depth(FF)= 665  peak qubits=85
+m=19 kinds=4 thresholds=worst  fanout copies=19 pool=True : T=  806  T-depth= 95  depth(FF)=1860  peak qubits=130
+m=19 kinds=4 thresholds=worst  fanout copies=19 pool=False: T=  806  T-depth= 36  depth(FF)= 433  peak qubits=130
+m=19 kinds=4 thresholds=random fanout copies= 1 pool=True : T=  746  T-depth= 81  depth(FF)=1232  peak qubits=74
+m=19 kinds=4 thresholds=random fanout copies= 1 pool=False: T=  746  T-depth= 63  depth(FF)= 978  peak qubits=74
+m=19 kinds=4 thresholds=random fanout copies= 4 pool=True : T=  746  T-depth= 75  depth(FF)=1130  peak qubits=83
+m=19 kinds=4 thresholds=random fanout copies= 4 pool=False: T=  746  T-depth= 43  depth(FF)= 555  peak qubits=83
+m=19 kinds=4 thresholds=random fanout copies=19 pool=True : T=  746  T-depth= 57  depth(FF)= 810  peak qubits=128
+m=19 kinds=4 thresholds=random fanout copies=19 pool=False: T=  746  T-depth= 36  depth(FF)= 430  peak qubits=128
+m=35 kinds=2 thresholds=worst  fanout copies= 1 pool=True : T= 1484  T-depth=141  depth(FF)=2246  peak qubits=138
+m=35 kinds=2 thresholds=worst  fanout copies= 1 pool=False: T= 1484  T-depth=125  depth(FF)=2094  peak qubits=138
+m=35 kinds=2 thresholds=worst  fanout copies= 4 pool=True : T= 1484  T-depth=141  depth(FF)=2258  peak qubits=141
+m=35 kinds=2 thresholds=worst  fanout copies= 4 pool=False: T= 1484  T-depth= 53  depth(FF)= 823  peak qubits=141
+m=35 kinds=2 thresholds=worst  fanout copies=35 pool=True : T= 1484  T-depth=139  depth(FF)=2282  peak qubits=172
+m=35 kinds=2 thresholds=worst  fanout copies=35 pool=False: T= 1484  T-depth= 32  depth(FF)= 456  peak qubits=172
+m=35 kinds=2 thresholds=random fanout copies= 1 pool=True : T= 1172  T-depth= 74  depth(FF)=1106  peak qubits=127
+m=35 kinds=2 thresholds=random fanout copies= 1 pool=False: T= 1172  T-depth= 70  depth(FF)=1105  peak qubits=127
+m=35 kinds=2 thresholds=random fanout copies= 4 pool=True : T= 1172  T-depth= 61  depth(FF)= 884  peak qubits=130
+m=35 kinds=2 thresholds=random fanout copies= 4 pool=False: T= 1172  T-depth= 44  depth(FF)= 632  peak qubits=130
+m=35 kinds=2 thresholds=random fanout copies=35 pool=True : T= 1172  T-depth= 46  depth(FF)= 668  peak qubits=161
+m=35 kinds=2 thresholds=random fanout copies=35 pool=False: T= 1172  T-depth= 32  depth(FF)= 452  peak qubits=161
+m=35 kinds=4 thresholds=worst  fanout copies= 1 pool=True : T= 1510  T-depth=148  depth(FF)=3118  peak qubits=140
+m=35 kinds=4 thresholds=worst  fanout copies= 1 pool=False: T= 1510  T-depth=134  depth(FF)=2951  peak qubits=140
+m=35 kinds=4 thresholds=worst  fanout copies= 4 pool=True : T= 1510  T-depth=148  depth(FF)=3130  peak qubits=149
+m=35 kinds=4 thresholds=worst  fanout copies= 4 pool=False: T= 1510  T-depth= 62  depth(FF)=1036  peak qubits=149
+m=35 kinds=4 thresholds=worst  fanout copies=35 pool=True : T= 1510  T-depth=148  depth(FF)=3154  peak qubits=242
+m=35 kinds=4 thresholds=worst  fanout copies=35 pool=False: T= 1510  T-depth= 41  depth(FF)= 500  peak qubits=242
+m=35 kinds=4 thresholds=random fanout copies= 1 pool=True : T= 1418  T-depth=126  depth(FF)=2144  peak qubits=138
+m=35 kinds=4 thresholds=random fanout copies= 1 pool=False: T= 1418  T-depth= 99  depth(FF)=1667  peak qubits=138
+m=35 kinds=4 thresholds=random fanout copies= 4 pool=True : T= 1418  T-depth=113  depth(FF)=1892  peak qubits=147
+m=35 kinds=4 thresholds=random fanout copies= 4 pool=False: T= 1418  T-depth= 57  depth(FF)= 792  peak qubits=147
+m=35 kinds=4 thresholds=random fanout copies=35 pool=True : T= 1418  T-depth= 75  depth(FF)=1150  peak qubits=240
+m=35 kinds=4 thresholds=random fanout copies=35 pool=False: T= 1418  T-depth= 41  depth(FF)= 499  peak qubits=240
+m=19 kinds=2 thresholds=worst  fanout copies= 1 pool=True : T=  780  T-depth= 88  depth(FF)=1342  peak qubits=74
+m=19 kinds=2 thresholds=worst  fanout copies= 1 pool=False: T=  780  T-depth= 72  depth(FF)=1223  peak qubits=74
+m=19 kinds=2 thresholds=worst  fanout copies= 4 pool=True : T=  780  T-depth= 88  depth(FF)=1354  peak qubits=77
+m=19 kinds=2 thresholds=worst  fanout copies= 4 pool=False: T=  780  T-depth= 36  depth(FF)= 537  peak qubits=77
+m=19 kinds=2 thresholds=worst  fanout copies=19 pool=True : T=  780  T-depth= 86  depth(FF)=1372  peak qubits=92
+m=19 kinds=2 thresholds=worst  fanout copies=19 pool=False: T=  780  T-depth= 27  depth(FF)= 389  peak qubits=92
+m=19 kinds=2 thresholds=random fanout copies= 1 pool=True : T=  624  T-depth= 55  depth(FF)= 745  peak qubits=71
+m=19 kinds=2 thresholds=random fanout copies= 1 pool=False: T=  624  T-depth= 46  depth(FF)= 684  peak qubits=71
+m=19 kinds=2 thresholds=random fanout copies= 4 pool=True : T=  624  T-depth= 49  depth(FF)= 651  peak qubits=74
+m=19 kinds=2 thresholds=random fanout copies= 4 pool=False: T=  624  T-depth= 34  depth(FF)= 473  peak qubits=74
+m=19 kinds=2 thresholds=random fanout copies=19 pool=True : T=  624  T-depth= 38  depth(FF)= 550  peak qubits=89
+m=19 kinds=2 thresholds=random fanout copies=19 pool=False: T=  624  T-depth= 27  depth(FF)= 383  peak qubits=89

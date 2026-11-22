@@ -1,0 +1,88 @@
+== compiled / model ratios (compiled = max over 12 angles for depth/qubits, structural worst case for T-count)
+variant                         m   qubits  T-count(worst)  Toff-depth  T-depth  depth(hoist) depth(no-hoist)
+paper_as_written/gidney          8   0.85    0.977       0.68     0.39     0.50       0.61
+paper_as_written/std7            8   0.85    0.977       0.68     0.86     0.66       0.66
+paper_parallel/gidney            8   0.85    0.977       0.71     0.39     0.54       0.65
+paper_parallel/std7              8   0.85    0.977       0.71     0.90     0.69       0.69
+paper_persist/gidney             8   0.88    0.979       0.75     0.40     0.61       0.74
+paper_persist/std7               8   0.88    0.979       0.75     0.96     0.76       0.76
+paper_persist_fm/gidney          8   0.86    0.979       1.00     0.53     0.81       0.97
+paper_persist_fm/std7            8   0.86    0.979       1.00     1.33     1.03       1.03
+one_tree_model/gidney            8   1.11    1.000       1.00     0.57     0.59       0.73
+one_tree_model/std7              8   1.11    1.000       1.00     1.32     0.86       0.86
+paper_as_written/gidney         20   0.89    0.992       0.62     0.35     0.43       0.52
+paper_as_written/std7           20   0.89    0.992       0.62     0.79     0.60       0.60
+paper_parallel/gidney           20   0.85    0.992       0.66     0.34     0.46       0.56
+paper_parallel/std7             20   0.85    0.992       0.66     0.84     0.64       0.64
+paper_persist/gidney            20   0.86    0.992       0.70     0.36     0.49       0.61
+paper_persist/std7              20   0.86    0.992       0.70     0.90     0.69       0.69
+paper_persist_fm/gidney         20   0.85    0.992       1.00     0.52     0.68       0.83
+paper_persist_fm/std7           20   0.85    0.992       1.00     1.32     0.97       0.97
+one_tree_model/gidney           20   1.05    1.000       1.00     0.45     0.51       0.64
+one_tree_model/std7             20   1.05    1.000       1.00     1.32     0.87       0.87
+paper_as_written/gidney         35   0.87    0.995       0.61     0.32     0.41       0.51
+paper_as_written/std7           35   0.87    0.995       0.61     0.78     0.59       0.59
+paper_parallel/gidney           35   0.82    0.995       0.64     0.33     0.44       0.56
+paper_parallel/std7             35   0.82    0.995       0.64     0.83     0.62       0.62
+paper_persist/gidney            35   0.83    0.996       0.69     0.35     0.48       0.60
+paper_persist/std7              35   0.83    0.996       0.69     0.89     0.68       0.68
+paper_persist_fm/gidney         35   0.81    0.996       1.00     0.52     0.68       0.84
+paper_persist_fm/std7           35   0.81    0.996       1.00     1.32     0.97       0.97
+one_tree_model/gidney           35   1.05    1.000       1.00     0.45     0.52       0.64
+one_tree_model/std7             35   1.05    1.000       1.00     1.32     0.87       0.87
+paper_as_written/gidney         38   0.86    0.996       0.61     0.32     0.41       0.51
+paper_as_written/std7           38   0.86    0.996       0.61     0.78     0.59       0.59
+paper_parallel/gidney           38   0.80    0.996       0.64     0.33     0.44       0.55
+paper_parallel/std7             38   0.80    0.996       0.64     0.83     0.62       0.62
+paper_persist/gidney            38   0.81    0.996       0.69     0.35     0.48       0.60
+paper_persist/std7              38   0.81    0.996       0.69     0.89     0.68       0.68
+paper_persist_fm/gidney         38   0.78    0.996       1.00     0.52     0.68       0.83
+paper_persist_fm/std7           38   0.78    0.996       1.00     1.32     0.96       0.96
+one_tree_model/gidney           38   1.07    1.000       1.00     0.47     0.54       0.66
+one_tree_model/std7             38   1.07    1.000       1.00     1.29     0.87       0.87
+
+== total depth vs Toffoli-layer count, least squares  depth = a*toff_depth + b  (m >= 9)
+one_tree_best/gidney       depth         =  4.31 * toff_depth +   15.9   (max resid 17.0)
+one_tree_best/gidney       depth_sync    =  5.34 * toff_depth +   17.5   (max resid 21.3)
+one_tree_best/gidney       t_depth       =  0.36 * toff_depth +    6.4   (max resid 2.1)
+one_tree_best/gidney       t_depth_sync  =  0.83 * toff_depth +    2.4   (max resid 3.4)
+one_tree_best/std7         depth         = 10.66 * toff_depth +   16.6   (max resid 8.1)
+one_tree_best/std7         depth_sync    = 10.66 * toff_depth +   16.6   (max resid 8.1)
+one_tree_best/std7         t_depth       =  3.90 * toff_depth +    1.9   (max resid 3.5)
+one_tree_best/std7         t_depth_sync  =  3.90 * toff_depth +    1.9   (max resid 3.5)
+one_tree_model/gidney      depth         =  4.14 * toff_depth +   27.6   (max resid 14.8)
+one_tree_model/gidney      depth_sync    =  5.21 * toff_depth +   27.6   (max resid 19.1)
+one_tree_model/gidney      t_depth       =  0.35 * toff_depth +    6.9   (max resid 2.2)
+one_tree_model/gidney      t_depth_sync  =  0.83 * toff_depth +    2.4   (max resid 3.4)
+one_tree_model/std7        depth         = 10.69 * toff_depth +   21.4   (max resid 8.0)
+one_tree_model/std7        depth_sync    = 10.69 * toff_depth +   21.4   (max resid 8.0)
+one_tree_model/std7        t_depth       =  3.90 * toff_depth +    2.2   (max resid 3.8)
+one_tree_model/std7        t_depth_sync  =  3.90 * toff_depth +    2.2   (max resid 3.8)
+paper_best/gidney          depth         =  4.28 * toff_depth +   72.1   (max resid 15.1)
+paper_best/gidney          depth_sync    =  5.65 * toff_depth +   65.9   (max resid 17.7)
+paper_best/gidney          t_depth       =  0.50 * toff_depth +    1.0   (max resid 0.0)
+paper_best/gidney          t_depth_sync  =  1.00 * toff_depth +   -0.0   (max resid 0.0)
+paper_best/std7            depth         = 10.52 * toff_depth +   60.0   (max resid 6.0)
+paper_best/std7            depth_sync    = 10.52 * toff_depth +   60.0   (max resid 6.0)
+paper_best/std7            t_depth       =  3.98 * toff_depth +   -0.8   (max resid 1.7)
+paper_best/std7            t_depth_sync  =  3.98 * toff_depth +   -0.8   (max resid 1.7)
+paper_persist_fm/gidney    depth         =  4.41 * toff_depth +   69.4   (max resid 17.2)
+paper_persist_fm/gidney    depth_sync    =  5.73 * toff_depth +   66.0   (max resid 18.9)
+paper_persist_fm/gidney    t_depth       =  0.50 * toff_depth +    1.0   (max resid 0.0)
+paper_persist_fm/gidney    t_depth_sync  =  1.00 * toff_depth +   -0.0   (max resid 0.0)
+paper_persist_fm/std7      depth         = 10.52 * toff_depth +   72.8   (max resid 6.3)
+paper_persist_fm/std7      depth_sync    = 10.52 * toff_depth +   72.8   (max resid 6.3)
+paper_persist_fm/std7      t_depth       =  3.98 * toff_depth +   -0.8   (max resid 1.7)
+paper_persist_fm/std7      t_depth_sync  =  3.98 * toff_depth +   -0.8   (max resid 1.7)
+
+== crossover with gridsynth (compiled one-comparator, gidney AND, random thresholds, eps = 2.05/2^m)
+total depth, hoisted target prep    : first sampled m with compiled < gridsynth: 40 (eps 1e-11.7); largest sampled m with compiled >= gridsynth: 35 (eps 1e-10.2)
+total depth, no hoisting            : first sampled m with compiled < gridsynth: 56 (eps 1e-16.5); largest sampled m with compiled >= gridsynth: 48 (eps 1e-14.1)
+T-depth, hoisted                    : first sampled m with compiled < gridsynth: 8 (eps 1e-2.1); largest sampled m with compiled >= gridsynth: none
+T-depth, no hoisting                : first sampled m with compiled < gridsynth: 16 (eps 1e-4.5); largest sampled m with compiled >= gridsynth: 12 (eps 1e-3.3)
+
+== like-for-like at m=35 (gidney AND, best compiled variants; T-count = structural worst case)
+paper_as_written     qubits  158  T  5144  T-depth 147-276  depth  1335- 1661  Toff-depth 276
+paper_best           qubits  410  T  2492  T-depth  31- 60  depth   331-  406  Toff-depth 60
+one_tree_best        qubits  207  T  1444  T-depth  30- 58  depth   298-  368  Toff-depth 66
+one_tree_czlast      qubits  207  T  1436  T-depth  28- 54  depth   278-  346  Toff-depth 62

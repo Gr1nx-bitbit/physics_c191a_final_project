@@ -1,0 +1,5 @@
+m=2: 279 circuit simulations, max |sim - closed form| = 6.00e-15
+m=3: 279 circuit simulations, max |sim - closed form| = 1.13e-14
+m=4: 279 circuit simulations, max |sim - closed form| = 2.00e-14
+m=5: 153 circuit simulations, max |sim - closed form| = 2.71e-14
+m=6: 99 circuit simulations, max |sim - closed form| = 3.83e-14

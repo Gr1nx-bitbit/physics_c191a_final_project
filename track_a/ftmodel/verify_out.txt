@@ -1,0 +1,21 @@
+1. verify_pg_shared / verify_popcount
+   pg_shared (n<=13, b<=7, both adders, 25 random c/q/G each): OK
+   popcount (n<=100): OK
+2. calibration vs redteam metrics_cache.json (m=35, hoisted, Gidney, feed-forward dependency)
+   one   meas= 1: mine    444  redteam   457  diff -13 (-2.8%)
+   one   meas= 3: mine    510  redteam   523  diff -13 (-2.5%)
+   one   meas=10: mine    741  redteam   754  diff -13 (-1.7%)
+   one   meas=30: mine   1401  redteam  1414  diff -13 (-0.9%)
+   one   tokens 1444 vs redteam T 1444
+   one   T-depth counting MAG as a layer: 38 vs redteam Td 38
+   paper meas= 1: mine    443  redteam   450  diff -7 (-1.6%)
+   paper meas= 3: mine    503  redteam   510  diff -7 (-1.4%)
+   paper meas=10: mine    713  redteam   720  diff -7 (-1.0%)
+   paper meas=30: mine   1313  redteam  1320  diff -7 (-0.5%)
+   paper tokens 2504 vs redteam T 2504
+   paper T-depth counting MAG as a layer: 35 vs redteam Td 35
+3. toy scheduler checks
+   toy 12 tokens, 2 factories: time 53.0 lb 50.0 cp 12.0
+   OK
+4. time/lb over a sweep (gs, vas_one, pg_dkrs, kl at 1e-10, LS and PBC)
+   all points: time >= max(cp, token-rate bound); worst time/lb = 1.85

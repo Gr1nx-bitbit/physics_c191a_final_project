@@ -1,0 +1,1 @@
+../../.venv/bin/python verify_res3.py 4 4 > verify_res3_out.txt 2>&1  45.53s user 0.13s system 99% cpu 45.736 total
