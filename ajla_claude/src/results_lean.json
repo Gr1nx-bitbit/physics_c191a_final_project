@@ -1,0 +1,117 @@
+{
+ "by_ell": {
+  "2": {
+   "depth": 77,
+   "toffoli_depth": 20,
+   "t_depth3": 60,
+   "depth_ct3": 317,
+   "t_depth1": 20,
+   "depth_ct1": 229,
+   "qubits": 33,
+   "toffolis": 48
+  },
+  "3": {
+   "depth": 87,
+   "toffoli_depth": 30,
+   "t_depth3": 90,
+   "depth_ct3": 447,
+   "t_depth1": 30,
+   "depth_ct1": 315,
+   "qubits": 86,
+   "toffolis": 190
+  },
+  "4": {
+   "depth": 97,
+   "toffoli_depth": 40,
+   "t_depth3": 120,
+   "depth_ct3": 577,
+   "t_depth1": 40,
+   "depth_ct1": 401,
+   "qubits": 208,
+   "toffolis": 498
+  },
+  "5": {
+   "depth": 113,
+   "toffoli_depth": 50,
+   "t_depth3": 150,
+   "depth_ct3": 713,
+   "t_depth1": 50,
+   "depth_ct1": 493,
+   "qubits": 508,
+   "toffolis": 1306
+  },
+  "6": {
+   "depth": 123,
+   "toffoli_depth": 60,
+   "t_depth3": 180,
+   "depth_ct3": 843,
+   "t_depth1": 60,
+   "depth_ct1": 579,
+   "qubits": 1235,
+   "toffolis": 3396
+  },
+  "7": {
+   "depth": 133,
+   "toffoli_depth": 70,
+   "t_depth3": 210,
+   "depth_ct3": 973,
+   "t_depth1": 70,
+   "depth_ct1": 665,
+   "qubits": 2716,
+   "toffolis": 7162
+  },
+  "8": {
+   "depth": 143,
+   "toffoli_depth": 80,
+   "t_depth3": 240,
+   "depth_ct3": 1103,
+   "t_depth1": 80,
+   "depth_ct1": 745,
+   "qubits": 6047,
+   "toffolis": 15756
+  },
+  "9": {
+   "depth": 153,
+   "toffoli_depth": 90,
+   "t_depth3": 270,
+   "depth_ct3": 1233,
+   "t_depth1": 90,
+   "depth_ct1": 783,
+   "qubits": 13474,
+   "toffolis": 35230
+  }
+ },
+ "fits": {
+  "depth": [
+   11.0,
+   54.0,
+   4.0
+  ],
+  "toffoli_depth": [
+   10.0,
+   0.0,
+   0.0
+  ],
+  "t_depth3": [
+   30.0,
+   0.0,
+   0.0
+  ],
+  "depth_ct3": [
+   131.0,
+   54.0,
+   4.0
+  ],
+  "t_depth1": [
+   10.0,
+   0.0,
+   0.0
+  ],
+  "depth_ct1": [
+   78.0,
+   81.0,
+   40.0
+  ]
+ },
+ "crossover_log10": 5.1
+}

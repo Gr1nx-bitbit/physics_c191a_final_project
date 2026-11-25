@@ -1,0 +1,295 @@
+{
+ "by_ell": {
+  "paper": {
+   "1": {
+    "t_depth": 76,
+    "depth": 662,
+    "peak_toffolis": 1,
+    "qubits_base": 17
+   },
+   "2": {
+    "t_depth": 116,
+    "depth": 1054,
+    "peak_toffolis": 2,
+    "qubits_base": 29
+   },
+   "3": {
+    "t_depth": 156,
+    "depth": 1446,
+    "peak_toffolis": 5,
+    "qubits_base": 53
+   },
+   "4": {
+    "t_depth": 196,
+    "depth": 1838,
+    "peak_toffolis": 9,
+    "qubits_base": 101
+   },
+   "5": {
+    "t_depth": 236,
+    "depth": 2230,
+    "peak_toffolis": 17,
+    "qubits_base": 197
+   },
+   "6": {
+    "t_depth": 276,
+    "depth": 2622,
+    "peak_toffolis": 36,
+    "qubits_base": 389
+   },
+   "7": {
+    "t_depth": 316,
+    "depth": 3014,
+    "peak_toffolis": 84,
+    "qubits_base": 773
+   },
+   "8": {
+    "t_depth": 356,
+    "depth": 3406,
+    "peak_toffolis": 180,
+    "qubits_base": 1541
+   },
+   "9": {
+    "t_depth": 396,
+    "depth": 3798,
+    "peak_toffolis": 372,
+    "qubits_base": 3077
+   }
+  },
+  "parallel": {
+   "1": {
+    "t_depth": 28,
+    "depth": 290,
+    "peak_toffolis": 2,
+    "qubits_base": 29
+   },
+   "2": {
+    "t_depth": 44,
+    "depth": 442,
+    "peak_toffolis": 4,
+    "qubits_base": 57
+   },
+   "3": {
+    "t_depth": 60,
+    "depth": 582,
+    "peak_toffolis": 9,
+    "qubits_base": 113
+   },
+   "4": {
+    "t_depth": 76,
+    "depth": 734,
+    "peak_toffolis": 22,
+    "qubits_base": 225
+   },
+   "5": {
+    "t_depth": 92,
+    "depth": 886,
+    "peak_toffolis": 39,
+    "qubits_base": 449
+   },
+   "6": {
+    "t_depth": 108,
+    "depth": 1050,
+    "peak_toffolis": 61,
+    "qubits_base": 897
+   },
+   "7": {
+    "t_depth": 124,
+    "depth": 1202,
+    "peak_toffolis": 141,
+    "qubits_base": 1793
+   },
+   "8": {
+    "t_depth": 140,
+    "depth": 1354,
+    "peak_toffolis": 308,
+    "qubits_base": 3585
+   },
+   "9": {
+    "t_depth": 156,
+    "depth": 1506,
+    "peak_toffolis": 660,
+    "qubits_base": 7169
+   }
+  },
+  "lazy": {
+   "1": {
+    "t_depth": 16,
+    "depth": 185,
+    "peak_toffolis": 2,
+    "qubits_base": 26
+   },
+   "2": {
+    "t_depth": 26,
+    "depth": 277,
+    "peak_toffolis": 4,
+    "qubits_base": 54
+   },
+   "3": {
+    "t_depth": 36,
+    "depth": 363,
+    "peak_toffolis": 9,
+    "qubits_base": 110
+   },
+   "4": {
+    "t_depth": 46,
+    "depth": 455,
+    "peak_toffolis": 22,
+    "qubits_base": 222
+   },
+   "5": {
+    "t_depth": 56,
+    "depth": 547,
+    "peak_toffolis": 39,
+    "qubits_base": 446
+   },
+   "6": {
+    "t_depth": 66,
+    "depth": 645,
+    "peak_toffolis": 61,
+    "qubits_base": 894
+   },
+   "7": {
+    "t_depth": 76,
+    "depth": 737,
+    "peak_toffolis": 141,
+    "qubits_base": 1790
+   },
+   "8": {
+    "t_depth": 86,
+    "depth": 829,
+    "peak_toffolis": 308,
+    "qubits_base": 3582
+   },
+   "9": {
+    "t_depth": 96,
+    "depth": 921,
+    "peak_toffolis": 660,
+    "qubits_base": 7166
+   }
+  }
+ },
+ "fits": {
+  "paper_t_depth": [
+   40.0,
+   36.0,
+   0.0
+  ],
+  "paper_depth": [
+   392.0,
+   270.0,
+   0.0
+  ],
+  "parallel_t_depth": [
+   16.0,
+   12.0,
+   0.0
+  ],
+  "parallel_depth": [
+   154.0,
+   120.0,
+   6.0
+  ],
+  "lazy_t_depth": [
+   10.0,
+   6.0,
+   0.0
+  ],
+  "lazy_depth": [
+   93.0,
+   84.0,
+   3.0
+  ]
+ },
+ "crossover_log10": {
+  "paper / paper m": 31.8,
+  "paper / opt m": 31.8,
+  "parallel / paper m": 10.9,
+  "parallel / opt m": 10.9,
+  "lazy / paper m": 5.7,
+  "lazy / opt m": 5.7
+ },
+ "table": [
+  {
+   "eps": 0.001,
+   "m": 14,
+   "ell": 4,
+   "gridsynth": 30,
+   "paper": 196,
+   "parallel": 76,
+   "lazy": 46
+  },
+  {
+   "eps": 0.0001,
+   "m": 18,
+   "ell": 5,
+   "gridsynth": 40,
+   "paper": 236,
+   "parallel": 92,
+   "lazy": 56
+  },
+  {
+   "eps": 1e-05,
+   "m": 21,
+   "ell": 5,
+   "gridsynth": 50,
+   "paper": 236,
+   "parallel": 92,
+   "lazy": 56
+  },
+  {
+   "eps": 1e-06,
+   "m": 24,
+   "ell": 5,
+   "gridsynth": 60,
+   "paper": 236,
+   "parallel": 92,
+   "lazy": 56
+  },
+  {
+   "eps": 1e-08,
+   "m": 31,
+   "ell": 5,
+   "gridsynth": 80,
+   "paper": 236,
+   "parallel": 92,
+   "lazy": 56
+  },
+  {
+   "eps": 1e-10,
+   "m": 38,
+   "ell": 6,
+   "gridsynth": 100,
+   "paper": 276,
+   "parallel": 108,
+   "lazy": 66
+  },
+  {
+   "eps": 1e-15,
+   "m": 54,
+   "ell": 6,
+   "gridsynth": 149,
+   "paper": 276,
+   "parallel": 108,
+   "lazy": 66
+  },
+  {
+   "eps": 1e-20,
+   "m": 71,
+   "ell": 7,
+   "gridsynth": 199,
+   "paper": 316,
+   "parallel": 124,
+   "lazy": 76
+  },
+  {
+   "eps": 1e-30,
+   "m": 104,
+   "ell": 7,
+   "gridsynth": 299,
+   "paper": 316,
+   "parallel": 124,
+   "lazy": 76
+  }
+ ]
+}

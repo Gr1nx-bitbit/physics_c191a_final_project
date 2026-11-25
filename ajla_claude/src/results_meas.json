@@ -1,0 +1,94 @@
+{
+ "by_ell": {
+  "2": {
+   "t_depth": 10,
+   "depth_ct": 167,
+   "depth": 100,
+   "and_depth": 10,
+   "measurements": 24,
+   "t_count": 168,
+   "qubits": 35
+  },
+  "3": {
+   "t_depth": 15,
+   "depth_ct": 228,
+   "depth": 123,
+   "and_depth": 15,
+   "measurements": 95,
+   "t_count": 665,
+   "qubits": 94
+  },
+  "4": {
+   "t_depth": 20,
+   "depth_ct": 295,
+   "depth": 155,
+   "and_depth": 20,
+   "measurements": 249,
+   "t_count": 1743,
+   "qubits": 226
+  },
+  "5": {
+   "t_depth": 25,
+   "depth_ct": 350,
+   "depth": 175,
+   "and_depth": 25,
+   "measurements": 653,
+   "t_count": 4571,
+   "qubits": 543
+  },
+  "6": {
+   "t_depth": 30,
+   "depth_ct": 411,
+   "depth": 201,
+   "and_depth": 30,
+   "measurements": 1698,
+   "t_count": 11886,
+   "qubits": 1345
+  },
+  "7": {
+   "t_depth": 35,
+   "depth_ct": 466,
+   "depth": 224,
+   "and_depth": 35,
+   "measurements": 3581,
+   "t_count": 25067,
+   "qubits": 2826
+  },
+  "8": {
+   "t_depth": 40,
+   "depth_ct": 515,
+   "depth": 241,
+   "and_depth": 40,
+   "measurements": 7878,
+   "t_count": 55146,
+   "qubits": 6157
+  },
+  "9": {
+   "t_depth": 45,
+   "depth_ct": 570,
+   "depth": 261,
+   "and_depth": 45,
+   "measurements": 17615,
+   "t_count": 123305,
+   "qubits": 13584
+  }
+ },
+ "fits": {
+  "t_depth": [
+   5.0,
+   0.0,
+   0.0
+  ],
+  "depth_ct": [
+   57.0,
+   57.0,
+   12.0
+  ],
+  "depth": [
+   23.0,
+   54.0,
+   9.0
+  ]
+ },
+ "crossover_log10": 2.1
+}

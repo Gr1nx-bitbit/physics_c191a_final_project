@@ -1,0 +1,156 @@
+{
+ "C": {
+  "three": 4.879,
+  "two": 4.879149706025553,
+  "two_opt": 3.9744353614059347
+ },
+ "rows": [
+  {
+   "eps": 0.001,
+   "m3": 14,
+   "m2": 13,
+   "three": {
+    "t_depth": 20,
+    "depth_ct": 275,
+    "t_count": 668,
+    "ands": 167,
+    "measurements": 167,
+    "qubits": 169
+   },
+   "two": {
+    "t_depth": 20,
+    "depth_ct": 263,
+    "t_count": 492,
+    "ands": 123,
+    "measurements": 123,
+    "qubits": 115
+   }
+  },
+  {
+   "eps": 1e-06,
+   "m3": 24,
+   "m2": 23,
+   "three": {
+    "t_depth": 25,
+    "depth_ct": 325,
+    "t_count": 1264,
+    "ands": 316,
+    "measurements": 316,
+    "qubits": 299
+   },
+   "two": {
+    "t_depth": 25,
+    "depth_ct": 319,
+    "t_count": 1028,
+    "ands": 257,
+    "measurements": 257,
+    "qubits": 225
+   }
+  },
+  {
+   "eps": 1e-10,
+   "m3": 38,
+   "m2": 37,
+   "three": {
+    "t_depth": 30,
+    "depth_ct": 381,
+    "t_count": 2084,
+    "ands": 521,
+    "measurements": 521,
+    "qubits": 486
+   },
+   "two": {
+    "t_depth": 30,
+    "depth_ct": 375,
+    "t_count": 1716,
+    "ands": 429,
+    "measurements": 429,
+    "qubits": 373
+   }
+  },
+  {
+   "eps": 1e-15,
+   "m3": 54,
+   "m2": 53,
+   "three": {
+    "t_depth": 30,
+    "depth_ct": 387,
+    "t_count": 3052,
+    "ands": 763,
+    "measurements": 763,
+    "qubits": 698
+   },
+   "two": {
+    "t_depth": 30,
+    "depth_ct": 375,
+    "t_count": 2456,
+    "ands": 614,
+    "measurements": 614,
+    "qubits": 531
+   }
+  },
+  {
+   "eps": 1e-30,
+   "m3": 104,
+   "m2": 103,
+   "three": {
+    "t_depth": 35,
+    "depth_ct": 437,
+    "t_count": 5996,
+    "ands": 1499,
+    "measurements": 1499,
+    "qubits": 1359
+   },
+   "two": {
+    "t_depth": 35,
+    "depth_ct": 425,
+    "t_count": 3984,
+    "ands": 996,
+    "measurements": 996,
+    "qubits": 925
+   }
+  },
+  {
+   "eps": 1e-50,
+   "m3": 170,
+   "m2": 169,
+   "three": {
+    "t_depth": 40,
+    "depth_ct": 493,
+    "t_count": 8864,
+    "ands": 2216,
+    "measurements": 2216,
+    "qubits": 2085
+   },
+   "two": {
+    "t_depth": 37,
+    "depth_ct": 431,
+    "t_count": 6144,
+    "ands": 1536,
+    "measurements": 1536,
+    "qubits": 1456
+   }
+  },
+  {
+   "eps": 1e-100,
+   "m3": 337,
+   "m2": 336,
+   "three": {
+    "t_depth": 45,
+    "depth_ct": 543,
+    "t_count": 16308,
+    "ands": 4077,
+    "measurements": 4077,
+    "qubits": 3933
+   },
+   "two": {
+    "t_depth": 39,
+    "depth_ct": 458,
+    "t_count": 11380,
+    "ands": 2845,
+    "measurements": 2845,
+    "qubits": 2782
+   }
+  }
+ ]
+}

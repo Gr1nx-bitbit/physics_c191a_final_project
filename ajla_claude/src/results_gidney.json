@@ -1,0 +1,60 @@
+{
+ "by_ell": {
+  "2": {
+   "t_depth": 10,
+   "depth_ct": 157,
+   "t_count": 96,
+   "ands": 24,
+   "qubits": 35
+  },
+  "3": {
+   "t_depth": 15,
+   "depth_ct": 213,
+   "t_count": 380,
+   "ands": 95,
+   "qubits": 94
+  },
+  "4": {
+   "t_depth": 20,
+   "depth_ct": 275,
+   "t_count": 996,
+   "ands": 249,
+   "qubits": 226
+  },
+  "5": {
+   "t_depth": 25,
+   "depth_ct": 325,
+   "t_count": 2612,
+   "ands": 653,
+   "qubits": 543
+  },
+  "6": {
+   "t_depth": 30,
+   "depth_ct": 381,
+   "t_count": 6792,
+   "ands": 1698,
+   "qubits": 1345
+  },
+  "7": {
+   "t_depth": 35,
+   "depth_ct": 431,
+   "t_count": 14324,
+   "ands": 3581,
+   "qubits": 2826
+  },
+  "8": {
+   "t_depth": 40,
+   "depth_ct": 475,
+   "t_count": 31512,
+   "ands": 7878,
+   "qubits": 6157
+  },
+  "9": {
+   "t_depth": 45,
+   "depth_ct": 525,
+   "t_count": 70460,
+   "ands": 17615,
+   "qubits": 13584
+  }
+ }
+}

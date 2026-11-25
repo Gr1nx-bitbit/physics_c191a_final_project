@@ -1,0 +1,152 @@
+{
+ "3": {
+  "meas_7T": {
+   "t_count": 1358,
+   "t_depth": 20,
+   "depth_ct": 295,
+   "measurements": 194,
+   "qubits": 190
+  },
+  "meas_4T": {
+   "t_count": 776,
+   "t_depth": 20,
+   "depth_ct": 275,
+   "measurements": 194,
+   "qubits": 190
+  },
+  "frugal_4T": {
+   "t_count": 668,
+   "t_depth": 20,
+   "depth_ct": 275,
+   "measurements": 167,
+   "qubits": 169
+  },
+  "two_4T": {
+   "t_count": 492,
+   "t_depth": 20,
+   "depth_ct": 263,
+   "measurements": 123,
+   "qubits": 115
+  }
+ },
+ "6": {
+  "meas_7T": {
+   "t_count": 2905,
+   "t_depth": 25,
+   "depth_ct": 350,
+   "measurements": 415,
+   "qubits": 365
+  },
+  "meas_4T": {
+   "t_count": 1660,
+   "t_depth": 25,
+   "depth_ct": 325,
+   "measurements": 415,
+   "qubits": 365
+  },
+  "frugal_4T": {
+   "t_count": 1264,
+   "t_depth": 25,
+   "depth_ct": 325,
+   "measurements": 316,
+   "qubits": 299
+  },
+  "two_4T": {
+   "t_count": 1028,
+   "t_depth": 25,
+   "depth_ct": 319,
+   "measurements": 257,
+   "qubits": 225
+  }
+ },
+ "10": {
+  "meas_7T": {
+   "t_count": 5222,
+   "t_depth": 30,
+   "depth_ct": 411,
+   "measurements": 746,
+   "qubits": 639
+  },
+  "meas_4T": {
+   "t_count": 2984,
+   "t_depth": 30,
+   "depth_ct": 381,
+   "measurements": 746,
+   "qubits": 639
+  },
+  "frugal_4T": {
+   "t_count": 2084,
+   "t_depth": 30,
+   "depth_ct": 381,
+   "measurements": 521,
+   "qubits": 486
+  },
+  "two_4T": {
+   "t_count": 1716,
+   "t_depth": 30,
+   "depth_ct": 375,
+   "measurements": 429,
+   "qubits": 373
+  }
+ },
+ "15": {
+  "meas_7T": {
+   "t_count": 8302,
+   "t_depth": 30,
+   "depth_ct": 417,
+   "measurements": 1186,
+   "qubits": 989
+  },
+  "meas_4T": {
+   "t_count": 4744,
+   "t_depth": 30,
+   "depth_ct": 387,
+   "measurements": 1186,
+   "qubits": 989
+  },
+  "frugal_4T": {
+   "t_count": 3052,
+   "t_depth": 30,
+   "depth_ct": 387,
+   "measurements": 763,
+   "qubits": 698
+  },
+  "two_4T": {
+   "t_count": 2456,
+   "t_depth": 30,
+   "depth_ct": 375,
+   "measurements": 614,
+   "qubits": 531
+  }
+ },
+ "30": {
+  "meas_7T": {
+   "t_count": 18872,
+   "t_depth": 35,
+   "depth_ct": 455,
+   "measurements": 2696,
+   "qubits": 2163
+  },
+  "meas_4T": {
+   "t_count": 10784,
+   "t_depth": 35,
+   "depth_ct": 420,
+   "measurements": 2696,
+   "qubits": 2163
+  },
+  "frugal_4T": {
+   "t_count": 5996,
+   "t_depth": 35,
+   "depth_ct": 437,
+   "measurements": 1499,
+   "qubits": 1359
+  },
+  "two_4T": {
+   "t_count": 3984,
+   "t_depth": 35,
+   "depth_ct": 425,
+   "measurements": 996,
+   "qubits": 925
+  }
+ }
+}
