@@ -104,7 +104,7 @@ Each item carries a trust label:
 - Identical angles: a popcount trick cuts T-count 20–25× and reaches 0.36–0.73× of gridsynth's volume, but only with cheap Clifford gates; loses on lattice surgery for n ≥ 30 (E704). Unchecked against literature.
 
 ### 10. Where the depth actually comes from — **Solid**
-- Our first-pass model said "obvious optimizations give 8× depth"; the real figure is about 4.6×, almost all from keeping the comparison trees alive across the rotation and running three in parallel (E201).
+- Our first-pass model said "obvious optimizations give 8× depth"; the real figure is about 4.6× in Toffoli layers (276 → 60–66) and about 4.1× in total depth (2,894 → 710 at m = 38; `LINEAGE.md`), almost all from keeping the comparison trees alive across the rotation and running three in parallel (E201).
 - The paper circuit as written has 276 Toffoli layers, not 456, because tree levels pipeline.
 - Total depth must include the delay between a measurement and the gate it triggers; leaving it out made depths 1.4–1.8× too low (E203).
 

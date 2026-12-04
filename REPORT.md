@@ -94,7 +94,7 @@ Kim (2506.15147) and Kim-Laakkonen (2512.24982) give explicit counts (T-depth 3 
 | 5 | error constants 1.95 and 2.8 (initial analysis) | red team, prover | E220-E222 (true 2.0, 2 sqrt 2) |
 | 6 | compiled total depths ignored measurement feed-forward (compiler) | red team | E203 (1.4-1.8x higher) |
 | 7 | gap to lower bound 120x | red team | E208 (190-200x like-for-like; bound excludes measurement circuits) |
-| 8 | Toffoli T-depth 3 (Nielsen-Chuang has 4); Gidney T-depth 60-66 (really 31-38); 456 as-written layers (really 276, tree levels pipeline); 8x from optimizations (really 4.6x) | compiler, red team | E108, E202, E201 |
+| 8 | Toffoli T-depth 3 (Nielsen-Chuang has 4); Gidney T-depth 60-66 (really 31-38); 456 as-written layers (really 276, tree levels pipeline); 8x from optimizations (really 4.6x in Toffoli layers, about 4.1x in total depth) | compiler, red team | E108, E202, E201 |
 | 9 | wide-gate "48 vs 48" equality used an inflated baseline; binary T-depth measured with false qubit-reuse dependencies (35 vs 31) | red team, wide-gate builder | E207, E802 |
 | 10 | lower-bound packing missing operator-to-diamond factor 2 | red team | E243 (fixed in code) |
 | 11 | the proposal's "Vasconcelos further improved to log log" | us | KSV (via Kim) already had O(log log); the paper's contributions: simpler route, matching lower bound, constant depth with wide gates |

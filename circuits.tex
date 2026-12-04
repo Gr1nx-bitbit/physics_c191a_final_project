@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{quantikz2}
+\usepackage{caption}
+\begin{document}
+
+\section*{Circuit diagrams for the Vasconcelos construction}
+
+\paragraph{Notation.} Circuits read left to right in time, so the operator $(WRW^\dagger)RW$ is drawn as $W, R, W^\dagger, R, W$. The data qubit is on top, then the $m$-qubit address register, then workspace/flag qubits.
+
+\begin{figure}[h]
+\centering
+\begin{quantikz}
+\lstick{$\ket{\psi}$} & \gate{R_z(\gamma)} & \gate{H} & \gate{R_z(\beta)} & \gate{H} & \gate{R_z(\alpha)} & \qw
+\end{quantikz}
+\caption{Euler decomposition: any single-qubit $U$ is, up to a global phase, $R_z(\alpha)\,H\,R_z(\beta)\,H\,R_z(\gamma)$. Only $R_z$ gates need synthesis, since $H$ is native.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{quantikz}
+\lstick{$\ket{\psi}$} & \gate[3]{W} & \qw & \gate[3]{W^\dagger} & \qw & \gate[3]{W} & \rstick{$-R_z(\theta)\ket{\psi}$}\\
+\lstick{$\ket{0^m}$} & & \gate{R} & & \gate{R} & & \rstick{$\ket{0^m}$}\\
+\lstick{$\ket{0^a}$} & & \qw & & \qw & & \rstick{$\ket{0^a}$}
+\end{quantikz}
+\caption{One amplified rotation, $(WRW^\dagger)\,R\,W$. Address register ($m$ qubits) and workspace ($a$ qubits) start and, ideally, end in $\ket{0}$. $R=I-2\ket{0^m}\!\bra{0^m}$ acts on the address register only. The output is $R_z(\theta)$ up to a global sign (exactly, if the block were exactly $\tfrac12R_z(\theta)$).}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{quantikz}
+\lstick{$\ket{\psi}$} & \qw & \gate[3]{\mathcal P} & \qw & \qw\\
+\lstick{$\ket{0^m}$} & \gate{H^{\otimes m}} & & \gate{H^{\otimes m}} & \qw\\
+\lstick{$\ket{0^a}$} & \qw & & \qw & \qw
+\end{quantikz}
+\caption{The block encoding $W=(I\otimes H^{\otimes m})\,\mathcal P\,(I\otimes H^{\otimes m})$. $\mathcal P=\sum_x U_x\otimes\ket{x}\!\bra{x}$ applies $U_x\in\{I,-I,-iZ,iZ\}$ to the data qubit, controlled on the address $x$. Its corner $(I\otimes\bra{0^m})W(I\otimes\ket{0^m})=\frac{1}{2^m}\sum_xU_x\approx\tfrac12R_z(\theta)$.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{quantikz}
+\lstick{$\ket{\psi}$ (data $s$)} & \qw & \qw & \qw & \control{} & \control{} & \qw & \qw\\
+\lstick{$\ket{x}$ (address)} & \gate[4]{\mathrm{Cmp}} & \qw & \qw & \qw & \qw & \gate[4]{\mathrm{Cmp}^\dagger} & \qw\\
+\lstick{$\ket{0}$ ($e_1$)} & & \gate{Z} & \qw & \qw & \qw & & \qw\\
+\lstick{$\ket{0}$ ($e_2$)} & & \gate{S^\dagger} & \qw & \ctrl{-3} & \qw & & \qw\\
+\lstick{$\ket{0}$ ($e_3$)} & & \gate{S} & \qw & \qw & \ctrl{-4} & & \qw
+\end{quantikz}
+\caption{Inside $\mathcal P$ (the paper's Theorem~8 circuit: $W_z=H_A\,L^\dagger\,\mathrm{SELECT}\,L\,H_A$). The comparators compute a one-hot register $e_0,\dots,e_3$ marking which of the four address intervals contains $x$; $e_0$ (the interval that receives $I$) needs no gate, so it is not drawn. A phase gate on a flag plus a $CZ$ onto the data qubit produces the right unitary: $Z_{e_1}$ gives $-I$; $S^\dagger_{e_2}$ with $CZ_{e_2,s}$ gives $-iZ$; $S_{e_3}$ with $CZ_{e_3,s}$ gives $iZ$. Cmp$^\dagger$ then uncomputes the flags so the workspace returns to $\ket{0}$.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{quantikz}
+\lstick{$\ket{a_3}$} & \gate{X} & \ctrl{1} & \gate{X} & \qw\\
+\lstick{$\ket{a_2}$} & \gate{X} & \ctrl{1} & \gate{X} & \qw\\
+\lstick{$\ket{a_1}$} & \gate{X} & \ctrl{1} & \gate{X} & \qw\\
+\lstick{$\ket{a_0}$} & \gate{X} & \control{} & \gate{X} & \qw
+\end{quantikz}
+\caption{The reflection $R=I-2\ket{0^m}\!\bra{0^m}$ for $m=4$ address qubits: a multi-controlled $Z$ (a phase of $-1$ on $\ket{1^m}$) conjugated by $X^{\otimes m}$. The multi-controlled $Z$ is itself an AND of $m$ bits, which a tree of Toffolis computes in depth $O(\log m)$.}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{quantikz}
+\lstick{$\ket{x_3}$} & \gate{X} & \qw & \ctrl{6} & \ctrl{7} & \qw & \qw & \qw & \qw & \qw\\
+\lstick{$\ket{x_2}$} & \ctrl{1} & \qw & \ctrl{5} & \qw & \qw & \qw & \qw & \qw & \qw\\
+\lstick{$\ket{0}$\,\scriptsize$l_2$} & \targ{} & \gate{X} & \qw & \ctrl{5} & \qw & \qw & \qw & \qw & \qw\\
+\lstick{$\ket{x_1}$} & \ctrl{1} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
+\lstick{$\ket{0}$\,\scriptsize$l_1$} & \targ{} & \gate{X} & \qw & \qw & \ctrl{4} & \qw & \qw & \qw & \qw\\
+\lstick{$\ket{x_0}$} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
+\lstick{$\ket{0}$\,\scriptsize$e_{32}$} & \qw & \qw & \targ{} & \qw & \qw & \qw & \ctrl{3} & \qw & \qw\\
+\lstick{$\ket{0}$\,\scriptsize$l_{32}$} & \qw & \qw & \qw & \targ{} & \qw & \ctrl{2} & \qw & \qw & \qw\\
+\lstick{$\ket{0}$\,\scriptsize$l_{10}$} & \qw & \qw & \qw & \qw & \targ{} & \qw & \ctrl{1} & \qw & \qw\\
+\lstick{$\ket{0}$\,\scriptsize$r$} & \qw & \qw & \qw & \qw & \qw & \targ{} & \targ{} & \ctrl{1} & \qw\\
+\lstick{$\ket{0}$\,\scriptsize$f$} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \targ{} & \qw
+\end{quantikz}}
+\caption{The comparator $f_6(x)=\mathbf{1}[x<6]$ on $m=4$ bits, after constant folding for $M=0110_2$ (forward half only). The leaves (first two columns) prepare ``same'' and ``smaller'' bits for each position, the Toffolis merge neighbouring blocks, and the root bit $r$ is copied onto the output flag $f$. The mirror image of the first seven columns then uncomputes the workspace. Checked classically on all 16 inputs. $x_0$ is untouched because $M$ is even.}
+\end{figure}
+
+
+\clearpage
+\section*{Building the comparator step by step}
+
+Goal: compute $f_M(x)=\mathbf{1}[x<M]$ for an $m$-bit address $x$ and a hardwired constant $M$. Every ``block'' (a run of neighbouring bits) is summarised by two bits, $E$ (the block of $x$ equals the same block of $M$) and $L$ (the block of $x$ is smaller). Each summary bit lives on its own workspace qubit that starts in $\ket{0}$. The address register is never overwritten.
+
+\subsection*{Step 1: a single bit is the smallest block}
+
+For one bit, $E_j=\mathbf{1}[x_j=M_j]$ and $L_j=\mathbf{1}[x_j<M_j]$, and $M_j$ is a known constant, so there are only two cases (Figure~7).
+\begin{itemize}
+\item $M_j=1$: $E_j=x_j$ (copy $x_j$ with a CNOT) and $L_j=\neg x_j$ (copy, then flip with $X$).
+\item $M_j=0$: $E_j=\neg x_j$ (copy, then $X$), and $L_j=0$ always, so no qubit is needed for $L_j$.
+\end{itemize}
+These are only CNOTs and $X$ gates, and all leaves run in parallel. (Flipping $x_j$ in place also works for $E_j$, but copying leaves the address untouched.)
+
+\begin{figure}[h]
+\centering
+\begin{quantikz}
+\lstick{$x_j$} & \ctrl{1} & \ctrl{2} & \qw & \qw\\
+\lstick{$\ket{0}$ ($e_j$)} & \targ{} & \qw & \qw & \rstick{$E_j=x_j$}\\
+\lstick{$\ket{0}$ ($l_j$)} & \qw & \targ{} & \gate{X} & \rstick{$L_j=\neg x_j$}
+\end{quantikz}
+\qquad\qquad
+\begin{quantikz}
+\lstick{$x_j$} & \ctrl{1} & \qw & \qw\\
+\lstick{$\ket{0}$ ($e_j$)} & \targ{} & \gate{X} & \rstick{$E_j=\neg x_j$}
+\end{quantikz}
+\caption{Leaf summaries for $M_j=1$ (left) and $M_j=0$ (right). For $M_j=0$ the ``smaller'' bit is identically 0 and gets no qubit.}
+\end{figure}
+
+\subsection*{Step 2: merging two blocks}
+
+Let hi be the block of more significant bits and lo the block of less significant bits. The rules are
+\[
+E_{\rm par}=E_{\rm hi}\wedge E_{\rm lo},\qquad
+L_{\rm par}=L_{\rm hi}\oplus\big(E_{\rm hi}\wedge L_{\rm lo}\big).
+\]
+Both outputs go onto two fresh qubits (Figure~8).
+\begin{itemize}
+\item \emph{Equality:} one Toffoli, controlled on $E_{\rm hi}$ and $E_{\rm lo}$, targeting a fresh qubit. It flips the target exactly when both blocks are equal, so the target holds $E_{\rm hi}\wedge E_{\rm lo}$. An AND needs a Toffoli, since a CNOT can only copy or XOR.
+\item \emph{Less than:} a CNOT copies $L_{\rm hi}$ onto the fresh target, then a Toffoli controlled on $E_{\rm hi}$ and $L_{\rm lo}$ XORs in $E_{\rm hi}\wedge L_{\rm lo}$. The two terms can never both be 1, so this XOR equals the OR in the comparison rule.
+\end{itemize}
+The first Toffoli and the CNOT touch different qubits and run together, and the second Toffoli follows, so a merge takes two layers.
+
+\begin{figure}[h]
+\centering
+\begin{quantikz}
+\lstick{$E_{\rm hi}$} & \ctrl{2} & \ctrl{5} & \qw\\
+\lstick{$E_{\rm lo}$} & \ctrl{1} & \qw & \qw\\
+\lstick{$\ket{0}$} & \targ{} & \qw & \rstick{$E_{\rm par}=E_{\rm hi}\wedge E_{\rm lo}$}\\
+\lstick{$L_{\rm hi}$} & \ctrl{2} & \qw & \qw\\
+\lstick{$L_{\rm lo}$} & \qw & \ctrl{1} & \qw\\
+\lstick{$\ket{0}$} & \targ{} & \targ{} & \rstick{$L_{\rm par}=L_{\rm hi}\oplus(E_{\rm hi}\wedge L_{\rm lo})$}
+\end{quantikz}
+\caption{Merging two blocks. The two fresh qubits (the $\ket{0}$ wires) hold the parent summary. The child qubits are unchanged and stay around until the whole tree is uncomputed.}
+\end{figure}
+
+\subsection*{Step 3: where each result lives}
+
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Quantity & Qubit\\
+\hline
+$x_j$ & the address qubit (never changed)\\
+leaf $E_j$, leaf $L_j$ & fresh workspace qubits (CNOT copies of $x_j$)\\
+parent $E$, parent $L$ & two fresh workspace qubits per merge\\
+root $L$ ($=f_M(x)$) & the root's $L$ qubit, then CNOT-copied onto the output flag\\
+\hline
+\end{tabular}
+\end{center}
+Nothing is overwritten, so after the root is copied to the flag we run the whole tree in reverse. This returns every workspace qubit to $\ket{0}$ and leaves only the flag changed. One saving in practice: the least significant block at every level is always the \emph{lo} child of its merge, and a lo child's $E$ only feeds the parent's $E$, which is again the least significant block. By induction that $E$ is never needed (up to the root), so those qubits and Toffolis are dropped (the compiler's \texttt{prune\_spine} option, which skips the $E$ of the block with index $0$ at each level).
+
+\subsection*{Step 4: the smallest complete example, $m=2$, $M=3$}
+
+\begin{figure}[h]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{quantikz}
+\lstick{$x_1$} & \ctrl{1} & \ctrl{2} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \ctrl{2} & \ctrl{1} & \qw\\
+\lstick{$\ket{0}$ ($e_1$)} & \targ{} & \qw & \qw & \qw & \ctrl{4} & \qw & \ctrl{4} & \qw & \qw & \qw & \targ{} & \qw\\
+\lstick{$\ket{0}$ ($l_1$)} & \qw & \targ{} & \gate{X} & \ctrl{3} & \qw & \qw & \qw & \ctrl{3} & \gate{X} & \targ{} & \qw & \qw\\
+\lstick{$x_0$} & \ctrl{1} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \ctrl{1} & \qw\\
+\lstick{$\ket{0}$ ($l_0$)} & \targ{} & \qw & \gate{X} & \qw & \ctrl{1} & \qw & \ctrl{1} & \qw & \gate{X} & \qw & \targ{} & \qw\\
+\lstick{$\ket{0}$ ($r$)} & \qw & \qw & \qw & \targ{} & \targ{} & \ctrl{1} & \targ{} & \targ{} & \qw & \qw & \qw & \qw\\
+\lstick{$\ket{0}$ ($f$)} & \qw & \qw & \qw & \qw & \qw & \targ{} & \qw & \qw & \qw & \qw & \qw & \qw
+\end{quantikz}}
+\caption{$f_3(x)=\mathbf{1}[x<3]$ on two address bits. Left of the middle CNOT: leaves ($e_1=x_1$, $l_1=\neg x_1$, $l_0=\neg x_0$), then the single merge into the root bit $r=l_1\oplus(e_1\wedge l_0)$. The middle CNOT copies $r$ onto the flag $f$, and the right half is the mirror image that uncomputes everything. The unused $E_0$ and root $E$ are omitted. Checked on all four inputs.}
+\end{figure}
+
+\subsection*{Step 5: layering into a tree, and padding}
+
+With $m$ bits, pad to $m'=2^{\ell}$, $\ell=\lceil\log_2 m\rceil$, by adding leading zero bits to both $x$ and $M$. A padded position has $x_j=M_j=0$, so its leaf is the constant $(E,L)=(1,0)$: ``equal'', which is the identity for merging. Merging a block with a constant-equal hi block gives back the block itself ($E_{\rm par}=E_{\rm lo}$, $L_{\rm par}=L_{\rm lo}$), so padded nodes cost no gates and no qubits; an unpaired block is simply carried up to the next level. The compiler does exactly this (padded leaves are marked as constant ``one'' and share the child's qubit), so an odd number of blocks never needs special handling. I checked in simulation that the padded recursion gives $\mathbf{1}[x<M]$ for all $m\le6$ and all $x,M$.
+
+Levels merge in parallel: all merges at one level use disjoint qubits, and each level is a constant number of layers, so $\ell$ levels give depth $O(\log m)$. Each node uses at most two workspace qubits and there are about $2m$ nodes (leaves included), so the workspace is $O(m)$, at most about $4m$ before pruning.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1.25cm,
+  blk/.style={draw,rounded corners,minimum width=1.15cm,minimum height=0.55cm,inner sep=2pt,font=\small},
+  pad/.style={blk,dashed,gray,text=gray}]
+\node[pad] (a0) at (0,0) {$x_7$ pad};
+\node[pad] (a1) at (1,0) {$x_6$ pad};
+\node[blk] (a2) at (2,0) {$x_5$};
+\node[blk] (a3) at (3,0) {$x_4$};
+\node[blk] (a4) at (4,0) {$x_3$};
+\node[blk] (a5) at (5,0) {$x_2$};
+\node[blk] (a6) at (6,0) {$x_1$};
+\node[blk] (a7) at (7,0) {$x_0$};
+\node[pad] (b0) at (0.5,1.3) {$(1,0)$};
+\node[blk] (b1) at (2.5,1.3) {$x_{5,4}$};
+\node[blk] (b2) at (4.5,1.3) {$x_{3,2}$};
+\node[blk] (b3) at (6.5,1.3) {$x_{1,0}$};
+\node[blk] (c0) at (1.5,2.6) {$x_{5,4}$};
+\node[blk] (c1) at (5.5,2.6) {$x_{3,2,1,0}$};
+\node[blk] (r) at (3.5,3.9) {root: $L=f_M(x)$};
+\foreach \p/\q in {a0/b0,a1/b0,a2/b1,a3/b1,a4/b2,a5/b2,a6/b3,a7/b3,b0/c0,b1/c0,b2/c1,b3/c1,c0/r,c1/r}
+  \draw (\p) -- (\q);
+\node[anchor=west,font=\footnotesize] at (7.6,0) {leaves: CNOT/$X$ only};
+\node[anchor=west,font=\footnotesize] at (7.6,1.3) {level 1: 3 real merges};
+\node[anchor=west,font=\footnotesize,align=left] at (7.6,2.6) {level 2: left merge has a\\constant hi child, so no gates};
+\node[anchor=west,font=\footnotesize] at (7.6,3.9) {level 3: 1 merge};
+\end{tikzpicture}
+\caption{The tree for $m=6$, padded to $8$. Dashed grey nodes are constant padding. The level-1 node over the two padded bits is the constant $(1,0)$, so the level-2 merge above it just passes the $x_{5,4}$ summary through. Levels run in parallel, giving $\lceil\log_2 6\rceil=3$ merge levels.}
+\end{figure}
+
+\end{document}

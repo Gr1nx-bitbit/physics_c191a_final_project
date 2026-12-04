@@ -1,0 +1,8 @@
+m=35 one   reuse=True : T=1444 Tdepth=38 depth(FF)=457 qubits peak=231 ids=231
+m=35 one   reuse=False: T=1444 Tdepth=34 depth(FF)=457 qubits peak=231 ids=266
+m=38 paper reuse=True : T=2744 Tdepth=35 depth(FF)=462 qubits peak=568 ids=568
+m=38 paper reuse=False: T=2744 Tdepth=31 depth(FF)=462 qubits peak=568 ids=605
+m=19 one   reuse=True : T=752 Tdepth=33 depth(FF)=392 qubits peak=121 ids=121
+m=19 one   reuse=False: T=752 Tdepth=29 depth(FF)=392 qubits peak=121 ids=140
+m=19 paper reuse=True : T=1260 Tdepth=30 depth(FF)=396 qubits peak=270 ids=270
+m=19 paper reuse=False: T=1260 Tdepth=26 depth(FF)=396 qubits peak=270 ids=288

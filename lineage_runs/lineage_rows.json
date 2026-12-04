@@ -1,0 +1,50 @@
+[
+ {
+  "label": "paper as written, std Toffoli (NC 7T)",
+  "m": 38,
+  "T": 18172,
+  "Td": 1066,
+  "D": 2894,
+  "q": 189
+ },
+ {
+  "label": "paper as written, AMM Toffoli (T-depth 3)",
+  "m": 38,
+  "T": 18172,
+  "Td": 828,
+  "D": 3246,
+  "q": 189
+ },
+ {
+  "label": "rearranged (persist+fast), std Toffoli",
+  "m": 38,
+  "T": 9604,
+  "Td": 238,
+  "D": 710,
+  "q": 568
+ },
+ {
+  "label": "rearranged, Gidney AND + measurement",
+  "m": 38,
+  "T": 2744,
+  "Td": 35,
+  "D": 462,
+  "q": 568
+ },
+ {
+  "label": "same, tight weights m=35",
+  "m": 35,
+  "T": 2504,
+  "Td": 35,
+  "D": 462,
+  "q": 520
+ },
+ {
+  "label": "one comparator, m=35",
+  "m": 35,
+  "T": 1444,
+  "Td": 38,
+  "D": 457,
+  "q": 231
+ }
+]

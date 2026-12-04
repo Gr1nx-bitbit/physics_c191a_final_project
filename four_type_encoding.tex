@@ -1,0 +1,350 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{quantikz2}
+\usepackage{graphicx}
+\setlength{\emergencystretch}{3em}
+
+\title{From One Comparator to the Four-Type Encoding}
+\author{Study guide for the project group}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent This note collects, in one place, how we get from the one-comparator model to the four-type encoding: what changes, why, what stays the same, and how far we have checked it. Each part first says things in words and then gives the symbols. Sources in the ledger are E006, E105, E200 (one comparator) and E502, E250--E255 (four-type).
+
+\section{The short version}
+
+\begin{itemize}
+    \item The one-comparator circuit has two independent integer ``knobs'' (the cosine cut $A$ and the sine cut $B$). Each address qubit buys one bit of precision.
+    \item The four-type circuit has four knobs, because it uses four different gates $U_j=R_z(j\pi/2)$ instead of two. Each address qubit buys two bits, so $\varepsilon=10^{-10}$ needs $m=19$ address qubits instead of 35.
+    \item Three places in the circuit change: there are four lines instead of two (two branch qubits instead of one), SELECT uses $T$-type phases on the branch qubits, and each leaf of the comparator tree looks up its threshold bit from a function of the two branch qubits. The merges above the leaves and the amplification step do not change.
+    \item The price is a few extra gates and one more branch qubit. At equal $m$, four-type is slightly more expensive than the one-comparator circuit, so the whole gain comes from needing fewer address qubits. Depth barely moves.
+\end{itemize}
+
+\section{Where we start: the one-comparator model}
+
+\paragraph{In words.} A single branch qubit $\beta$ picks one of two lines. Each line is a copy of the $2^m$ addresses with one cut. On line 0 the addresses left of the cut get $-I$ and the rest get $+I$. On line 1 the left addresses get $+iZ$ and the rest $-iZ$. The fraction of addresses on each side sets one coefficient: the cut $A$ sets the cosine part of the rotation and the cut $B$ sets the sine part. One comparator tree serves both lines, because at each leaf the threshold bit is either a constant or $\beta$ or $\neg\beta$.
+
+\paragraph{In symbols.} With $Q=2^m$ and $f=\mathbf{1}[x<M(\beta)]$, the block is
+\[
+\tfrac12\Big[\tfrac{Q-2A}{Q}\,I\;-\;i\,\tfrac{Q-2B}{Q}\,Z\Big]\approx\tfrac12R_z(\theta).
+\]
+The two integers $A$ and $B$ are the only knobs. Because $\beta$ is prepared by a Hadamard, each line has weight $\tfrac12$, and a $\theta$-independent split has to be $\tfrac12/\tfrac12$ (otherwise targets on the axes would be out of reach). The reachable block values form a square grid with spacing $1/Q$, so the error shrinks like $2/2^m$.
+
+\section{What we change, in words}
+
+Precision is limited by how many independent numbers we can tune, not by how many addresses we use. Reusing the same gates on more lines only buys more addresses, one bit per qubit, which is what an extra address qubit would do anyway. To get more per qubit we need more \emph{directions}: gates that are new, not copies of the old ones.
+
+So we add two new directions, the diagonal ones, and give each its own line. Two branch qubits now choose among four lines instead of one qubit choosing among two. The circuit changes in three places:
+\begin{enumerate}
+    \item \textbf{Lines:} four lines, each still with two pieces and one cut.
+    \item \textbf{SELECT:} the two new gates need $T$-type phases, applied to the branch qubits.
+    \item \textbf{Leaves:} each leaf now looks up its threshold bit from a small function of the two branch qubits.
+\end{enumerate}
+The tree above the leaves, the sign flip on the comparator's flag, the uncompute, and the amplification step are all unchanged.
+
+\section{Why more directions give more precision}
+
+\paragraph{In words.} With only the real and imaginary directions, every reachable value sits on a square grid, and the only way to get finer is to add address qubits. A diagonal direction contributes multiples of $1/\sqrt2$ to \emph{both} coordinates. Since $\sqrt2$ is irrational, combining whole steps along the axes with whole steps along the diagonals gives values $a+b/\sqrt2$ with integers $a,b$, and these fill the number line densely instead of sitting on a grid. For example $5-7/\sqrt2\approx0.050$, far smaller than the grid step of 1. With $a,b$ up to about $Q$, the values in a window of width about $Q$ are about $1/Q$ apart.
+
+\paragraph{In symbols.} Let $\omega=e^{i\pi/4}$. The reachable values are
+\[
+z=\frac{1}{2Q}\sum_{j=0}^{3}n_j\,\omega^{j},\qquad n_j\in\mathbb Z,\ |n_j|\le Q/2.
+\]
+Real and imaginary parts are $\sigma_{\rm Re}=n_0+(n_1-n_3)/\sqrt2$ and $\sigma_{\rm Im}=n_2+(n_1+n_3)/\sqrt2$ (with $z=\sigma/2Q$). Four independent integers, each up to about $Q$, give about $Q^4$ points in a region of area about $Q^2$, so the spacing is about $1/Q$ in $\sigma$, that is about $1/Q^2$ in $z$. Two independent integers give about $Q^2$ points and spacing $1/Q$. Hence the error goes from $2^{-m}$ to about $4^{-m}$:
+
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+ & Independent integers & Reachable points & Error\\
+\hline
+Paper & 2 (coupled by parity) & about half the grid & $2\sqrt2\,/\,2^m$\\
+One comparator & 2 & the whole grid & $2\,/\,2^m$\\
+Four-type & 4 & dense in the plane & about $9\,/\,4^m$ (numerical)\\
+\hline
+\end{tabular}
+\end{center}
+
+\section{The four lines and the eight directions}
+
+\paragraph{In words.} Two branch qubits $b_0,b_1$ label four lines $j=b_0+2b_1$. Line $j$ carries the gate $U_j$ and, with the comparator's sign flip, its negative: the left piece (where $x<M_j$) gets $-U_j$ and the right piece $+U_j$. So each line is a pair of opposite points on the circle of eighth roots of unity (Figure~\ref{fig:circle}), and the four lines together use all eight points. The old circuit used only the horizontal and vertical chords (lines 0 and 2). Each line has one cut, so there are four cuts $M_0,\dots,M_3$ in total (Figure~\ref{fig:bars}).
+
+\paragraph{In symbols.} The gates are $U_j=R_z(j\pi/2)=\mathrm{diag}(\omega^{-j},\omega^{j})$, so $U_0=I$, $U_2=-iZ$, and $U_1,U_3$ are new. With $n_j=Q/2-M_j$, line $j$ contributes coefficient $(Q-2M_j)/Q=2n_j/Q$ with weight $\tfrac14$, and the block is
+\[
+\frac14\sum_j\frac{2n_j}{Q}\,U_j=\frac{1}{2Q}\sum_jn_jU_j=\mathrm{diag}(\bar z,z),\qquad z=\frac{1}{2Q}\sum_jn_j\omega^j .
+\]
+A point $z$ on the circle stands for the data gate $\mathrm{diag}(\bar z,z)$. In particular the point $+i$ is the gate $-iZ=\mathrm{diag}(-i,i)$, and the point $-i$ is $+iZ$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  piece/.style={draw,minimum height=0.8cm,anchor=south west,font=\small,inner sep=0pt},
+  cut/.style={font=\footnotesize}]
+\node[anchor=west,font=\small\bfseries] at (-0.2,1.6) {One comparator: $\beta$ picks the line};
+\node[piece,fill=cyan!25,minimum width=4cm] at (0,0.5) {$-I$};
+\node[piece,fill=orange!30,minimum width=6cm] at (4,0.5) {$+I$};
+\draw[->] (4,0.0) -- (4,0.45); \node[cut,anchor=west] at (4.1,0.22) {$A$};
+\node[left,font=\small] at (-0.2,0.9) {$\beta=0$};
+\node[piece,fill=red!25,minimum width=6.5cm] at (0,-1.6) {$+iZ$};
+\node[piece,fill=violet!30,minimum width=3.5cm] at (6.5,-1.6) {$-iZ$};
+\draw[->] (6.5,-2.1) -- (6.5,-1.65); \node[cut,anchor=west] at (6.6,-1.88) {$B$};
+\node[left,font=\small] at (-0.2,-1.2) {$\beta=1$};
+\node[anchor=west,font=\small\bfseries] at (-0.2,-3.1) {Four-type: $b_1b_0$ picks the line};
+\node[piece,fill=cyan!25,minimum width=3cm] at (0,-4.5) {$-U_0$};
+\node[piece,fill=orange!30,minimum width=7cm] at (3,-4.5) {$+U_0$};
+\draw[->] (3,-5.0) -- (3,-4.55); \node[cut,anchor=west] at (3.1,-4.78) {$M_0$};
+\node[left,font=\small] at (-0.2,-4.1) {$00$};
+\node[piece,fill=green!25,minimum width=6.5cm] at (0,-6.2) {$-U_1$};
+\node[piece,fill=lime!30,minimum width=3.5cm] at (6.5,-6.2) {$+U_1$};
+\draw[->] (6.5,-6.7) -- (6.5,-6.25); \node[cut,anchor=west] at (6.6,-6.48) {$M_1$};
+\node[left,font=\small] at (-0.2,-5.8) {$01$};
+\node[piece,fill=red!25,minimum width=4.5cm] at (0,-7.9) {$-U_2$};
+\node[piece,fill=violet!30,minimum width=5.5cm] at (4.5,-7.9) {$+U_2$};
+\draw[->] (4.5,-8.4) -- (4.5,-7.95); \node[cut,anchor=west] at (4.6,-8.18) {$M_2$};
+\node[left,font=\small] at (-0.2,-7.5) {$10$};
+\node[piece,fill=yellow!30,minimum width=7.5cm] at (0,-9.6) {$-U_3$};
+\node[piece,fill=pink!50,minimum width=2.5cm] at (7.5,-9.6) {$+U_3$};
+\draw[->] (7.5,-10.1) -- (7.5,-9.65); \node[cut,anchor=west] at (7.6,-9.88) {$M_3$};
+\node[left,font=\small] at (-0.2,-9.2) {$11$};
+\end{tikzpicture}
+\caption{Top: the one-comparator circuit, two lines with one cut each. Bottom: the four-type circuit, four lines with one cut each, drawn for 10 addresses. The left piece of every line (where $x<\text{cut}$) carries the minus sign from the comparator's flag. $U_0=I$, $U_2=-iZ$, and $U_1=R_z(\pi/2)$, $U_3=R_z(3\pi/2)$ are the new diagonal directions. In both cases it is a single comparator tree; the leaves read the branch qubits.}
+\label{fig:bars}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,lab/.style={font=\small,align=center}]
+\draw[thick] (0,0) circle (2.3);
+\draw[orange!80!black,very thick] (2.3,0) -- (-2.3,0);
+\draw[green!50!black,very thick] ({2.3*cos(45)},{2.3*sin(45)}) -- ({-2.3*cos(45)},{-2.3*sin(45)});
+\draw[red!70!black,very thick] (0,2.3) -- (0,-2.3);
+\draw[violet!80!black,very thick] ({2.3*cos(135)},{2.3*sin(135)}) -- ({-2.3*cos(135)},{-2.3*sin(135)});
+\foreach \k in {0,...,7} \fill ({2.3*cos(45*\k)},{2.3*sin(45*\k)}) circle (2.5pt);
+\node[lab,anchor=west] at (2.5,0) {$\omega^0=1$\\ $+I$};
+\node[lab,anchor=south west] at (1.75,1.75) {$\omega^1$\\ $+R_z(\pi/2)$};
+\node[lab,anchor=south] at (0,2.5) {$\omega^2=i$\\ $-iZ$};
+\node[lab,anchor=south east] at (-1.75,1.75) {$\omega^3$\\ $+R_z(3\pi/2)$};
+\node[lab,anchor=east] at (-2.5,0) {$\omega^4=-1$\\ $-I$};
+\node[lab,anchor=north east] at (-1.75,-1.75) {$\omega^5=(\omega^3)^\dagger$\\ $-R_z(\pi/2)$};
+\node[lab,anchor=north] at (0,-2.5) {$\omega^6=-i$\\ $+iZ$};
+\node[lab,anchor=north west] at (1.75,-1.75) {$\omega^7=\omega^\dagger$\\ $-R_z(3\pi/2)$};
+\node[anchor=west,font=\small] at (5.6,1.5) {\textcolor{orange!80!black}{\rule[0.5ex]{0.6cm}{1.5pt}} line $j=0$ ($b_1b_0=00$): $\pm U_0$};
+\node[anchor=west,font=\small] at (5.6,0.7) {\textcolor{green!50!black}{\rule[0.5ex]{0.6cm}{1.5pt}} line $j=1$ ($b_1b_0=01$): $\pm U_1$};
+\node[anchor=west,font=\small] at (5.6,-0.1) {\textcolor{red!70!black}{\rule[0.5ex]{0.6cm}{1.5pt}} line $j=2$ ($b_1b_0=10$): $\pm U_2$};
+\node[anchor=west,font=\small] at (5.6,-0.9) {\textcolor{violet!80!black}{\rule[0.5ex]{0.6cm}{1.5pt}} line $j=3$ ($b_1b_0=11$): $\pm U_3$};
+\end{tikzpicture}
+\caption{The eight directions. Each coloured chord is one line, whose ends are $+U_j$ and $-U_j$ (opposite points, since the sign flip sends a point to its antipode). The label at $z$ gives $\omega^k$ and the data gate $\mathrm{diag}(\bar z,z)$. The paper's circuit and the one-comparator circuit use only the horizontal and vertical chords.}
+\label{fig:circle}
+\end{figure}
+
+\section{The gates: what implements $U_j$}
+
+\paragraph{In words.} The new phases are eighth roots of unity, which a $T$ gate provides, but the $T$ goes on the \emph{branch} qubit, not on the data qubit. The reason is that $R_z(\pi/2)=e^{-i\pi/4}S$: the data qubit only needs the Clifford gate $S$ (and $Z$), and the overall phase $e^{-i\pi/4}$ is a phase on the branch, which a $T^\dagger$ on a branch qubit supplies. A $T$ applied to the data qubit would instead give $\mathrm{diag}(1,e^{i\pi/4})=e^{i\pi/8}R_z(\pi/4)$, which brings in a sixteenth root of unity and takes us out of the exact Clifford$+T$ numbers. This is also why we stop at four types.
+
+\paragraph{In symbols.} With $j=b_0+2b_1$, controlled-$U_j$ is
+\[
+T^\dagger_{b_0}\;S^\dagger_{b_1}\;CS(b_0,s)\;CZ(b_1,s)
+\]
+(Figure~\ref{fig:select}). Check: the phase is $\omega^{-b_0}(-i)^{b_1}\,i^{\,b_0 s}(-1)^{b_1 s}$, which equals $\omega^{-j}$ for $s=0$ and $\omega^{j}$ for $s=1$. The combination $T^\dagger_{b_0}\,CS(b_0,s)$ costs only 2 $T$ gates (Figure~\ref{fig:select}, right), so the added non-Clifford content is about 6 $T$ gates over the whole amplified circuit (three uses of $W$). We verified both identities numerically.
+
+\begin{figure}[htbp]
+\centering
+\begin{quantikz}
+\lstick{$b_0$} & \gate{T^\dagger} & \qw & \ctrl{2} & \qw\\
+\lstick{$b_1$} & \gate{S^\dagger} & \ctrl{1} & \qw & \qw\\
+\lstick{$s$} & \qw & \control{} & \gate{S} & \qw
+\end{quantikz}
+\qquad\qquad
+\begin{quantikz}
+\lstick{$b_0$} & \gate{T^\dagger} & \ctrl{1} & \qw\\
+\lstick{$s$} & \qw & \gate{S} & \qw
+\end{quantikz}
+\;$=$\;
+\begin{quantikz}
+\lstick{$b_0$} & \ctrl{1} & \qw & \ctrl{1} & \qw & \qw\\
+\lstick{$s$} & \targ{} & \gate{T^\dagger} & \targ{} & \gate{T} & \qw
+\end{quantikz}
+\caption{Left: the controlled-$U_j$ gates of the four-type SELECT. Right: $T^\dagger_{b_0}$ followed by $CS(b_0,s)$ equals CNOT, $T^\dagger$, CNOT, $T$, which uses 2 $T$ gates.}
+\label{fig:select}
+\end{figure}
+
+\section{What does not change}
+
+\begin{itemize}
+    \item \textbf{The amplification step.} The block is still $\mathrm{diag}(\bar z,z)$ with $|z|\approx\tfrac12$, so the same OAA step ($3\alpha-4\alpha^3$) and the same exact error formula $E^2=2-2\alpha(|z|)\cos(\arg z-t)$ apply word for word (E502). Only the set of reachable $z$ changes.
+    \item \textbf{The merges above the leaves.} They only read the summary bits $(E,L)$.
+    \item \textbf{The comparator's flag, its sign flip, and the uncompute.}
+\end{itemize}
+Small knock-on changes: the Hadamard layer and the reflection $R$ now act on $m+2$ qubits (the branch qubits included), and there is one more branch qubit than in the one-comparator circuit.
+
+\section{The leaves}
+
+\subsection{In words}
+
+A leaf looks at one bit of the address and answers two questions: is it the same as the threshold's bit at this position, and is it smaller? To answer, it needs that threshold bit. In the old circuits the threshold was fixed, so the leaf just knew it. In the one-comparator circuit there were two thresholds ($A$ and $B$), and the one branch qubit said which applied. Now there are four, so each leaf holds four ``cards'' (one bit from each of the four thresholds), and the two branch qubits say which card applies right now. The new job is a tiny lookup: given the line, produce the right card's bit.
+
+We build the lookup on a scratch qubit that starts empty, by adding corrections:
+\begin{enumerate}
+    \item Start from line 0's card.
+    \item If the first branch qubit is on, flip the scratch if line 1's card differs from line 0's. (This also touches line 3.)
+    \item If the second branch qubit is on, flip if line 2's card differs from line 0's. (This also touches line 3.)
+    \item Line 3 has been touched twice by accident. If it is still wrong, add one last flip that fires only when both branch qubits are on.
+\end{enumerate}
+The ``both on'' signal is made once for the whole circuit (one shared AND) and handed out as copies. Each leaf then needs only simple flips.
+
+\emph{Example.} Say the four cards at this position are $0,1,0,0$. Line 0 is right already. Flip when the first branch qubit is on, which fixes line 1 but also sets line 3 to 1. Line 3 should be 0, so add a flip that fires when both are on. That is two flips.
+
+Once the scratch holds the right bit, the leaf does what every leaf does (compare the address bit to that bit, and record ``same'' and ``smaller''), and then it erases the scratch by undoing the flips, so the scratch is empty again and can be reused.
+
+\subsection{In symbols}
+
+Write $t_0,t_1,t_2,t_3$ for bit $k$ of $M_0,\dots,M_3$. The threshold bit as a function of the line is
+\[
+M=c\;\oplus\;a_0\,b_0\;\oplus\;a_1\,b_1\;\oplus\;a_g\,g,\qquad g=b_1\wedge b_0,
+\]
+where the coefficients are exactly the ``same or different'' tests from the recipe above:
+\[
+c=t_0,\quad a_0=t_0\oplus t_1,\quad a_1=t_0\oplus t_2,\quad a_g=t_0\oplus t_1\oplus t_2\oplus t_3 .
+\]
+(For the example $(0,1,0,0)$: $c=0$, $a_0=1$, $a_1=0$, $a_g=1$, so $M=b_0\oplus g=b_0\wedge\neg b_1$.) The leaf is then (Figure~\ref{fig:leaf}):
+\begin{enumerate}
+    \item Build $M$ on the scratch qubit $mk$ with one CNOT per nonzero coefficient (plus an $X$ if $c=1$).
+    \item $L_k=M\wedge\neg x_k$: an $X$ on $x_k$, one Toffoli (a Gidney AND onto the fresh qubit $L_k$), and an $X$ on $x_k$.
+    \item $E_k=x_k\oplus M\oplus1$: a CNOT from $mk$ onto $x_k$ and an $X$. This puts the equality bit in place on the address wire; it is undone when the whole tree is uncomputed, because $M$ can be rebuilt from the branch qubits.
+    \item Erase $mk$ by repeating step 1 in reverse.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{quantikz}
+\lstick{$b_0$} & \ctrl{3} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \ctrl{3} & \qw\\
+\lstick{$b_1$} & \qw & \ctrl{2} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \ctrl{2} & \qw & \qw\\
+\lstick{$g$} & \qw & \qw & \ctrl{1} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \ctrl{1} & \qw & \qw & \qw\\
+\lstick{$\ket{0}$ ($mk$)} & \targ{} & \targ{} & \targ{} & \gate{X^{c}} & \qw & \ctrl{2} & \qw & \ctrl{1} & \qw & \qw & \gate{X^{c}} & \targ{} & \targ{} & \targ{} & \rstick{$\ket{0}$}\\
+\lstick{$x_k$} & \qw & \qw & \qw & \qw & \gate{X} & \ctrl{1} & \gate{X} & \targ{} & \gate{X} & \qw & \qw & \qw & \qw & \qw & \rstick{$E_k=x_k\oplus M\oplus1$}\\
+\lstick{$\ket{0}$ ($L_k$)} & \qw & \qw & \qw & \qw & \qw & \targ{} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \rstick{$L_k=M\wedge\neg x_k$}
+\end{quantikz}}
+\caption{One four-type leaf with all three coefficients nonzero (a term is left out if its coefficient is 0, and $X^{c}$ is an $X$ only if $c=1$). Left: the threshold bit $M$ is built on the scratch qubit. Middle: $L_k$ is a Toffoli on $mk$ and $\neg x_k$, and $x_k$ is then turned in place into $E_k$. Right: $mk$ is erased. The qubits $b_0,b_1,g$ here are the leaf's private copies.}
+\label{fig:leaf}
+\end{figure}
+
+\subsection{Why a scratch qubit, and how this relates to the one-comparator leaf}
+
+The leaf's AND takes exactly two controls: the threshold bit and $\neg x_k$. So the threshold bit must sit on one wire. Of the 16 patterns of $(t_0,\dots,t_3)$:
+\begin{center}
+\begin{tabular}{lcl}
+\hline
+Pattern & Count & $M$ is\dots\\
+\hline
+all four cards agree & 2 & a constant\\
+exactly one term & 6 & a single wire (or its negation)\\
+two or three terms & 8 & an XOR of wires, which exists on no qubit\\
+\hline
+\end{tabular}
+\end{center}
+For the last eight there is no wire holding $M$ (for instance the parity $b_0\oplus b_1$), and the scratch qubit gathers it into one. For the six single-wire patterns one could control directly from the (copied) branch wire with no scratch, exactly as the one-comparator leaf does. From reading the code, our compiler uses the scratch uniformly for every non-constant pattern, which is simpler but slightly wasteful in those six cases.
+
+The same recipe covers all three versions; only the number of cards and branch qubits changes:
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+ & Cards per leaf & Branch qubits & Trees\\
+\hline
+Paper & 1 (a constant) & 0 & 3 (one per cut)\\
+One comparator & 2 & 1 & 1\\
+Four-type & 4 & 2 & 1\\
+\hline
+\end{tabular}
+\end{center}
+In the one-comparator leaf the recipe has one correction flag, $A_k\neq B_k$. In four-type it has three flags plus the base, and the last flag is the cross-term $a_g$ that fixes line 3 against the first three corrections. The AND count per non-constant leaf is the same in both (one AND for $L_k$); the extra four-type cost is the CNOTs, the scratch, the shared AND $g$, and the fan-out of three qubits instead of one.
+
+\subsection{Fan-out of the branch qubits}
+
+Many leaves read $b_0$, $b_1$ and $g$ in the same layer, so each leaf gets private copies, made by a doubling tree of CNOTs ($k$ copies take $\lceil\log_2(k+1)\rceil$ rounds). The number of copies is a free choice that trades qubits against depth. For the $m=19$ four-type circuit in our compiler:
+\begin{center}
+\begin{tabular}{rcc}
+\hline
+Copies of each & Qubits & Depth\\
+\hline
+1 & 95 & 1{,}577\\
+4 & 104 & 629\\
+8 & 116 & 494\\
+19 (one per leaf) & 149 & 431\\
+\hline
+\end{tabular}
+\end{center}
+The headline numbers below use the last row.
+
+\section{Choosing the weights}
+
+\paragraph{In words.} In the one-comparator circuit, the cut for each line is a simple rounding: pick $A$ and $B$ near $\frac{Q}{2}(1-\cos(\theta/2))$ and $\frac{Q}{2}(1-\sin(\theta/2))$. In four-type there are four integers for two real equations, so there are many solutions, and we want the best one. Finding it is a small closest-point search over the four integers, done classically before the circuit is built. It is not a closed-form rounding, but it only affects the thresholds, not the circuit's layout.
+
+\paragraph{In symbols and what is checked.} We choose $n_0,\dots,n_3$ (with $M_j=Q/2-n_j$) to minimize the exact error
+\[
+E^2=2-2\alpha(|z|)\cos(\arg z-t),\qquad \alpha(r)=3r-4r^3,\quad t=\theta/2 .
+\]
+The resulting error behaves like $C/4^m$:
+\begin{itemize}
+    \item Exact search over all weight vectors gives $\sup_\theta E\cdot4^m$ between 2.4 and 8.9 for $m=3,\dots,17$, with no growth (a $2^{-m}$ law would grow like $2^m$), 8.66 at $m=18$, and at least 8.68 at $m=19$ (E251, E253).
+    \item A rigorous upper bound of about 16.4 at $m=19$ (and at most 19.7 for all the sizes we checked) follows from the three-gap theorem. This holds for those sizes. We do not have a proof for every $m$.
+\end{itemize}
+Together these give $m=19$ at $10^{-10}$: $m=18$ fails at the worst angle ($8.66/4^{18}=1.26\times10^{-10}$), and $m=19$ is guaranteed ($16.4/4^{19}\approx6\times10^{-11}$). Address qubits needed:
+\begin{center}
+\begin{tabular}{lccccc}
+\hline
+$\varepsilon$ & $10^{-3}$ & $10^{-6}$ & $10^{-10}$ & $10^{-15}$ & $10^{-30}$\\
+\hline
+One comparator & 12 & 21 & 35 & 51 & 101\\
+Four-type & 8 & 13 & 19 & 28 & 52\\
+\hline
+\end{tabular}
+\end{center}
+
+\section{What it costs and what it buys}
+
+At $\varepsilon=10^{-10}$ (worst-case thresholds, depth including the wait for measurements):
+\begin{center}
+\begin{tabular}{lrrrrr}
+\hline
+ & $m$ & Qubits & $T$ gates & $T$-depth & Depth\\
+\hline
+One comparator & 35 & 231 & 1{,}444 & 38 & 457\\
+Four-type & 19 & 149 & 806 & 36 & 431\\
+\hline
+\end{tabular}
+\end{center}
+That is 1.8 times fewer $T$ gates and 1.55 times fewer qubits, with the depth only 6 percent lower. The depth barely moves because it grows with $\log m$, and going from 35 to 19 address qubits removes only about one layer.
+
+At the \emph{same} $m=19$, the one-comparator circuit is cheaper (752 $T$ gates, 121 qubits, depth 392, against 806, 149 and 431 for four-type). So four-type is not cheaper per address qubit; its gain comes entirely from needing about half as many address qubits for the same $\varepsilon$.
+
+\section{How far could we push it?}
+
+A third branch qubit would give eight lines and the sixteenth roots of unity. Each extra branch qubit doubles the number of lines, so the number of leaf patterns goes from 4 to 16 to 256 ($2^{2^k}$ for $k$ branch qubits), and the formula for the threshold bit gets up to $2^k$ terms. The counting argument above extends: rank $r$ would give error about $2^{-mr/2}$. But sixteenth roots are not exact Clifford$+T$ numbers, so they cannot be built exactly, and this is why we stop at eighth roots. Even if they could, the benefit would fall on qubits and $T$ gates, not depth, since depth depends on $\log m$: at $10^{-10}$, $m$ would drop from 19 to roughly 9 or 10, about one layer. The statements about finer roots are extrapolation; we have not built or tested them.
+
+\section{Confusions we worked through}
+
+\begin{itemize}
+    \item \textbf{Where the $T$ goes.} On the branch qubit, not the data qubit (the data qubit sees $S^{\,j}$).
+    \item \textbf{What a line's two pieces are.} $+U_j$ and $-U_j$, opposite points on the circle, not $T$ and $T^\dagger$.
+    \item \textbf{Which gate is at $+i$.} The point $+i$ is $-iZ$, because the block is $\mathrm{diag}(\bar z,z)$.
+    \item \textbf{The $\tfrac12/\tfrac12$ split.} It is forced because the branch qubit is $\theta$-independent. Targets on both axes need each pair to have weight at least $\tfrac12$. In the paper's single line the split adapts to $\theta$ and the symmetric choice is only a convenience.
+    \item \textbf{Two select qubits, same gates.} Four lines carrying only $\pm I,\pm iZ$ give twice as many addresses per pair (one extra bit), not a new exponent. The exponent needs new directions.
+    \item \textbf{Why not one comparator for the paper's single line.} One pass of the tree gives one threshold bit, and the selector can only label lines, because it cannot know which sector an address falls in.
+    \item \textbf{The equality bit lives on $x_k$.} In this builder $E_k$ is computed in place on the address wire to save a qubit, and undone when the tree is uncomputed. (The one-comparator figures in the report put it on a fresh qubit; both are correct.)
+\end{itemize}
+
+\section{What has been checked}
+
+\begin{itemize}
+    \item The four-type circuit built at gate level matches a dense simulation for $m\le5$, and the sparse simulator with all workspace matches the closed form up to $m=10$ with zero workspace leakage (E250, E502).
+    \item The leaf was checked classically for all 16 threshold-bit patterns and all inputs, and the algebra of $U_j$ and of $T^\dagger\,CS$ was verified numerically.
+    \item The $m=19$ numbers (806 $T$, 149 qubits, depth 431) come from the same generator and are \emph{counted}, not simulated. Reproduce with \texttt{cd track\_a/redteam3 \&\& ../../.venv/bin/python res3\_phase.py 19}.
+    \item The $4^{-m}$ law is exact to $m=17$ (and measured at 18 and 19), with a rigorous bound for the listed sizes, but not proved for all $m$.
+    \item We found no earlier use of this encoding in our search, but it covered only arXiv and OpenAlex. The underlying fact, that sums of eighth roots of unity are dense, is the one gridsynth uses.
+\end{itemize}
+
+\end{document}

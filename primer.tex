@@ -1,0 +1,543 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{quantikz2}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\ket}[1]{\left|#1\right\rangle}
+\setlength{\emergencystretch}{3em}
+
+\title{The Four-Type Lookup:\\ From a Truth Table to a Circuit}
+\author{Study note for the project group}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent
+This note explains the small lookup circuit inside a four-type leaf.
+The goal is to show why a four-entry truth table turns into a few CNOTs
+and one scratch qubit, and why the scratch is uncomputed afterwards.
+The one-comparator leaf is used as the starting point, because it is
+already the same construction with one fewer variable.
+
+\section{Setup and notation}
+
+In the four-type circuit, two branch qubits label a line
+\[
+    j=b_0+2b_1\in\{0,1,2,3\}.
+\]
+Line $j$ has its own threshold $M_j$.  A leaf at address-bit position $k$
+sees one bit from each threshold,
+\[
+    t_0,t_1,t_2,t_3=(M_0)_k,(M_1)_k,(M_2)_k,(M_3)_k,
+\]
+and must produce
+\[
+    M=t_j.
+\]
+The four bits $t_0,\dots,t_3$ are classical data known when the circuit is
+built.  The branch qubits are quantum and may be in superposition.
+So the lookup is not a memory read: it is a two-input, one-output Boolean
+function whose truth table is $(t_0,t_1,t_2,t_3)$.
+
+Throughout, $\oplus$ means XOR and $\wedge$ means AND.  We write
+\[
+    g=b_0\wedge b_1
+\]
+for the shared ``both branch qubits are on'' signal.
+
+\section{The one-comparator leaf is already an ANF}
+
+With one branch qubit $\beta$, the leaf has two cards $t_0,t_1$.
+The lookup is a one-variable Boolean function $M(\beta)$.  Its algebraic
+normal form (ANF) is
+\[
+    M=c\oplus a\beta,
+    \qquad
+    c=t_0,
+    \qquad
+    a=t_0\oplus t_1.
+\]
+The four possible leaves are exactly the four rows of
+Table~\ref{tab:one}.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{cccccl}
+\toprule
+$(t_0,t_1)$ & $c$ & $a=t_0\oplus t_1$ & $M$ & circuit \\
+\midrule
+00 & 0 & 0 & $0$ & nothing \\
+01 & 0 & 1 & $\beta$ & CNOT $\beta\to mk$ \\
+10 & 1 & 1 & $1\oplus\beta$ & $X(mk)$, then CNOT $\beta\to mk$ \\
+11 & 1 & 0 & $1$ & $X(mk)$ \\
+\bottomrule
+\end{tabular}
+\caption{The one-comparator lookup in ANF form.  The four ``leaf
+circuits'' are the four values of $(c,a)$.}
+\label{tab:one}
+\end{table}
+
+The ``same or different'' test is literally the coefficient
+\[
+    a=t_0\oplus t_1.
+\]
+If $a=0$, the two cards agree and $M$ is constant.  If $a=1$, they differ
+and $M$ is $\beta$ or $\neg\beta$ depending on $c$.  No scratch qubit is
+needed because $\beta$ is already a wire.
+
+This is the pattern that generalizes.  With two branch qubits there is one
+more variable, so there is one more coefficient: the mixed term
+$b_0\wedge b_1$.
+
+\section{Two branch qubits: the naive multiplexer}
+
+Now there are four cards, one per line.  The obvious lookup is a $4{:}1$
+multiplexer:
+\[
+\begin{aligned}
+M={}&t_0(1\oplus b_0)(1\oplus b_1)
+   \oplus t_1 b_0(1\oplus b_1)\\
+  &{}\oplus t_2(1\oplus b_0)b_1
+   \oplus t_3 b_0b_1 .
+\end{aligned}
+\]
+We use $\oplus$ rather than OR because the four minterms are disjoint: for
+any $(b_0,b_1)$ at most one of them is $1$.  For disjoint terms, OR and XOR
+agree.
+
+Implemented directly, this is the naive leaf.  For each line, flip the
+branch bits so that line looks like ``11,'' apply a \emph{three-control}
+gate controlled on $b_0,b_1$ and the address bit, then undo the flips.
+That uses four copies of the leaf logic and several expensive
+multi-controlled gates.
+
+\section{Expanding the multiplexer into the ANF}
+
+Expand the minterms over GF(2):
+\[
+\begin{aligned}
+(1\oplus b_0)(1\oplus b_1)&=1\oplus b_0\oplus b_1\oplus b_0b_1,\\
+b_0(1\oplus b_1)&=b_0\oplus b_0b_1,\\
+(1\oplus b_0)b_1&=b_1\oplus b_0b_1,\\
+b_0b_1&=b_0b_1.
+\end{aligned}
+\]
+Substituting and collecting the coefficients of $1,b_0,b_1,b_0b_1$ gives
+\begin{equation}
+\boxed{
+    M=c\oplus a_0b_0\oplus a_1b_1\oplus a_g\,(b_0b_1)
+}
+\label{eq:anf}
+\end{equation}
+with
+\begin{equation}
+    c=t_0,\qquad
+    a_0=t_0\oplus t_1,\qquad
+    a_1=t_0\oplus t_2,\qquad
+    a_g=t_0\oplus t_1\oplus t_2\oplus t_3 .
+\label{eq:coeffs}
+\end{equation}
+This is the same truth table, rewritten in the XOR-of-ANDs basis.  That
+rewrite is the whole trick:
+\begin{itemize}
+    \item the minterms needed three-control gates;
+    \item the linear terms of the ANF are just CNOTs;
+    \item the only product term is $b_0b_1$, and that AND is shared by
+          every leaf in the whole circuit.
+\end{itemize}
+The XORs are therefore not arbitrary.  They are the coefficients of the
+expanded truth table, and the scratch qubit is where the sum is
+accumulated.
+
+\paragraph{What the coefficients mean.}
+They are finite differences of the truth table:
+\begin{itemize}
+    \item $c=t_0$ is the value at line $0$.
+    \item $a_0=t_0\oplus t_1$ asks whether the card changes when $b_0$
+          flips, with $b_1=0$.
+    \item $a_1=t_0\oplus t_2$ asks whether the card changes when $b_1$
+          flips, with $b_0=0$.
+    \item $a_g=t_0\oplus t_1\oplus t_2\oplus t_3$ is the \emph{mixed}
+          difference.  After the two single flips, line $3$ is predicted
+          to be $t_0\oplus a_0\oplus a_1=t_0\oplus t_1\oplus t_2$.  The
+          residual is
+          \[
+              a_g=t_3\oplus(t_0\oplus t_1\oplus t_2).
+          \]
+          It is nonzero exactly when the effect of flipping $b_0$ depends
+          on $b_1$: an interaction term.
+\end{itemize}
+For one branch qubit there was no mixed derivative, which is why there
+were only four simple cases.  For two branch qubits there are sixteen
+cases, but they are all generated by the same four-coefficient template.
+
+\section{All sixteen patterns}
+
+Table~\ref{tab:sixteen} lists every possible four-card pattern, with
+$g=b_0b_1$.  The last column simplifies the ANF for reading; the circuit
+always emits the terms directly.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{cccccc}
+\toprule
+$t_0t_1t_2t_3$ & $c$ & $a_0$ & $a_1$ & $a_g$ & $M$ \\
+\midrule
+0000 & 0 & 0 & 0 & 0 & $0$ \\
+0001 & 0 & 0 & 0 & 1 & $g$ \\
+0010 & 0 & 0 & 1 & 1 & $b_1\oplus g=b_1\neg b_0$ \\
+0011 & 0 & 0 & 1 & 0 & $b_1$ \\
+0100 & 0 & 1 & 0 & 1 & $b_0\oplus g=b_0\neg b_1$ \\
+0101 & 0 & 1 & 0 & 0 & $b_0$ \\
+0110 & 0 & 1 & 1 & 0 & $b_0\oplus b_1$ \\
+0111 & 0 & 1 & 1 & 1 & $b_0\oplus b_1\oplus g=b_0\vee b_1$ \\
+1000 & 1 & 1 & 1 & 1 & $1\oplus b_0\oplus b_1\oplus g=\neg(b_0\vee b_1)$ \\
+1001 & 1 & 1 & 1 & 0 & $1\oplus b_0\oplus b_1$ \\
+1010 & 1 & 1 & 0 & 0 & $1\oplus b_0=\neg b_0$ \\
+1011 & 1 & 1 & 0 & 1 & $1\oplus b_0\oplus g$ \\
+1100 & 1 & 0 & 1 & 0 & $1\oplus b_1=\neg b_1$ \\
+1101 & 1 & 0 & 1 & 1 & $1\oplus b_1\oplus g$ \\
+1110 & 1 & 0 & 0 & 1 & $1\oplus g$ \\
+1111 & 1 & 0 & 0 & 0 & $1$ \\
+\bottomrule
+\end{tabular}
+\caption{All sixteen four-card patterns.  Two are constant, six reduce
+to a single wire or its negation, and eight are genuine XORs that need
+the scratch qubit.}
+\label{tab:sixteen}
+\end{table}
+
+The table shows the three regimes:
+\begin{itemize}
+    \item \textbf{Constant} (2 patterns): no lookup, no scratch.
+    \item \textbf{Single wire} (6 patterns): $M$ is one branch wire or
+          its negation.  These are the direct analogues of the
+          one-comparator leaves.
+    \item \textbf{XOR} (8 patterns): $M$ is a genuine parity or parity
+          with $g$, and no wire holds it.  The scratch is essential.
+\end{itemize}
+
+\section{The lookup circuit}
+
+The circuit has three parts: build $M$ on the scratch, use $M$ in the
+comparison, and erase the scratch.
+
+\subsection{Build \texorpdfstring{$M$}{M} on the scratch}
+
+The key identity is that a CNOT adds its control to its target modulo $2$:
+\[
+    \mathrm{CNOT}(q,\mathrm{mk}):\quad
+    \mathrm{mk}\leftarrow \mathrm{mk}\oplus q .
+\]
+So the ANF is implemented by accumulating its terms on a scratch qubit
+$mk$ that starts at $\ket{0}$:
+\begin{enumerate}
+    \item if $c=1$, apply $X$ to $mk$;
+    \item if $a_0=1$, apply CNOT from $b_0$ to $mk$;
+    \item if $a_1=1$, apply CNOT from $b_1$ to $mk$;
+    \item if $a_g=1$, apply CNOT from $g$ to $mk$, where
+          $g=b_0\wedge b_1$ is computed once for the whole comparator.
+\end{enumerate}
+All of these gates target $mk$ and all are bit flips, so they commute.
+The final value is
+\[
+    mk=c\oplus a_0b_0\oplus a_1b_1\oplus a_g g=t_j=M.
+\]
+That is the entire lookup: at most three CNOTs plus maybe one $X$.
+The expensive part is the shared $g$ AND, not the leaf lookup.
+
+Because the branch qubits may be in superposition, the CNOT network is
+linear and the joint state branches into
+\[
+    \sum_j \ket{j}\ket{M_j}_{\mathrm{mk}}\cdots .
+\]
+Each line gets its own threshold bit attached to the scratch.  This is a
+quantum multiplexer, not a classical table read.
+
+\subsection{Use \texorpdfstring{$M$}{M} in the comparison}
+
+Once $mk$ holds $M$, the rest of the leaf is the ordinary comparison.
+For one address bit $x$,
+\[
+    E=[x=M]=\neg(x\oplus M)=x\oplus M\oplus 1,
+    \qquad
+    L=[x<M]=\neg x\wedge M .
+\]
+In gates:
+\begin{itemize}
+    \item \textbf{$L$:} apply $X$ to $x$, apply a Toffoli with controls
+          $mk$ and $x$ targeting a fresh $L$, then apply $X$ to $x$
+          again.  This computes $L=M\wedge\neg x$.  In the optimized
+          compiler the Toffoli is a Gidney AND with measurement-based
+          uncompute.
+    \item \textbf{$E$:} either put it on a fresh wire with
+          \[
+              \mathrm{CNOT}(x,E),\quad
+              \mathrm{CNOT}(mk,E),\quad
+              X(E),
+          \]
+          or save a qubit by computing it in place on $x$ with
+          $\mathrm{CNOT}(mk,x)$ followed by $X(x)$.
+\end{itemize}
+
+\subsection{Erase the scratch}
+
+After using $mk$, replay the build gates in reverse.  Every gate is its
+own inverse, so $mk$ returns exactly to $\ket{0}$.  This is not optional:
+if the scratch were left dirty, it would remain entangled with the branch
+qubits, and the tree uncompute would not restore the state.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{quantikz}
+\lstick{$b_0$} & \ctrl{3} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \ctrl{3} & \qw\\
+\lstick{$b_1$} & \qw & \ctrl{2} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \ctrl{2} & \qw & \qw\\
+\lstick{$g$} & \qw & \qw & \ctrl{1} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \ctrl{1} & \qw & \qw & \qw\\
+\lstick{$\ket{0}$ ($mk$)} & \targ{} & \targ{} & \targ{} & \gate{X^{c}} & \qw & \ctrl{2} & \qw & \ctrl{1} & \qw & \qw & \gate{X^{c}} & \targ{} & \targ{} & \targ{} & \rstick{$\ket{0}$}\\
+\lstick{$x$} & \qw & \qw & \qw & \qw & \gate{X} & \ctrl{1} & \gate{X} & \targ{} & \gate{X} & \qw & \qw & \qw & \qw & \qw & \rstick{$E$}\\
+\lstick{$\ket{0}$ ($L$)} & \qw & \qw & \qw & \qw & \qw & \targ{} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \rstick{$L$}
+\end{quantikz}}
+\caption{One four-type leaf with all three coefficients nonzero.  Left:
+$M$ is built on the scratch qubit $mk$.  Middle: $L=M\wedge\neg x$ is a
+Toffoli on $mk$ and the temporarily flipped $x$, and $x$ is turned in
+place into $E=x\oplus M\oplus 1$.  Right: $mk$ is erased by repeating its
+CNOTs in reverse.  A term is omitted if its coefficient is zero, and
+$X^c$ means an $X$ only when $c=1$.  The $b_0,b_1,g$ wires shown here are
+the leaf's private copies.}
+\label{fig:leaf}
+\end{figure}
+
+\subsection{Cost compared with the naive leaf}
+
+Averaged over all sixteen card patterns, the demo counts the following
+gates per leaf (the shared $g$ AND is counted once per comparator, not
+per leaf):
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+leaf & $X$ & CNOT & Toffoli & three-control \\
+\midrule
+naive (four line circuits) & 12.0 & 0.0 & 2.0 & 6.0 \\
+ANF scratch, fresh $E$ & 3.6 & 4.9 & 0.9 & 0.0 \\
+ANF scratch, $E$ in place & 3.6 & 4.1 & 0.9 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The important entry is the last column: the ANF removes every
+three-control gate.  It replaces them with CNOTs and the one shared AND,
+which is the practical reason for using this construction in the
+compiler.
+
+\section{Worked example: \texorpdfstring{$t=(0,1,0,0)$}{t=(0,1,0,0)}}
+
+Take the example from the notes,
+\[
+    (t_0,t_1,t_2,t_3)=(0,1,0,0).
+\]
+Then
+\[
+    c=0,\qquad a_0=1,\qquad a_1=0,\qquad a_g=1,
+\]
+so
+\[
+    M=b_0\oplus g=b_0\oplus(b_0b_1)=b_0\neg b_1.
+\]
+Only line $1$ has card $1$.
+
+\subsection{Build the scratch}
+
+Start with $mk=0$.
+\begin{enumerate}
+    \item $a_0=1$: CNOT $b_0\to mk$, so $mk=b_0$.
+    \item $a_1=0$: nothing.
+    \item $a_g=1$: CNOT $g\to mk$, so $mk=b_0\oplus g$.
+    \item $c=0$: no $X$.
+\end{enumerate}
+Checking all four lines:
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{ccccc}
+\toprule
+line $(b_1b_0)$ & $b_0$ & $b_1$ & $g=b_0b_1$ & $mk=b_0\oplus g$ \\
+\midrule
+0 (00) & 0 & 0 & 0 & 0 \\
+1 (01) & 1 & 0 & 0 & 1 \\
+2 (10) & 0 & 1 & 0 & 0 \\
+3 (11) & 1 & 1 & 1 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{The scratch holds the correct card on every line.  On line $3$
+the $g$ CNOT flips the $b_0$ contribution back off; this is the
+``line 3 fix-up.''}
+\label{tab:build}
+\end{table}
+
+\subsection{Use the scratch}
+
+Take $x=0$ and use the fresh-$E$ version.  The gate sequence is
+\[
+\begin{aligned}
+&X(x),\\
+&\mathrm{Toffoli}(mk,x,L),\\
+&X(x),\\
+&\mathrm{CNOT}(x,E),\quad
+ \mathrm{CNOT}(mk,E),\quad
+ X(E).
+\end{aligned}
+\]
+For line $1$ the trace is:
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{clcccc}
+\toprule
+step & operation & $mk$ & $x$ & $L$ & $E$ \\
+\midrule
+start & & 0 & 0 & 0 & 0 \\
+1 & CNOT $b_0\to mk$ & 1 & 0 & 0 & 0 \\
+2 & CNOT $g\to mk$ ($g=0$) & 1 & 0 & 0 & 0 \\
+3 & $X(x)$ & 1 & 1 & 0 & 0 \\
+4 & Toffoli$(mk,x,L)$ & 1 & 1 & 1 & 0 \\
+5 & $X(x)$ & 1 & 0 & 1 & 0 \\
+6 & CNOT $x\to E$ & 1 & 0 & 1 & 0 \\
+7 & CNOT $mk\to E$ & 1 & 0 & 1 & 1 \\
+8 & $X(E)$ & 1 & 0 & 1 & 0 \\
+9 & CNOT $g\to mk$ (erase) & 1 & 0 & 1 & 0 \\
+10 & CNOT $b_0\to mk$ (erase) & 0 & 0 & 1 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Gate-by-gate trace on line $1$ with $x=0$.  The final state has
+$E=0$, $L=1$, and the scratch back at zero.}
+\label{tab:trace}
+\end{table}
+
+Across all four lines with $x=0$:
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{cccccc}
+\toprule
+line & $M$ & $E=[x=M]$ & $L=[x<M]$ & correct? \\
+\midrule
+0 & 0 & 1 & 0 & yes \\
+1 & 1 & 0 & 1 & yes \\
+2 & 0 & 1 & 0 & yes \\
+3 & 0 & 1 & 0 & yes \\
+\bottomrule
+\end{tabular}
+\caption{The lookup gives the right card on all four branches
+simultaneously.}
+\label{tab:example}
+\end{table}
+
+Finally, replaying the two build CNOTs in reverse returns $mk$ to $0$.
+
+\section{Two more examples}
+
+\paragraph{Parity: $t=(0,1,1,0)$.}
+Here
+\[
+    c=0,\qquad a_0=1,\qquad a_1=1,\qquad a_g=0,
+\]
+so
+\[
+    M=b_0\oplus b_1.
+\]
+No $g$ is needed.  The build is just
+\[
+    \mathrm{CNOT}(b_0\to mk),\qquad
+    \mathrm{CNOT}(b_1\to mk).
+\]
+Then $M=1$ on lines $1$ and $2$, and $M=0$ on lines $0$ and $3$.  This is
+the cleanest example of why the scratch is needed: the value
+$b_0\oplus b_1$ exists on no single wire, so a Toffoli cannot use it as a
+control until it is materialized.
+
+\paragraph{Constant: $t=(1,1,1,1)$.}
+Here
+\[
+    c=1,\qquad a_0=a_1=a_g=0,
+\]
+so $M=1$.  There is no lookup at all; the leaf is the constant-$1$
+comparison leaf.  The compiler's non-constant check skips the scratch in
+this case.
+
+\paragraph{XNOR: $t=(1,0,0,1)$.}
+Here
+\[
+    c=1,\qquad a_0=1,\qquad a_1=1,\qquad a_g=0,
+\]
+so
+\[
+    M=1\oplus b_0\oplus b_1.
+\]
+Two linear terms, no $g$.  This is the two-variable analogue of
+$M=1\oplus\beta$ in the one-comparator case.
+
+\section{Why a scratch qubit, and why uncompute it?}
+
+The rest of the leaf needs $M$ to be a \emph{wire}, because the $L$ gate
+is a two-control AND with controls $M$ and $\neg x$.  In general $M$ is
+not a wire: for example $b_0\oplus b_1$ is a parity that lives on no
+qubit.  The scratch materializes it.
+
+This is the standard reversible-computing pattern of a local temporary:
+\begin{enumerate}
+    \item allocate a clean qubit;
+    \item compute the intermediate value into it;
+    \item use it;
+    \item uncompute it, so it returns to $\ket{0}$.
+\end{enumerate}
+The scratch is not measured and not random.  It starts at zero, follows a
+deterministic CNOT computation, and ends at zero.
+
+The uncompute is required for two reasons.  First, every temporary in a
+reversible circuit must be cleaned up; otherwise it stays entangled with
+the inputs and the block encoding is wrong.  Second, the qubit is reused
+by later leaves, so it must be returned to a known state.
+
+The branch qubits themselves are not overwritten, because they are still
+needed for the rest of the circuit and for the final uncompute.  That is
+why the lookup writes to a fresh scratch instead of modifying $b_0$ or
+$b_1$.
+
+\section{The construction in one paragraph}
+
+At each address bit, the threshold is a Boolean function of the two
+branch qubits.  Instead of building a $4{:}1$ multiplexer out of
+multi-controlled gates, write that function in its algebraic normal form:
+\[
+    M=c\oplus a_0b_0\oplus a_1b_1\oplus a_g(b_0\wedge b_1).
+\]
+Each term with coefficient $1$ becomes a CNOT onto a scratch qubit, and
+the one product term uses a single shared AND $g=b_0\wedge b_1$.  The
+scratch starts at zero, accumulates $M$, is used as the threshold control
+for the comparison, and is then uncomputed by reversing the CNOTs.  The
+one-comparator leaf is the special case with one branch qubit, where the
+ANF is just $c\oplus a\beta$ and there is no product term.
+
+\appendix
+\section{Where this lives in the code}
+
+\begin{itemize}
+    \item \texttt{four\_type\_leaf\_demo.py}, \texttt{anf\_coefficients}:
+          computes $(c,a_0,a_1,a_g)$ from the four cards.
+    \item \texttt{four\_type\_leaf\_demo.py}, \texttt{better\_leaf}:
+          the build/use/erase sequence in a small simulator.
+    \item \texttt{track\_a/redteam3/res3.py}, \texttt{anf\_bit} and
+          \texttt{mark}: the same transform in the compiler.
+    \item \texttt{track\_a/proofs/build\_zeta8.py}, \texttt{anf}: the
+          version with the other bit ordering.
+    \item \texttt{four\_type\_encoding.tex}, section ``The leaves'': the
+          written derivation and the original leaf figure.
+\end{itemize}
+
+\end{document}

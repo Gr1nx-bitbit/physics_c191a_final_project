@@ -1,0 +1,703 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{3em}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{braket}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usetikzlibrary{quantikz2}
+
+\title{Final Project Writeup}
+\author{The One}
+\date{November 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+\quad Quantum algorithms are written with arbitrary single-qubit rotations like \(R_z(\theta)\) as well as entanglement processes, but the hardware we have access to only natively supports a small gate set such as \( \{H, T, \text{CNOT}\} \). Thus, we can only approximate arbitrary unitaries on quantum states to within an error \(\varepsilon\).
+
+The cost we care about is depth. Gates on different qubits can run in parallel, so just as in classical computing, what matters is the serial runtime, i.e.\ how many time steps the circuit takes. Fewer steps means less time for errors to accumulate, which leads us to ask the question: how shallow can we make the compiled circuit as \(\varepsilon\) shrinks, and is there a limit?
+
+Solovay and Kitaev showed in 1997 that any gate can be approximated using \textit{any universal gate set}, but that it could only be done with polylogarithmic depth in \(1/\varepsilon\). Kitaev, Shen, and Vyalyi (KSV) later reduced this bound to \(\log^2 \log(1/\varepsilon)\) by using the somewhat involved techniques of Fourier transforms, modular arithmetic, and phase kickbacks. More recently, Kim achieved constant depth given access to a catalyst state (Kim proved this over the Clifford\(+T\) gate set), but once the cost of preparing the catalyst is included, the end-to-end depth is again \(O(\log\log(1/\varepsilon))\).
+
+Vasconcelos gets the same depth as Kim but by using a different approach. While this new method asymptotically reaches the same bound as Kim, it still lacks concrete constants for practical settings. That is, even if we have \(\log\log(1/\varepsilon)\) depth blow-up, the constants attached might not make this practically feasible.
+
+\section{Background}
+
+\subsection{Changing the state of a qubit}
+
+\quad Ultimately, an arbitrary unitary on a single qubit is a rotation of it through Hilbert space. We can think of the states of a qubit as points on the Bloch sphere, geometrically, or algebraically through the probability amplitudes attached to each state a qubit can inhabit. In any case, the problem of changing the state of a qubit reduces to using \(R_z(\theta)\) and the Hadamard conjugation thereof. This is enough for us to reach any state to within some arbitrary error, \(\varepsilon\). Technically, we cannot reach all angles exactly since \( \theta \) is a continuous parameter and we only have access to a finite set of gates, but as long we get close enough, it's good enough for practical purposes.
+
+To judge how effectively (that is, using as few resources as possible) we can compile arbitrary unitaries, we lay out three categories:
+
+\begin{itemize}
+    \item \(T\)-count: the total number of T gates used in the circuit. \(T\)-gates are what make the Clifford set universal, but they are also the most expensive gate to implement which makes them a good benchmark for performance.
+    \item \(T\)-depth: the amount of \(T\) gates used in sequence - this is akin to runtime in classical computing.
+    \item width: the amount of extra qubits needed to perform the rotation on our single data qubit. This is akin to space-complexity in classical computing.
+\end{itemize}
+
+The question for this project is how these trade off as \(\varepsilon\) shrinks. The two methods below sit at opposite ends.
+
+\subsection{Gridsynth: one qubit, one long sequence}
+
+\quad Gridsynth is the standard way to compile \(R_z(\theta)\) into Clifford\(+T\). It uses no extra qubits with the whole computation happening on the single data qubit as a long sequence of \(H\), \(S\) and \(T\) gates.  The idea is that the unitaries a Clifford\(+T\) circuit can build exactly have a simple algebraic form, so compiling reduces to searching for the unitary closest to the target angle, which a classical computer can do quickly, and then reading off the gate sequence. This takes about \(3\log_2(1/\varepsilon)\) \(T\) gates, which is the best possible for any method without extra qubits.
+
+Because every gate acts on the same qubit, each one has to wait for the one before it, so the \(T\)-depth is as large as the \(T\)-count. Gridsynth is maximally serial , width 1 (constant space), and depth growing like \(\log(1/\varepsilon)\). A more detailed account of how gridsynth finds its grid point is in Appendix~\ref{app:gridsynth}.
+
+\subsection{Why gridsynth is the reference point}
+
+\quad Gridsynth is optimal among methods with no extra qubits, so any method that beats it on depth must pay for that saving with some new resource. Its costs are also known exactly and it is widely used in compilers, whereas the depth-optimal constructions only have asymptotic bounds. Finally, it produces circuits in the same Clifford\(+T\) gate set, so comparing \(T\)-count and depth is like for like.
+
+\subsection{Vasconcelos: delegate the phase to ancillas}
+
+\quad Where Gridsynth approximates the rotation applied to the data qubit by a point in a grid and its corresponding gatestring, the Vasconcelos construction instead applies the rotation by computing the phase gates in parallel using ancillas whose superposition over bitstrings determines which controlled phase to apply. Vasconcelos' construction then uses Oblivious Amplitude Amplification (OAA) to approximate \(R_z(\theta)\). The Vasconcelos construction also has more than one source of error, whereas the error in Gridsynth comes solely from the grid point being an approximation of exact phase it is modelling.
+
+At the end of the day, the rotation we want to apply is determined solely by some phase \(e^{i\phi}\), which is a complex number (\(\phi = \theta /2\)). Any complex number can be written as a linear combination of a real and imaginary part. This is where the idea of the convex hull comes in: we can make complex numbers in the convex hull spanned by \(+1, -1, +i, -i\), where \(z =  p_0(+1) + p_1 (-1) + p_2(+i) + p_3(-i)\) subject to the conditions \(\sum_j p_j = 1\), \(p_j \ge 0\), and \(p_0 + p_1 = p_2 + p_3 = 1/2\), where the last condition is a choice of convenience that lets us easily compute any \(p_j\). This allows us to express a complex number \(z = \alpha e^{i\phi}\) as
+
+\begin{align*}
+    z &= \alpha e^{i\phi} \\
+    &= \alpha\cos\phi + i(\alpha\sin\phi) = p_0 \cdot 1 + p_1 \cdot(-1) + p_2 \cdot i + p_3 \cdot (-i) \\
+    &= (p_0 - p_1) + i(p_2 - p_3)
+\end{align*}
+
+The constraints allow us to easily find the weights of the phases \(\pm1, \pm i\) for a \(\theta\) that we choose. While the \(p_j\) are exact, we only have access to a discrete number, \(m\), of ancillas (the address register). We have to introduce an approximate version of \(p_j\) using the fraction of bistrings assigned to applying a certain phase gate. This is a dyadic approximation which is one source of error in the Vasconcelos construction. This gives us \(2^m\) bitstrings and our \(p_j\) tell us what fraction of them should have \(\omega_j\) applied to them, where \( \omega_j \in \{\pm1, \pm i\} \), where
+
+\[
+\frac{p_j}{1} \to \frac{n_j}{2^m}
+\]
+
+To apply the correct gate dependent on a specific bitstring, we use a threshold function circuit which tells us whether a bitstring is in a certain range and should thus apply a controlled gate to our data qubit \(\ket{\psi}\).
+
+While the convex hull gives us a scheme to encode the rotation gate, \(R_z(\theta)\), as a combination of phases applied to our ancillas, we can't construct any phase on the unit circle. The result is that some of our joint state gets mapped to a ``junk" state. To recover the full rotation to our data qubit, we use OAA.
+
+\quad Specifying an angle to precision \(\varepsilon\) takes about
+
+\begin{align*}
+    \varepsilon &\approx 2^{-m} \\
+    \log_2 \varepsilon &\approx -m \\
+    \log_2 \frac{1}{\varepsilon} &\approx m \\
+\end{align*}
+
+bits. Gridsynth feeds those bits through the data qubit one gate at a time. Vasconcelos instead spreads them across \(m\) extra qubits that are all processed in parallel. The construction has three steps, the first of which being to average simple gates. The rotation is a weighted mix of the identity and a \(Z\) gate, so we build \( \frac{1}{2} R_z(\theta)\) as an average. Put the \(m\) extra qubits into an equal superposition, so that each of the \(2^m\) addresses is one ``vote''. A comparator circuit decides, address by address, which simple gate to apply to the data qubit, with the number of votes for each gate set by the angle. Interfering the addresses back together leaves the average on the part of the state where the extra qubits return to \( \ket{0} \). This is called a block encoding: the gate we want appears as one block of a larger unitary, but scaled down by half. More extra qubits mean finer weights and less error.
+
+The second step is to undo the factor of one half: oblivious amplitude amplification boosts the wanted block to certainty without knowing the input state, by running the circuit forward, backward and forward again with a reflection in between. Finally, we count the depth. The expensive parts include the comparator and the reflection. A tree of two-input Toffoli gates computes this in depth about \(\log m = \log\log(1/\varepsilon)\), and everything else takes a constant number of layers. If we allow Toffoli gates that act on \(\log(1/\varepsilon)\) qubits at once, the depth becomes constant. The paper also proves a matching lower bound: with gates of bounded size, nothing can be shallower than \(\log\log(1/\varepsilon)\).
+
+The trade is space for time. Gridsynth uses the least space and the most depth, and Vasconcelos uses the least depth and the most space, so the exact constants decide whether the construction is practical.
+
+\subsection{The circuit for one rotation}
+
+\quad The pieces above fit together as follows (all diagrams are in Appendix~\ref{app:circuits}). A general single-qubit gate is \(R_z(\alpha)\,H\,R_z(\beta)\,H\,R_z(\gamma)\) (Figure~\ref{fig:euler}), so only \(R_z\) needs compiling. One rotation is the amplified circuit \(WRW^\dagger RW\) (Figure~\ref{fig:amp}), where \(R = I - 2\ket{0^m}\bra{0^m}\) reflects about the all-zero address and \(W = (I\otimes H^{\otimes m})\,\mathcal{P}\,(I\otimes H^{\otimes m})\) is the block encoding (Figure~\ref{fig:W}). The middle piece \(\mathcal{P}\) is where the comparators come in, and it is built from four parts (Figure~\ref{fig:P}):
+
+\begin{enumerate}
+    \item \emph{Thresholds.} The classical weights \(n_0,\dots,n_3\) give cumulative thresholds \(M_0 = n_0\), \(M_1 = n_0+n_1\), \(M_2 = n_0+n_1+n_2\). Three comparator trees (Appendix~\ref{app:comparator}) compute \(t_j = \mathbf{1}[x < M_j]\). Inside a tree, the merged ``smaller'' bit ends up on the root workspace qubit. That root is copied by a CNOT onto a dedicated threshold qubit \(t_j\), and the tree is then run in reverse so its workspace returns to \(\ket{0}\). The paper computes the three in sequence on a shared workspace. Running them in parallel costs more workspace but less depth.
+    \item \emph{Interval bits.} Since \(t_0 \le t_1 \le t_2\), four one-hot flags follow from CNOT and \(X\) gates alone: \(e_0 = t_0\), \(e_1 = t_1 \oplus t_0\), \(e_2 = t_2 \oplus t_1\), \(e_3 = 1 \oplus t_2\). Exactly one is 1, and it marks which interval the address lies in.
+    \item \emph{Apply the gates.} A \(Z\) on \(e_1\) gives \(-I\), \(S^\dagger\) on \(e_2\) followed by a CZ onto the data qubit gives \(-iZ\), and \(S\) on \(e_3\) followed by a CZ gives \(iZ\). Nothing is applied for \(e_0\), which gives \(I\).
+    \item \emph{Uncompute.} Running steps 1 and 2 backwards erases the thresholds, interval bits and comparator workspace, so only the data qubit and the address register have changed. This is what makes the block clean.
+\end{enumerate}
+
+The reflection \(R\) is an AND of the \(m\) address bits, computed by a tree of Toffolis of the same shape (Figure~\ref{fig:R}). So every part of the circuit whose depth grows with precision is a tree over \(m\) bits, which gives depth \(O(\log m)\).
+
+\section{Methods}
+
+\quad Table~\ref{tab:lineage} shows how each change we made to the paper's circuit affected the cost of one amplified rotation at \(\varepsilon = 10^{-10}\). Rearranging the circuit (keeping the comparison trees alive across the rotation and running the three comparators in parallel) cuts the Toffoli layers from 276 to about 60, a factor of 4.6, and the total depth by about a factor of 4 (2{,}894 to 710), but it triples the number of qubits. The rest of this section goes through each row.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}llrrrrr@{}}
+\hline
+ & Version & $m$ & Qubits & $T$ gates & $T$-depth & Depth \\
+\hline
+0 & gridsynth (baseline) & -- & 1 & 103 & 103 & $\sim$265 \\
+\hline
+1 & Paper as written & 38 & 189 & 18{,}172 & 1{,}066 & 2{,}894 \\
+2 & + rearranged (trees kept alive, in parallel) & 38 & 568 & 9{,}604 & 238 & 710 \\
+3 & + Gidney AND with measurement & 38 & 568 & 2{,}744 & 35 & 462 \\
+4 & + tight weights & 35 & 520 & 2{,}504 & 35 & 462 \\
+5 & + one comparator & 35 & 231 & 1{,}444 & 38 & 457 \\
+6 & + four-type encoding & 19 & 149 & 806 & 36 & 431 \\
+\hline
+\end{tabular}
+\caption{Cost of one amplified $R_z$ at $\varepsilon = 10^{-10}$ as each change is added to the paper's circuit. Depth counts every gate layer, including the wait between a measurement and the gate it controls. $T$-depth assumes ancilla preparation is done ahead of time. Worst-case threshold patterns. Gridsynth's depth is its word length.}
+\label{tab:lineage}
+\end{table}
+
+\subsection{Rearranging the circuit}
+
+\quad As written, each use of the block encoding \(W\) builds a comparator tree for each of the three thresholds, one after another. Each tree is computed, its root is copied out, and the tree is cleaned up before the next one starts. After SELECT, the whole sequence is run backwards to erase the thresholds. So every tree is built and torn down twice per \(W\), and the three trees wait for each other. The trees are the part of the circuit that grows with precision, so this is where most of the depth and \(T\) gates are, and none of this ordering is needed for the math to work. We changed the schedule without changing what the circuit computes:
+
+\begin{itemize}
+    \item \emph{Keep the trees alive across SELECT.} We compute the three trees once, copy their roots onto the threshold qubits, apply SELECT, and then uncompute each tree once. Each tree is now built half as often, which roughly halves the \(T\) gates (18{,}172 to 9{,}604).
+    \item \emph{Run the three trees in parallel.} They read the same address qubits but write to different workspace, so nothing forces them to run in sequence. This costs about three times the workspace but only the depth of one comparator.
+    \item \emph{Merge in one layer.} In a merge (Figure~\ref{fig:merge}) the equality AND and the less-than AND both use \(E_{\rm hi}\). Copying \(E_{\rm hi}\) with a CNOT lets both run in the same layer. This is a small gain (66 to 60 Toffoli layers).
+    \item \emph{Prune.} We drop the equality bits that are never used and fold away constant leaves (Appendix~\ref{app:comparator}), so those qubits and gates are never built.
+\end{itemize}
+
+Together these cut the Toffoli layers from 276 to about 60 (a factor of 4.6) and the total depth from 2{,}894 to 710. The price is qubits: keeping three trees alive side by side raises the count from 189 to 568. This step trades space for time, the same trade the whole construction makes.
+
+\subsection{Cheaper AND gates with measurement}
+
+\quad After rearranging, almost all of the \(T\) gates sit in the comparator trees, and the trees are built from ANDs. A standard Toffoli costs 7 \(T\) gates, and every AND is computed once and uncomputed once, so each costs 14. Gidney (arXiv:1709.06648) gives a cheaper way when the target of the AND is a fresh qubit in \(\ket{0}\). That holds for every AND in our trees, because each merge writes to fresh workspace. Computing the AND this way costs 4 \(T\) gates. To uncompute it we apply a Hadamard to the target and measure it. If the outcome is 0 there is nothing to fix. If it is 1, the state has picked up a phase of \(-1\) on the branches where both controls are 1, and a CZ on the two controls removes it. The uncompute costs no \(T\) gates, and neither outcome disturbs the rest of the state, so the circuit is still deterministic. This takes an AND from 14 \(T\) gates to 4. Figure~\ref{fig:and} in Appendix~\ref{app:and} draws the two versions side by side.
+
+There are two costs. First, the circuit now contains measurements in the middle and a gate that depends on their result. It is no longer a purely unitary circuit, so the paper's lower bound does not cover it. Second, the CZ correction has to be applied before the next level of the tree is uncomputed, since the controls are themselves ANDs from lower levels. Each level of uncomputation therefore takes three sequential layers: Hadamard, measurement, then CZ. Our first depth counts left out this wait. An independent check caught it, and with the wait included the depths came out 1.4 to 1.8 times larger than we first reported.
+
+With Gidney's AND the \(T\) gates fall from 9{,}604 to 2{,}744 (3.5 times fewer), the \(T\)-depth from 238 to 35, and the total depth from 710 to 462. Without the wait for the measurement the depth would have been about 327, so the wait costs roughly 135 layers. The \(T\)-depth of 35 assumes that the fresh qubits can be prepared ahead of time, off the critical path.
+
+\subsection{Fewer address qubits}
+
+\quad The paper chooses the number of address qubits \(m\) from a general error bound, which gives \(m = 38\) at \(\varepsilon = 10^{-10}\). That bound is conservative. Using the paper's own exact formula for the error of the amplified circuit, and choosing the integer weights to minimize it, the same circuit reaches \(10^{-10}\) with \(m = 35\). We use 35 from here on, so that the later changes are not compared against a needlessly large baseline.
+
+\subsection{One comparator instead of three}
+
+\quad In the paper, the \(2^m\) addresses are cut into four consecutive pieces, and each piece gets one of the gates \(I\), \(-I\), \(-iZ\), \(iZ\). Four pieces need three cut points, and each cut point is a different hard-coded constant, so the circuit needs three different comparators. The comparators are the expensive part, so we looked for a way to need only one.
+
+The four gates come in two pairs. The pair \(\{I, -I\}\) builds the cosine part of the rotation, and \(\{-iZ, iZ\}\) builds the sine part. A pair only needs one cut. For example, with 8 addresses and a cut at 2, addresses 0 and 1 get \(-I\) and addresses 2 to 7 get \(+I\), so the average is \((6-2)/8 = 0.5\) of \(I\). In general the coefficient is \(1 - 2A/Q\) for a cut at \(A\). So one cut sets the cosine and a second cut \(B\) sets the sine. To keep the two pairs apart, we add one branch qubit \(\beta\), in superposition, that says which pair an address belongs to. Half of the addresses carry the cosine pair and half carry the sine pair. That gives two constants instead of three.
+
+Two constants would still seem to need two comparators, but \(\beta\) is a qubit and the comparator can read it. A comparator checks the address against its constant one bit at a time. Instead of fixing each bit of the constant to 0 or 1, we say that bit \(j\) of the constant is the bit of \(A\) when \(\beta = 0\) and the bit of \(B\) when \(\beta = 1\). Where \(A\) and \(B\) agree, nothing changes. Where they differ, the leaf is wired to \(\beta\). The tree above the leaves is the same as before. SELECT also gets simpler: a \(Z\) on the comparator's flag, an \(S^\dagger\) on \(\beta\), and a CZ from \(\beta\) onto the data qubit (on the \(\beta = 1\) branch, the \(-i\) from \(S^\dagger\) and the \(Z\) from the CZ together apply \(-iZ\) to the data qubit, which is the sine pair).
+
+The extra cost is the branch qubit, a few fan-out copies of it, and an AND at each leaf where \(A\) and \(B\) differ. Figure~\ref{fig:cuts} contrasts the two ways of cutting the address line, and Appendix~\ref{app:leaf} draws these leaves and the fan-out. As a side effect, each pair now sees all \(2^m\) addresses instead of sharing them, so there are twice as many reachable values and the error constant improves from \(2\sqrt{2}\) to 2, about half a bit. Hindlycke and Larsson (arXiv:2404.05618) use a comparator with a phase kickback to rotate a qubit, without amplitude amplification. Ours adds the amplification and the branch qubit, so we describe it as a variant of known work. Compared with the circuit in row 4, this cuts the \(T\) gates from 2{,}504 to 1{,}444 (1.7 times fewer) and the qubits from 520 to 231 (2.3 times fewer), with the depth almost unchanged (462 to 457).
+
+\subsection{Four kinds of votes}
+
+\quad The one-comparator circuit still has only two independent numbers to tune, the cosine cut \(A\) and the sine cut \(B\). With two numbers, each up to about \(2^m\), there are about \(2^{2m}\) reachable values in a region of size one, so they are spaced about \(2^{-m}\) apart. Each address qubit buys one bit of precision.
+
+To do better we need more independent numbers. We replace the two kinds of vote by four, the rotations \(U_j = R_z(j\pi/2) = \mathrm{diag}(\omega^{-j}, \omega^{j})\) for \(j = 0, 1, 2, 3\), where \(\omega = e^{i\pi/4}\). Two branch qubits select \(j\), each type has its own cut, and as before the comparator decides each address's sign. The block we build is now a sum of the numbers \(\omega^j\), each with its own integer weight. These are sums of eighth roots of unity, the same family gridsynth searches. They have four independent integer weights but sit in a two-dimensional plane, so about \(2^{4m}\) values land in an area of about \(2^{2m}\), and neighboring values are about \(2^{-2m}\) apart. Each address qubit now buys two bits. At \(\varepsilon = 10^{-10}\), this means \(m = 19\) instead of 35. We checked this exactly for \(m\) up to 17 (the worst-case error stays between about 2.4 and 9 times \(4^{-m}\)) and we have a rigorous bound for the sizes we use, but we have not proved it for every \(m\).
+
+All four rotations are exact Clifford\(+T\) gates when controlled on the branch qubits (\(T^\dagger\), \(S^\dagger\), CZ and a controlled-\(S\)). This is also why we stop at four types. Rotations by 16th roots of unity would give even more precision, but they cannot be built exactly from Clifford\(+T\).
+
+The circuit changes only at the leaves. The threshold bit at each address position is now a small Boolean function of the two branch qubits instead of a single branch qubit, so there is an extra AND and a few more copies of the branch qubits. The tree above the leaves is unchanged (Appendix~\ref{app:leaf4} draws one leaf). The result is 806 \(T\) gates (1.8 times fewer than row 5) and 149 qubits (1.55 times fewer), with the depth only 6 percent lower (457 to 431). Depth barely moves because it grows with \(\log m\), and going from 35 to 19 address qubits only removes about one layer. At the same \(m\), four-type is slightly more expensive than the one-comparator circuit (806 against 752 \(T\) gates at \(m = 19\)), so the gain comes entirely from needing fewer address qubits. The fact that sums of eighth roots of unity are dense is the same fact behind gridsynth. We found no earlier use of it in this block encoding, but our search covered only arXiv and OpenAlex.
+
+\quad Talk about what circuits in the Vasconcelos construction we improved and modified. What we haven't looked at yet, and so on.
+
+
+\section{Results}
+
+\subsection{Against gridsynth at \texorpdfstring{$\varepsilon = 10^{-10}$}{eps = 1e-10}}
+
+\quad Table~\ref{tab:lineage} gives the main result. Our best circuit, the four-type version, uses 806 \(T\) gates, about 7.8 times gridsynth's 103, and 149 qubits against 1. Its depth is 431 against about 265 for gridsynth, so it is about 1.6 times deeper as well (gridsynth's depth drops to about 206 if consecutive Clifford gates are merged into one layer). At \(\varepsilon = 10^{-10}\) the construction is worse than gridsynth on every measure we count. The changes in Section~3 help a great deal: compared with the circuit as written, they cut the \(T\) gates by a factor of 22 and the depth by a factor of 6.7. But the construction starts so far behind that this does not close the gap.
+
+% TODO figure: depth against precision with the four-type curve added (regenerate track_a/figures/total_depth.png)
+
+\subsection{Where depth would win}
+
+\quad Depth catches up only at extreme precision. Counting every gate layer, with one layer per measurement, the total depth falls below gridsynth's only for \(\varepsilon\) below about \(10^{-21}\). If a measurement and the gate it controls take 3, 10 or 30 layers, that moves to about \(10^{-24}\), \(10^{-34}\) and \(10^{-81}\), and for a version without measurements it is about \(10^{-41}\). Counting only the \(T\) gates in sequence (\(T\)-depth), the construction wins much earlier, roughly between \(10^{-3}\) and \(10^{-6}\) depending on how it is counted. In wall-clock time the crossover ranges from about \(10^{-6}\), if Clifford gates were free, to about \(10^{-27}\) on lattice-surgery hardware. On \(T\)-count and on qubits times time it never wins at any precision we tried.
+
+\subsection{Error and hardware}
+
+\quad More qubits and gates also mean more places for something to go wrong. The construction has 43 to 960 times as many fault locations as gridsynth. In a noise model with an error for every gate and every idle qubit, gridsynth has the lowest total error, by a factor of 12 to 620 at every error rate we tried. With error correction and magic-state factories included, gridsynth also has the smallest space-time volume, by roughly 30 to 340 times depending on the architecture. The one place the construction might win is a rotation on the critical path of a large circuit, where finishing sooner also saves idle error on many other qubits. Break-even there needs roughly 500 to 5{,}000 idle qubits on hardware with cheap Clifford gates, and on lattice surgery it does not happen above \(\varepsilon \approx 10^{-27}\).
+
+\subsection{Other approaches}
+
+\quad We also built the other depth-oriented methods. Compiling the paper's constant-depth version, which uses wide gates, down to ordinary gates costs 1.7 to 2.9 times the \(T\) gates, 1.2 to 2 times the \(T\)-depth and 2 to 5 times the qubits of the logarithmic-depth circuit, so it does not help on standard hardware. Phase-gradient rotation by addition (105 qubits, 136 \(T\) gates and \(T\)-depth 68 with a ripple adder) and the Kim--Laakkonen catalytic circuit (\(T\)-depth 2 once its catalyst exists, but preparing the catalyst the paper's way takes about \(1/\varepsilon\) qubits, \(10^{11}\) at \(10^{-10}\)) do not beat gridsynth in \(T\)-count or volume either.
+
+\subsection{How far to trust these numbers}
+
+\quad The direction of the results is solid: every version we built costs more \(T\) gates and qubits than gridsynth at practical precision. The sizes depend on our hand-built gate counts and on assumptions about hardware, so the crossover points could move by orders of magnitude. We simulated correctness only for small \(m\) (up to 10 for the paper's circuit and 16 for the one-comparator circuit). The numbers at \(m = 19\), 35 and 38 come from the same generators and are counted, not simulated. The four-type error law is checked exactly up to \(m = 17\) and bounded rigorously for the sizes we use, but it is not proved for every \(m\). For context, the paper's lower bound, made explicit, forces a depth of at least 5 at \(10^{-10}\) for circuits without measurement. That is far below the 431 layers of our best circuit, which does use measurement and so is not covered by the bound.
+
+
+\section{Discussion}
+
+\quad The question we set out to answer was whether the depth-optimal construction is practical. At \(\varepsilon = 10^{-10}\), it is not. Our best version uses about 7.8 times gridsynth's \(T\) gates, 149 extra qubits, and has more depth, and it also has more places for errors to enter. The \(\log\log(1/\varepsilon)\) advantage is real but asymptotic. At practical precision the constants dominate: even with only 19 address qubits, the circuit uses the block encoding three times, two reflections, Hadamard layers, SELECT, and the waits for measurements, and all of these are layers that gridsynth does not have.
+
+\quad Looking back at the changes in Section~3, a pattern shows up. Almost all of the cost is in the comparator trees. Our changes reduced it in three different ways: by rearranging the circuit so the trees run in parallel and are built less often, by making each AND cheaper with measurements, and by needing fewer address qubits (one comparator, then four-type). Each one cut \(T\) gates and qubits substantially, but none of them touched the number of layers that sit on the critical path, so depth stayed near 430. That is why the best construction gets cheaper without getting competitive. The four-type encoding is the clearest example. It halves the address qubits, but depth grows with \(\log m\), and halving \(m\) only removes about one layer.
+
+\quad Several things could change the verdict. If \(T\)-depth is the bottleneck, as on hardware with fast measurement and nearly free Clifford gates, the construction wins at much lower precision, roughly \(10^{-3}\) to \(10^{-6}\). If a rotation sits on the critical path of a large circuit, finishing sooner also saves idle error on many other qubits, and our models give a break-even at roughly 500 to 5{,}000 idle qubits on that kind of hardware. And if a catalyst state is supplied for free, the catalytic methods have constant \(T\)-depth, though preparing the catalyst the paper's way takes about \(1/\varepsilon\) qubits. An open question we did not answer is how much precision real algorithms need. If \(10^{-10}\) is far more than a typical workload requires, the crossover points above matter even less.
+
+\quad Our results have limits. The resource counts come from our own gate lists and our hardware models rest on our own assumptions, so the crossovers could move by orders of magnitude. Correctness was simulated only at small sizes, the \(m=19\) numbers are counted from the same generator, and the \(4^{-m}\) error law of the four-type encoding is checked exactly to \(m=17\) and bounded rigorously for the sizes we use, but not proved for every \(m\). Our search for earlier uses of the four-type encoding covered only arXiv and OpenAlex. Finally, our best circuits use measurements, so the paper's depth lower bound does not apply to them.
+
+\quad Natural next steps are to test the one regime where the construction might win, a rotation on the critical path of a concrete large algorithm, and to check whether the lattice trick behind the four-type encoding helps the other approaches, such as phase-gradient addition or the catalytic circuits, which we did not try.
+
+% TODO: add the reconciliation with the independent implementation here (conventions for m, T-depth, measurement delay).
+
+
+\clearpage
+\appendix
+
+\section{Gridsynth's basic algorithm}\label{app:gridsynth}
+
+\quad As we already noted, the Clifford\(+T\) gate set can only do a few rotations exactly, but can approximate an arbitrary rotation up to an error \(\varepsilon\). The idea behind gridsynth is to turn a gatestring (a sequence of \(H\), \(S\), and \(T\) gates) into a point on the complex plane. Searching for a gatestring is not practical as the string space grows exponentially with the length of the string, and predicting the behavior of a gate change mid-string is also impractical. The key observation is that our \textit{approximated} rotation (the gatestring) is a \(2 \times 2\) matrix of numbers and furthermore it is a product of small \( 2 \times 2 \) matrices. Matrix multiplication only adds and multiplies the components of these matrices so the numbers in the product always stay inside one fixed set of numbers, i.e. a ring. That means any unitary rotation matrix whose elements lie inside this ring is a gatestring in our string space and that we can recover it.
+
+This essentially turns the problem of finding a gatestring close to \(R_z(\theta)\) into finding a matrix with entries in the ring that are close to \(R_z(\theta)\). We can then plot these points (at least some subset that meet certain conditions) on the complex plane and use geometry instead of search.
+
+\begin{figure}[htbp]
+    \centering
+        \begin{tikzpicture}[scale=1]
+          % Coordinates
+          \coordinate (A) at (0.00, 6.00);
+          \coordinate (B) at (0.00, 6.00);
+          \coordinate (exact_phase) at (1.84, 9.55);
+          \coordinate (C) at (1.938342, 11.042438);
+          \coordinate (D) at (3.00, 10.50);
+          \coordinate (A_1) at (-0.098052, 5.768621);
+          \coordinate (E) at (0.741948, 7.268621);
+          \coordinate (F) at (0.75, 7.75);
+          \coordinate (G) at (1.00, 8.00);
+          \coordinate (H) at (1.25, 8.25);
+          \coordinate (I) at (1.25, 8.75);
+          \coordinate (J) at (1.751948, 9.003621);
+          \coordinate (K) at (1.50, 9.50);
+          \coordinate (L) at (2.00, 9.25);
+          \coordinate (M) at (0.45, 6.15);
+          \coordinate (N) at (-0.033634, 10.211509);
+          \coordinate (O) at (4.446552, 5.967525);
+          \coordinate (P) at (0.013608, 1.535207);
+          \coordinate (Q) at (-4.537738, 5.952705);
+          \coordinate (R) at (0.00, 10.00);
+          \coordinate (S) at (4.00, 6.00);
+          \coordinate (T) at (-4.00, 6.00);
+          \coordinate (U) at (0.00, 2.00);
+        
+          % Drawing
+          \fill[fill=orange, fill opacity=0.3] (2.218801, 9.328201) arc[start angle=56.309932,delta angle=12.663023,x radius=4,y radius=4] -- (1.279124, 9.327537) arc[start angle=68.845301,delta angle=-11.833258,x radius=3.816084,y radius=3.816084] -- (2.218801, 9.328201) -- cycle;
+          \draw[thick] (B) circle (4.00);
+          \draw[loosely dotted] (A) -- (exact_phase);
+          \fill[fill=blue, fill opacity=0.3] (0, 6) -- (1.979664, 8.969495) arc[start angle=57.012043,delta angle=11.833258,x radius=3.816084,y radius=3.816084] -- (0, 6) -- cycle;
+          \draw (A) -- (C);
+          \draw (A) -- (D);
+          \draw (1.980336, 8.969059) arc[start angle=57,delta angle=12,radius=3.816084];
+          \draw (0.75, 6) arc[start angle=0,delta angle=63.434949,radius=0.75];
+          \node[above] at (M) {$\theta
+        $};
+          \node[above] at (N) {$+i$};
+          \node[above] at (O) {$+1$};
+          \node[above] at (P) {$-i
+        $};
+          \node[above] at (Q) {$-1$};
+          \draw (U) -- (R);
+          \draw (T) -- (S);
+          \fill[red] (exact_phase) circle (3pt);
+          \fill[black] (E) circle (2pt);
+          \fill[black] (F) circle (2pt);
+          \fill[black] (G) circle (2pt);
+          \fill[black] (H) circle (2pt);
+          \fill[black] (I) circle (2pt);
+          \fill[black] (J) circle (2pt);
+          \fill[blue] (K) circle (2pt);
+          \fill[blue] (L) circle (2pt);
+        \end{tikzpicture}
+
+            \caption{Grid points as they land on the complex plane}
+    \label{fig:gridpoints}
+
+\end{figure}
+
+The matrix we're looking for is determined by one point (the others are filled in by a condition and conjugation) which we can plot on the complex plane. In the figure above, the red dot is the target, the exact rotation we want, sitting on the unit circle. The blue dots are the grid filled in the by a subset of the elements in the ring. Our error \(\varepsilon\) carves out the green region with a candidate point needing to lie within the angular region as well as the band inside the unit disk. Points outside the unit circle cannot be entries of a valid matrix due to unitarity and any points inside the orange region is a valid approximation with error at most \(\varepsilon\). The smaller we make our error, the smaller the area on the unit disk and the finer we have to make our grid. Consequently, this drives \(T\)-count (and equivalently \(T\)-depth in the case of this algorithm) up.
+
+The algorithm follows simply from these observations: draw the allowed region determined by \(\varepsilon\) and then look for grid points inside it. If none are found, make the grid finer, and if multiple are found, choose the one with the smallest \(T\)-count (different candidates can have different amount of \(T\)-gates due to the reciprocal power of \(\sqrt{2}\) used). From there, we fill in the proxy rotation matrix. Since this was constructed from a grid point which lies inside the ring, there exists a gatestring which matches this point exactly.
+
+\section{Circuit diagrams for the Vasconcelos construction}\label{app:circuits}
+
+\paragraph{Notation.} Circuits read left to right in time, so the operator $(WRW^\dagger)RW$ is drawn as $W, R, W^\dagger, R, W$. The data qubit is on top, then the $m$-qubit address register, then workspace/flag qubits.
+
+\begin{figure}[htbp]
+\centering
+\begin{quantikz}
+\lstick{$\ket{\psi}$} & \gate{R_z(\gamma)} & \gate{H} & \gate{R_z(\beta)} & \gate{H} & \gate{R_z(\alpha)} & \qw
+\end{quantikz}
+\caption{Euler decomposition: any single-qubit $U$ is, up to a global phase, $R_z(\alpha)\,H\,R_z(\beta)\,H\,R_z(\gamma)$. Only $R_z$ gates need synthesis, since $H$ is native.}
+\label{fig:euler}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{quantikz}
+\lstick{$\ket{\psi}$} & \gate[3]{W} & \qw & \gate[3]{W^\dagger} & \qw & \gate[3]{W} & \rstick{$-R_z(\theta)\ket{\psi}$}\\
+\lstick{$\ket{0^m}$} & & \gate{R} & & \gate{R} & & \rstick{$\ket{0^m}$}\\
+\lstick{$\ket{0^a}$} & & \qw & & \qw & & \rstick{$\ket{0^a}$}
+\end{quantikz}
+\caption{One amplified rotation, $(WRW^\dagger)\,R\,W$. Address register ($m$ qubits) and workspace ($a$ qubits) start and, ideally, end in $\ket{0}$. $R=I-2\ket{0^m}\!\bra{0^m}$ acts on the address register only. The output is $R_z(\theta)$ up to a global sign (exactly, if the block were exactly $\tfrac12R_z(\theta)$).}
+\label{fig:amp}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{quantikz}
+\lstick{$\ket{\psi}$} & \qw & \gate[3]{\mathcal P} & \qw & \qw\\
+\lstick{$\ket{0^m}$} & \gate{H^{\otimes m}} & & \gate{H^{\otimes m}} & \qw\\
+\lstick{$\ket{0^a}$} & \qw & & \qw & \qw
+\end{quantikz}
+\caption{The block encoding $W=(I\otimes H^{\otimes m})\,\mathcal P\,(I\otimes H^{\otimes m})$. $\mathcal P=\sum_x U_x\otimes\ket{x}\!\bra{x}$ applies $U_x\in\{I,-I,-iZ,iZ\}$ to the data qubit, controlled on the address $x$. Its corner $(I\otimes\bra{0^m})W(I\otimes\ket{0^m})=\frac{1}{2^m}\sum_xU_x\approx\tfrac12R_z(\theta)$.}
+\label{fig:W}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{quantikz}
+\lstick{$\ket{\psi}$ (data $s$)} & \qw & \qw & \qw & \control{} & \control{} & \qw & \qw\\
+\lstick{$\ket{x}$ (address)} & \gate[4]{\mathrm{Cmp}} & \qw & \qw & \qw & \qw & \gate[4]{\mathrm{Cmp}^\dagger} & \qw\\
+\lstick{$\ket{0}$ ($e_1$)} & & \gate{Z} & \qw & \qw & \qw & & \qw\\
+\lstick{$\ket{0}$ ($e_2$)} & & \gate{S^\dagger} & \qw & \ctrl{-3} & \qw & & \qw\\
+\lstick{$\ket{0}$ ($e_3$)} & & \gate{S} & \qw & \qw & \ctrl{-4} & & \qw
+\end{quantikz}
+\caption{Inside $\mathcal P$ (the paper's Theorem~8 circuit: $W_z=H_A\,L^\dagger\,\mathrm{SELECT}\,L\,H_A$). The comparators compute a one-hot register $e_0,\dots,e_3$ marking which of the four address intervals contains $x$; $e_0$ (the interval that receives $I$) needs no gate, so it is not drawn. A phase gate on a flag plus a $CZ$ onto the data qubit produces the right unitary: $Z_{e_1}$ gives $-I$; $S^\dagger_{e_2}$ with $CZ_{e_2,s}$ gives $-iZ$; $S_{e_3}$ with $CZ_{e_3,s}$ gives $iZ$. Cmp$^\dagger$ then uncomputes the flags so the workspace returns to $\ket{0}$.}
+\label{fig:P}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{quantikz}
+\lstick{$\ket{a_3}$} & \gate{X} & \ctrl{1} & \gate{X} & \qw\\
+\lstick{$\ket{a_2}$} & \gate{X} & \ctrl{1} & \gate{X} & \qw\\
+\lstick{$\ket{a_1}$} & \gate{X} & \ctrl{1} & \gate{X} & \qw\\
+\lstick{$\ket{a_0}$} & \gate{X} & \control{} & \gate{X} & \qw
+\end{quantikz}
+\caption{The reflection $R=I-2\ket{0^m}\!\bra{0^m}$ for $m=4$ address qubits: a multi-controlled $Z$ (a phase of $-1$ on $\ket{1^m}$) conjugated by $X^{\otimes m}$. The multi-controlled $Z$ is itself an AND of $m$ bits, which a tree of Toffolis computes in depth $O(\log m)$.}
+\label{fig:R}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{quantikz}
+\lstick{$\ket{x_3}$} & \gate{X} & \qw & \ctrl{6} & \ctrl{7} & \qw & \qw & \qw & \qw & \qw\\
+\lstick{$\ket{x_2}$} & \ctrl{1} & \qw & \ctrl{5} & \qw & \qw & \qw & \qw & \qw & \qw\\
+\lstick{$\ket{0}$\,\scriptsize$l_2$} & \targ{} & \gate{X} & \qw & \ctrl{5} & \qw & \qw & \qw & \qw & \qw\\
+\lstick{$\ket{x_1}$} & \ctrl{1} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
+\lstick{$\ket{0}$\,\scriptsize$l_1$} & \targ{} & \gate{X} & \qw & \qw & \ctrl{4} & \qw & \qw & \qw & \qw\\
+\lstick{$\ket{x_0}$} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
+\lstick{$\ket{0}$\,\scriptsize$e_{32}$} & \qw & \qw & \targ{} & \qw & \qw & \qw & \ctrl{3} & \qw & \qw\\
+\lstick{$\ket{0}$\,\scriptsize$l_{32}$} & \qw & \qw & \qw & \targ{} & \qw & \ctrl{2} & \qw & \qw & \qw\\
+\lstick{$\ket{0}$\,\scriptsize$l_{10}$} & \qw & \qw & \qw & \qw & \targ{} & \qw & \ctrl{1} & \qw & \qw\\
+\lstick{$\ket{0}$\,\scriptsize$r$} & \qw & \qw & \qw & \qw & \qw & \targ{} & \targ{} & \ctrl{1} & \qw\\
+\lstick{$\ket{0}$\,\scriptsize$f$} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \targ{} & \qw
+\end{quantikz}}
+\caption{The comparator $f_6(x)=\mathbf{1}[x<6]$ on $m=4$ bits, after constant folding for $M=0110_2$ (forward half only). The leaves (first two columns) prepare ``same'' and ``smaller'' bits for each position, the Toffolis merge neighbouring blocks, and the root bit $r$ is copied onto the output flag $f$. The mirror image of the first seven columns then uncomputes the workspace. Checked classically on all 16 inputs. $x_0$ is untouched because $M$ is even.}
+\label{fig:tree4}
+\end{figure}
+
+
+
+\section{Building the comparator step by step}\label{app:comparator}
+
+Goal: compute $f_M(x)=\mathbf{1}[x<M]$ for an $m$-bit address $x$ and a hardwired constant $M$. Every ``block'' (a run of neighbouring bits) is summarised by two bits, $E$ (the block of $x$ equals the same block of $M$) and $L$ (the block of $x$ is smaller). Each summary bit lives on its own workspace qubit that starts in $\ket{0}$. The address register is never overwritten.
+
+\subsection{Step 1: a single bit is the smallest block}
+
+For one bit, $E_j=\mathbf{1}[x_j=M_j]$ and $L_j=\mathbf{1}[x_j<M_j]$, and $M_j$ is a known constant, so there are only two cases (Figure~\ref{fig:leaf}).
+\begin{itemize}
+\item $M_j=1$: $E_j=x_j$ (copy $x_j$ with a CNOT) and $L_j=\neg x_j$ (copy, then flip with $X$).
+\item $M_j=0$: $E_j=\neg x_j$ (copy, then $X$), and $L_j=0$ always, so no qubit is needed for $L_j$.
+\end{itemize}
+These are only CNOTs and $X$ gates, and all leaves run in parallel. (Flipping $x_j$ in place also works for $E_j$, but copying leaves the address untouched.)
+
+\begin{figure}[htbp]
+\centering
+\begin{quantikz}
+\lstick{$x_j$} & \ctrl{1} & \ctrl{2} & \qw & \qw\\
+\lstick{$\ket{0}$ ($e_j$)} & \targ{} & \qw & \qw & \rstick{$E_j=x_j$}\\
+\lstick{$\ket{0}$ ($l_j$)} & \qw & \targ{} & \gate{X} & \rstick{$L_j=\neg x_j$}
+\end{quantikz}
+\qquad\qquad
+\begin{quantikz}
+\lstick{$x_j$} & \ctrl{1} & \qw & \qw\\
+\lstick{$\ket{0}$ ($e_j$)} & \targ{} & \gate{X} & \rstick{$E_j=\neg x_j$}
+\end{quantikz}
+\caption{Leaf summaries for $M_j=1$ (left) and $M_j=0$ (right). For $M_j=0$ the ``smaller'' bit is identically 0 and gets no qubit.}
+\label{fig:leaf}
+\end{figure}
+
+\subsection{Step 2: merging two blocks}
+
+Let hi be the block of more significant bits and lo the block of less significant bits. The rules are
+\[
+E_{\rm par}=E_{\rm hi}\wedge E_{\rm lo},\qquad
+L_{\rm par}=L_{\rm hi}\oplus\big(E_{\rm hi}\wedge L_{\rm lo}\big).
+\]
+Both outputs go onto two fresh qubits (Figure~\ref{fig:merge}).
+\begin{itemize}
+\item \emph{Equality:} one Toffoli, controlled on $E_{\rm hi}$ and $E_{\rm lo}$, targeting a fresh qubit. It flips the target exactly when both blocks are equal, so the target holds $E_{\rm hi}\wedge E_{\rm lo}$. An AND needs a Toffoli, since a CNOT can only copy or XOR.
+\item \emph{Less than:} a CNOT copies $L_{\rm hi}$ onto the fresh target, then a Toffoli controlled on $E_{\rm hi}$ and $L_{\rm lo}$ XORs in $E_{\rm hi}\wedge L_{\rm lo}$. The two terms can never both be 1, so this XOR equals the OR in the comparison rule.
+\end{itemize}
+The first Toffoli and the CNOT touch different qubits and run together, and the second Toffoli follows, so a merge takes two layers.
+
+\begin{figure}[htbp]
+\centering
+\begin{quantikz}
+\lstick{$E_{\rm hi}$} & \ctrl{2} & \ctrl{5} & \qw\\
+\lstick{$E_{\rm lo}$} & \ctrl{1} & \qw & \qw\\
+\lstick{$\ket{0}$} & \targ{} & \qw & \rstick{$E_{\rm par}=E_{\rm hi}\wedge E_{\rm lo}$}\\
+\lstick{$L_{\rm hi}$} & \ctrl{2} & \qw & \qw\\
+\lstick{$L_{\rm lo}$} & \qw & \ctrl{1} & \qw\\
+\lstick{$\ket{0}$} & \targ{} & \targ{} & \rstick{$L_{\rm par}=L_{\rm hi}\oplus(E_{\rm hi}\wedge L_{\rm lo})$}
+\end{quantikz}
+\caption{Merging two blocks. The two fresh qubits (the $\ket{0}$ wires) hold the parent summary. The child qubits are unchanged and stay around until the whole tree is uncomputed.}
+\label{fig:merge}
+\end{figure}
+
+\subsection{Step 3: where each result lives}
+
+\begin{center}
+\begin{tabular}{lp{0.6\linewidth}}
+\hline
+Quantity & Qubit\\
+\hline
+$x_j$ & the address qubit (never changed)\\
+leaf $E_j$, leaf $L_j$ & fresh workspace qubits (CNOT copies of $x_j$)\\
+parent $E$, parent $L$ & two fresh workspace qubits per merge\\
+root $L$ ($=f_M(x)$) & the root's $L$ qubit, then CNOT-copied onto the output flag\\
+\hline
+\end{tabular}
+\end{center}
+Nothing is overwritten, so after the root is copied to the flag we run the whole tree in reverse. This returns every workspace qubit to $\ket{0}$ and leaves only the flag changed. One saving in practice: the least significant block at every level is always the \emph{lo} child of its merge, and a lo child's $E$ only feeds the parent's $E$, which is again the least significant block. By induction that $E$ is never needed (up to the root), so those qubits and Toffolis are dropped (the compiler's \texttt{prune\_spine} option, which skips the $E$ of the block with index $0$ at each level).
+
+\subsection{Step 4: the smallest complete example, \texorpdfstring{\(m=2\)}{m=2}, \texorpdfstring{\(M=3\)}{M=3}}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{quantikz}
+\lstick{$x_1$} & \ctrl{1} & \ctrl{2} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \ctrl{2} & \ctrl{1} & \qw\\
+\lstick{$\ket{0}$ ($e_1$)} & \targ{} & \qw & \qw & \qw & \ctrl{4} & \qw & \ctrl{4} & \qw & \qw & \qw & \targ{} & \qw\\
+\lstick{$\ket{0}$ ($l_1$)} & \qw & \targ{} & \gate{X} & \ctrl{3} & \qw & \qw & \qw & \ctrl{3} & \gate{X} & \targ{} & \qw & \qw\\
+\lstick{$x_0$} & \ctrl{1} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \ctrl{1} & \qw\\
+\lstick{$\ket{0}$ ($l_0$)} & \targ{} & \qw & \gate{X} & \qw & \ctrl{1} & \qw & \ctrl{1} & \qw & \gate{X} & \qw & \targ{} & \qw\\
+\lstick{$\ket{0}$ ($r$)} & \qw & \qw & \qw & \targ{} & \targ{} & \ctrl{1} & \targ{} & \targ{} & \qw & \qw & \qw & \qw\\
+\lstick{$\ket{0}$ ($f$)} & \qw & \qw & \qw & \qw & \qw & \targ{} & \qw & \qw & \qw & \qw & \qw & \qw
+\end{quantikz}}
+\caption{$f_3(x)=\mathbf{1}[x<3]$ on two address bits. Left of the middle CNOT: leaves ($e_1=x_1$, $l_1=\neg x_1$, $l_0=\neg x_0$), then the single merge into the root bit $r=l_1\oplus(e_1\wedge l_0)$. The middle CNOT copies $r$ onto the flag $f$, and the right half is the mirror image that uncomputes everything. The unused $E_0$ and root $E$ are omitted. Checked on all four inputs.}
+\label{fig:m2}
+\end{figure}
+
+\subsection{Step 5: layering into a tree, and padding}
+
+With $m$ bits, pad to $m'=2^{\ell}$, $\ell=\lceil\log_2 m\rceil$, by adding leading zero bits to both $x$ and $M$. A padded position has $x_j=M_j=0$, so its leaf is the constant $(E,L)=(1,0)$: ``equal'', which is the identity for merging. Merging a block with a constant-equal hi block gives back the block itself ($E_{\rm par}=E_{\rm lo}$, $L_{\rm par}=L_{\rm lo}$), so padded nodes cost no gates and no qubits; an unpaired block is simply carried up to the next level. The compiler does exactly this (padded leaves are marked as constant ``one'' and share the child's qubit), so an odd number of blocks never needs special handling. We checked in simulation that the padded recursion gives $\mathbf{1}[x<M]$ for all $m\le6$ and all $x,M$.
+
+Levels merge in parallel: all merges at one level use disjoint qubits, and each level is a constant number of layers, so $\ell$ levels give depth $O(\log m)$. Each node uses at most two workspace qubits and there are about $2m$ nodes (leaves included), so the workspace is $O(m)$, at most about $4m$ before pruning.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1.45cm,y=1.25cm,
+  blk/.style={draw,rounded corners,minimum width=1.15cm,minimum height=0.55cm,inner sep=2pt,font=\small},
+  pad/.style={blk,dashed,gray,text=gray}]
+\node[pad] (a0) at (0,0) {$x_7$ pad};
+\node[pad] (a1) at (1,0) {$x_6$ pad};
+\node[blk] (a2) at (2,0) {$x_5$};
+\node[blk] (a3) at (3,0) {$x_4$};
+\node[blk] (a4) at (4,0) {$x_3$};
+\node[blk] (a5) at (5,0) {$x_2$};
+\node[blk] (a6) at (6,0) {$x_1$};
+\node[blk] (a7) at (7,0) {$x_0$};
+\node[pad] (b0) at (0.5,1.3) {$(1,0)$};
+\node[blk] (b1) at (2.5,1.3) {$x_{5,4}$};
+\node[blk] (b2) at (4.5,1.3) {$x_{3,2}$};
+\node[blk] (b3) at (6.5,1.3) {$x_{1,0}$};
+\node[blk] (c0) at (1.5,2.6) {$x_{5,4}$};
+\node[blk] (c1) at (5.5,2.6) {$x_{3,2,1,0}$};
+\node[blk] (r) at (3.5,3.9) {root: $L=f_M(x)$};
+\foreach \p/\q in {a0/b0,a1/b0,a2/b1,a3/b1,a4/b2,a5/b2,a6/b3,a7/b3,b0/c0,b1/c0,b2/c1,b3/c1,c0/r,c1/r}
+  \draw (\p) -- (\q);
+\node[anchor=west,font=\footnotesize] at (7.6,0) {leaves: CNOT/$X$ only};
+\node[anchor=west,font=\footnotesize] at (7.6,1.3) {level 1: 3 real merges};
+\node[anchor=west,font=\footnotesize,align=left] at (7.6,2.6) {level 2: left merge has a\\constant hi child, so no gates};
+\node[anchor=west,font=\footnotesize] at (7.6,3.9) {level 3: 1 merge};
+\end{tikzpicture}}
+\caption{The tree for $m=6$, padded to $8$. Dashed grey nodes are constant padding. The level-1 node over the two padded bits is the constant $(1,0)$, so the level-2 merge above it just passes the $x_{5,4}$ summary through. Levels run in parallel, giving $\lceil\log_2 6\rceil=3$ merge levels.}
+\label{fig:tree6}
+\end{figure}
+
+
+
+
+\subsection{Three cuts versus two: the picture}\label{app:cuts}
+
+Figure~\ref{fig:cuts} compares three ways of splitting the address line. In the paper, one line of addresses is cut into four pieces, one gate per piece, and each of the three cut points is a different constant, so each needs its own comparator. In the one-comparator circuit, the branch qubit $\beta$ chooses between two separate lines. Each line has only two pieces and one cut ($A$ for the cosine pair, $B$ for the sine pair), and a single comparator circuit handles both cuts by reading $\beta$. The four-type circuit continues the pattern with four lines, picked by two branch qubits, each with one cut.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  piece/.style={draw,minimum height=0.8cm,anchor=south west,font=\small,inner sep=0pt},
+  cut/.style={font=\footnotesize}]
+% --- paper: one line, three cuts
+\node[anchor=west,font=\small\bfseries] at (-0.2,4.4) {Paper: one line, four pieces, three cuts};
+\node[piece,fill=orange!30,minimum width=3cm] (p0) at (0,3.2) {$I$};
+\node[piece,fill=cyan!25,minimum width=2cm] (p1) at (3,3.2) {$-I$};
+\node[piece,fill=red!25,minimum width=3cm] (p2) at (5,3.2) {$-iZ$};
+\node[piece,fill=violet!30,minimum width=2cm] (p3) at (8,3.2) {$iZ$};
+\foreach \x/\l in {3/{n_0},5/{n_0+n_1},8/{n_0+n_1+n_2}} {
+  \draw[->] (\x,2.65) -- (\x,3.15);
+  \node[cut,below] at (\x,2.65) {$\l$};
+}
+\node[anchor=west,font=\footnotesize] at (10.3,3.6) {one comparator};
+\node[anchor=west,font=\footnotesize] at (10.3,3.25) {for each cut};
+% --- one comparator: two lines selected by beta
+\node[anchor=west,font=\small\bfseries] at (-0.2,1.6) {One comparator: $\beta$ picks the line, two pieces each, one cut each};
+\node[piece,fill=cyan!25,minimum width=4cm] at (0,0.5) {$-I$};
+\node[piece,fill=orange!30,minimum width=6cm] at (4,0.5) {$+I$};
+\draw[->] (4,0.0) -- (4,0.45); \node[cut,below] at (4,0.0) {$A$};
+\node[left,font=\small] at (-0.2,0.9) {$\beta=0$};
+\node[piece,fill=red!25,minimum width=6.5cm] at (0,-1.6) {$+iZ$};
+\node[piece,fill=violet!30,minimum width=3.5cm] at (6.5,-1.6) {$-iZ$};
+\draw[->] (6.5,-2.1) -- (6.5,-1.65); \node[cut,below] at (6.5,-2.1) {$B$};
+\node[left,font=\small] at (-0.2,-1.2) {$\beta=1$};
+\node[anchor=west,font=\footnotesize,align=left] at (10.3,-0.2) {same comparator circuit,\\ constant bits chosen by $\beta$};
+% --- four-type: four lines selected by b1 b0
+\node[anchor=west,font=\small\bfseries] at (-0.2,-3.1) {Four-type: $b_1b_0$ picks the line, two pieces each, one cut each};
+\node[piece,fill=cyan!25,minimum width=3cm] at (0,-4.5) {$-U_0$};
+\node[piece,fill=orange!30,minimum width=7cm] at (3,-4.5) {$+U_0$};
+\draw[->] (3,-5.0) -- (3,-4.55); \node[cut,anchor=west] at (3.1,-4.78) {$M_0$};
+\node[left,font=\small] at (-0.2,-4.1) {$00$};
+\node[piece,fill=green!25,minimum width=6.5cm] at (0,-6.2) {$-U_1$};
+\node[piece,fill=lime!30,minimum width=3.5cm] at (6.5,-6.2) {$+U_1$};
+\draw[->] (6.5,-6.7) -- (6.5,-6.25); \node[cut,anchor=west] at (6.6,-6.48) {$M_1$};
+\node[left,font=\small] at (-0.2,-5.8) {$01$};
+\node[piece,fill=red!25,minimum width=4.5cm] at (0,-7.9) {$-U_2$};
+\node[piece,fill=violet!30,minimum width=5.5cm] at (4.5,-7.9) {$+U_2$};
+\draw[->] (4.5,-8.4) -- (4.5,-7.95); \node[cut,anchor=west] at (4.6,-8.18) {$M_2$};
+\node[left,font=\small] at (-0.2,-7.5) {$10$};
+\node[piece,fill=yellow!30,minimum width=7.5cm] at (0,-9.6) {$-U_3$};
+\node[piece,fill=pink!50,minimum width=2.5cm] at (7.5,-9.6) {$+U_3$};
+\draw[->] (7.5,-10.1) -- (7.5,-9.65); \node[cut,anchor=west] at (7.6,-9.88) {$M_3$};
+\node[left,font=\small] at (-0.2,-9.2) {$11$};
+\node[anchor=west,font=\footnotesize,align=left] at (10.3,-6.9) {same comparator circuit,\\ constant bits chosen by\\ $(b_1,b_0)$};
+\end{tikzpicture}
+\caption{Splitting the address line, drawn for 10 addresses. Top: the paper's four pieces with three hard-coded cuts. Middle: the one-comparator circuit, where the comparator's flag is $f=\mathbf{1}[x<\text{cut}]$ and the sign phase $Z_f$ puts the minus sign on the left piece, so the left piece is $-I$ for $\beta=0$ and $+iZ$ for $\beta=1$ (the mirror of the paper's order; reflecting the address line just replaces the cut $A$ by $Q-A$). Each line sets one coefficient: $1-2A/Q$ for $I$ and $1-2B/Q$ for $-iZ$. Bottom: the four-type circuit, with the same structure but four lines instead of two. Line $j$ carries $U_j=R_z(j\pi/2)$ (so $U_0=I$, $U_2=-iZ$, and $U_1,U_3$ are the new diagonal directions of Figure~\ref{fig:circle}) and has its own cut $M_j$. The tree is still a single comparator; it reads $b_1,b_0$ at the leaves.}
+\label{fig:cuts}
+\end{figure}
+
+\subsection{The one-comparator leaf and the fan-out of \texorpdfstring{$\beta$}{beta}}\label{app:leaf}
+
+With the branch qubit, bit \(j\) of the threshold is \(M_j(\beta)\), equal to \(A_j\) when \(\beta = 0\) and \(B_j\) when \(\beta = 1\). Each position falls into one of four cases, depending on the bits \(A_j\) and \(B_j\):
+
+\begin{center}
+\begin{tabular}{cclll}
+\hline
+\(A_j\) & \(B_j\) & \(M_j(\beta)\) & \(E_j = \mathbf{1}[x_j = M_j]\) & \(L_j = \mathbf{1}[x_j < M_j]\)\\
+\hline
+0 & 0 & \(0\) & \(\neg x_j\) & \(0\) (no qubit)\\
+1 & 1 & \(1\) & \(x_j\) & \(\neg x_j\)\\
+0 & 1 & \(\beta\) & \(x_j \oplus \neg\beta\) & \(\beta \wedge \neg x_j\)\\
+1 & 0 & \(\neg\beta\) & \(x_j \oplus \beta\) & \(\neg\beta \wedge \neg x_j\)\\
+\hline
+\end{tabular}
+\end{center}
+
+The first two rows are the ordinary leaves from before and do not touch \(\beta\). The last two are the new ones. In them, \(E_j\) is still built from CNOTs, but \(L_j\) is now an AND of \(\beta\) (or its negation) with \(\neg x_j\), so it needs a Toffoli-type gate (in our compiled circuits, a Gidney AND onto the fresh qubit \(L_j\)). This AND is the extra cost per differing leaf. We checked all four cases against \(\mathbf{1}[x_j = M_j(\beta)]\) and \(\mathbf{1}[x_j < M_j(\beta)]\) for every input.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{quantikz}
+\lstick{$\beta$} & \qw & \qw & \ctrl{2} & \qw & \ctrl{3} & \qw & \qw\\
+\lstick{$x_j$} & \ctrl{1} & \qw & \qw & \gate{X} & \ctrl{2} & \gate{X} & \qw\\
+\lstick{$\ket{0}$ ($E_j$)} & \targ{} & \gate{X} & \targ{} & \qw & \qw & \qw & \rstick{$x_j\oplus\neg\beta$}\\
+\lstick{$\ket{0}$ ($L_j$)} & \qw & \qw & \qw & \qw & \targ{} & \qw & \rstick{$\beta\wedge\neg x_j$}
+\end{quantikz}
+\qquad\qquad
+\begin{quantikz}
+\lstick{$\beta$} & \qw & \ctrl{2} & \gate{X} & \ctrl{3} & \gate{X} & \qw\\
+\lstick{$x_j$} & \ctrl{1} & \qw & \gate{X} & \ctrl{2} & \gate{X} & \qw\\
+\lstick{$\ket{0}$ ($E_j$)} & \targ{} & \targ{} & \qw & \qw & \qw & \rstick{$x_j\oplus\beta$}\\
+\lstick{$\ket{0}$ ($L_j$)} & \qw & \qw & \qw & \targ{} & \qw & \rstick{$\neg\beta\wedge\neg x_j$}
+\end{quantikz}}
+\caption{The two leaves that read $\beta$. Left: $A_j=0$, $B_j=1$, so $M_j=\beta$. $E_j$ is $x_j$ copied, flipped, and XORed with $\beta$; $L_j$ is a Toffoli on $\beta$ and $\neg x_j$ (the $X$ gates before and after turn $x_j$ into $\neg x_j$ for the Toffoli and restore it). Right: $A_j=1$, $B_j=0$, so $M_j=\neg\beta$. Here $\beta$ is also flipped around the Toffoli. For $\beta=0$ both reduce to the constant leaves with $M_j=A_j$, and for $\beta=1$ to the leaves with $M_j=B_j$.}
+\label{fig:leafbeta}
+\end{figure}
+
+Every leaf where \(A_j\ne B_j\) reads \(\beta\), and several of them sit in the same layer. If they all read the one qubit \(\beta\), they would have to queue. Instead we first make one private copy of \(\beta\) per such leaf with a doubling tree of CNOTs: each existing copy (and \(\beta\) itself) copies onto a fresh qubit in each round, so \(k\) copies take \(\lceil\log_2(k+1)\rceil\) rounds. The copies hold the same value as \(\beta\) in every branch, so they stay entangled with it and are erased by running the fan-out backwards at the end, like the rest of the workspace.
+
+\begin{figure}[htbp]
+\centering
+\begin{quantikz}
+\lstick{$\ket{0}$ ($\beta^{(4)}$)} & \qw & \qw & \targ{} & \qw\\
+\lstick{$\ket{0}$ ($\beta^{(2)}$)} & \qw & \targ{} & \qw & \qw\\
+\lstick{$\beta$} & \ctrl{1} & \ctrl{-1} & \ctrl{-2} & \qw\\
+\lstick{$\ket{0}$ ($\beta^{(1)}$)} & \targ{} & \ctrl{1} & \qw & \qw\\
+\lstick{$\ket{0}$ ($\beta^{(3)}$)} & \qw & \targ{} & \qw & \qw
+\end{quantikz}
+\caption{Fan-out of the branch qubit into four private copies, $\beta^{(1)}$ to $\beta^{(4)}$, one for each leaf that reads it. Round 1 makes one copy, round 2 doubles the number of holders, and round 3 makes the last copy, so three rounds for four copies. For $m=35$ and a typical angle about half of the 35 leaves (17) differ, so the fan-out takes $\lceil\log_2 18\rceil=5$ rounds, on top of the $\log_2 m$ levels of the tree.}
+\label{fig:fanout}
+\end{figure}
+
+
+\subsection{The four-type leaf}\label{app:leaf4}
+
+Each of the four lines carries a gate $U_j$ and its negative, so its two pieces are opposite points on the circle of eighth roots of unity (Figure~\ref{fig:circle}). A point $z$ stands for the data gate $\mathrm{diag}(\bar z,z)$, so the point $+i$ is the gate $-iZ$ and the point $-i$ is $+iZ$. The phase $\omega^{-j}$ in $U_j$ comes from $T^\dagger$ and $S^\dagger$ on the branch qubits, and the data qubit itself only sees a controlled-$S$ and a $CZ$ (that is, $S^{\,j}$).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,lab/.style={font=\small,align=center}]
+\draw[thick] (0,0) circle (2.3);
+\draw[orange!80!black,very thick] (2.3,0) -- (-2.3,0);
+\draw[green!50!black,very thick] ({2.3*cos(45)},{2.3*sin(45)}) -- ({-2.3*cos(45)},{-2.3*sin(45)});
+\draw[red!70!black,very thick] (0,2.3) -- (0,-2.3);
+\draw[violet!80!black,very thick] ({2.3*cos(135)},{2.3*sin(135)}) -- ({-2.3*cos(135)},{-2.3*sin(135)});
+\foreach \k in {0,...,7} \fill ({2.3*cos(45*\k)},{2.3*sin(45*\k)}) circle (2.5pt);
+\node[lab,anchor=west] at (2.5,0) {$\omega^0=1$\\ $+I$};
+\node[lab,anchor=south west] at (1.75,1.75) {$\omega^1$\\ $+R_z(\pi/2)$};
+\node[lab,anchor=south] at (0,2.5) {$\omega^2=i$\\ $-iZ$};
+\node[lab,anchor=south east] at (-1.75,1.75) {$\omega^3$\\ $+R_z(3\pi/2)$};
+\node[lab,anchor=east] at (-2.5,0) {$\omega^4=-1$\\ $-I$};
+\node[lab,anchor=north east] at (-1.75,-1.75) {$\omega^5=(\omega^3)^\dagger$\\ $-R_z(\pi/2)$};
+\node[lab,anchor=north] at (0,-2.5) {$\omega^6=-i$\\ $+iZ$};
+\node[lab,anchor=north west] at (1.75,-1.75) {$\omega^7=\omega^\dagger$\\ $-R_z(3\pi/2)$};
+% legend
+\node[anchor=west,font=\small] at (5.6,1.5) {\textcolor{orange!80!black}{\rule[0.5ex]{0.6cm}{1.5pt}} line $j=0$ ($b_1b_0=00$): $\pm U_0$};
+\node[anchor=west,font=\small] at (5.6,0.7) {\textcolor{green!50!black}{\rule[0.5ex]{0.6cm}{1.5pt}} line $j=1$ ($b_1b_0=01$): $\pm U_1$};
+\node[anchor=west,font=\small] at (5.6,-0.1) {\textcolor{red!70!black}{\rule[0.5ex]{0.6cm}{1.5pt}} line $j=2$ ($b_1b_0=10$): $\pm U_2$};
+\node[anchor=west,font=\small] at (5.6,-0.9) {\textcolor{violet!80!black}{\rule[0.5ex]{0.6cm}{1.5pt}} line $j=3$ ($b_1b_0=11$): $\pm U_3$};
+\end{tikzpicture}
+\caption{The eight directions of the four-type encoding. Each coloured chord is one line: its two ends are $+U_j$ and $-U_j$, opposite points on the circle (the minus sign comes from the comparator's flag). The label at a point $z$ gives its value $\omega^k$ and the data gate $\mathrm{diag}(\bar z,z)$ it stands for, where $U_j=R_z(j\pi/2)=\mathrm{diag}(\omega^{-j},\omega^{j})$ and $R_z(\pi/2)=e^{-i\pi/4}S$. The paper's circuit and the one-comparator circuit use only the horizontal and vertical chords; the four-type circuit adds the two diagonal chords.}
+\label{fig:circle}
+\end{figure}
+
+In the four-type circuit, two branch qubits $b_0,b_1$ pick the type $j=b_0+2b_1$, and each type has its own threshold $M_j$. Bit $k$ of the threshold is therefore a function of $(b_0,b_1)$, given by its four values $t_0,t_1,t_2,t_3$ (bit $k$ of $M_0,\dots,M_3$). Any such function can be written as
+\[
+M_k(b_0,b_1)=c\;\oplus\;a_0\,b_0\;\oplus\;a_1\,b_1\;\oplus\;a_g\,g,\qquad g=b_1\wedge b_0,
+\]
+with $c=t_0$, $a_0=t_0\oplus t_1$, $a_1=t_0\oplus t_2$ and $a_g=t_0\oplus t_1\oplus t_2\oplus t_3$. If all four values agree, the leaf is constant and is one of the two ordinary leaves. Otherwise the leaf first computes the threshold bit into a scratch qubit $mk$ with one CNOT per nonzero coefficient (plus an $X$ if $c=1$), then does the usual leaf work, and finally erases $mk$ again (Figure~\ref{fig:leaf4}). The AND $g=b_1\wedge b_0$ is computed once, and $b_0$, $b_1$ and $g$ are each fanned out into private copies for the leaves, as in Figure~\ref{fig:fanout}. We checked the leaf against $\mathbf{1}[x_j=M_j]$ and $\mathbf{1}[x_j<M_j]$ for all 16 patterns of $(t_0,\dots,t_3)$ and all inputs.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{quantikz}
+\lstick{$b_0$} & \ctrl{3} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \ctrl{3} & \qw\\
+\lstick{$b_1$} & \qw & \ctrl{2} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \ctrl{2} & \qw & \qw\\
+\lstick{$g$} & \qw & \qw & \ctrl{1} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \ctrl{1} & \qw & \qw & \qw\\
+\lstick{$\ket{0}$ ($mk$)} & \targ{} & \targ{} & \targ{} & \gate{X^{c}} & \qw & \ctrl{2} & \qw & \ctrl{1} & \qw & \qw & \gate{X^{c}} & \targ{} & \targ{} & \targ{} & \rstick{$\ket{0}$}\\
+\lstick{$x_j$} & \qw & \qw & \qw & \qw & \gate{X} & \ctrl{1} & \gate{X} & \targ{} & \gate{X} & \qw & \qw & \qw & \qw & \qw & \rstick{$E_j=x_j\oplus M\oplus1$}\\
+\lstick{$\ket{0}$ ($L_j$)} & \qw & \qw & \qw & \qw & \qw & \targ{} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \rstick{$L_j=M\wedge\neg x_j$}
+\end{quantikz}}
+\caption{One four-type leaf with all three coefficients nonzero (a term is simply left out if its coefficient is 0, and $X^{c}$ means an $X$ only if $c=1$). Left: the threshold bit $M=c\oplus a_0b_0\oplus a_1b_1\oplus a_gg$ is built on the scratch qubit $mk$. Middle: $L_j$ is a Toffoli on $mk$ and $\neg x_j$ (the $X$ gates turn $x_j$ into $\neg x_j$ around it), and $x_j$ is then turned in place into $E_j=x_j\oplus M\oplus1$. Right: $mk$ is erased by repeating its CNOTs in reverse, so $mk$ returns to $\ket{0}$ and can be reused. The qubits $b_0$, $b_1$, $g$ shown here are the leaf's private copies.}
+\label{fig:leaf4}
+\end{figure}
+
+\paragraph{Cost and the qubit--depth trade-off.} A four-type leaf needs one scratch qubit, up to three CNOTs to build $M$, and the same single AND for $L_j$ as the one-comparator leaf. The fan-out is now of three qubits instead of one, and the number of copies is a free choice. With one copy of each, every leaf queues on the same qubits: in our compiler at $m=19$ this gave 95 qubits but depth 1{,}577. With a private copy per leaf it gives 149 qubits and depth 431. The numbers in Table~\ref{tab:lineage} use the second setting.
+
+\section{The Gidney AND, with and without measurement}\label{app:and}
+
+An AND onto a fresh qubit is the basic operation of the comparator trees. Figure~\ref{fig:and} compares the two ways of doing it. In both, qubits $a,b$ are the controls, $t$ starts in $\ket{0}$ and ends holding $a\wedge b$, and a later gate $U$ uses $t$ as a control. After that, $t$ has to be returned to $\ket{0}$.
+
+\begin{figure}[t]
+\centering
+\textbf{(a) Toffoli to compute, Toffoli to uncompute}\\[4pt]
+\resizebox{0.55\linewidth}{!}{%
+\begin{quantikz}
+\lstick{$a$} & \ctrl{2} & \qw & \qw & \ctrl{2} & \qw\\
+\lstick{$b$} & \ctrl{1} & \qw & \qw & \ctrl{1} & \qw\\
+\lstick{$\ket{0}$ ($t$)} & \targ{} \gategroup[2,steps=1,style={dashed,inner sep=2pt},label style={label position=below,yshift=-0.55cm}]{\scriptsize 7 $T$} & \ctrl{1} & \qw & \targ{} \gategroup[2,steps=1,style={dashed,inner sep=2pt},label style={label position=below,yshift=-0.55cm}]{\scriptsize 7 $T$} & \rstick{$\ket{0}$}\\
+\lstick{$c$} & \qw & \gate{U} & \qw & \qw & \qw
+\end{quantikz}}
+
+\vspace{10pt}
+\textbf{(b) Gidney AND: 4 $T$ gates to compute, measurement to uncompute}\\[4pt]
+\resizebox{\linewidth}{!}{%
+\begin{quantikz}
+\lstick{$a$} & \qw & \qw & \ctrl{2} & \qw & \targ{} & \qw & \gate{T^\dagger} & \targ{} & \qw & \qw & \qw & \qw & \qw & \qw & \ctrl{1} & \qw\\
+\lstick{$b$} & \qw & \qw & \qw & \ctrl{1} & \qw & \targ{} & \gate{T^\dagger} & \qw & \targ{} & \qw & \qw & \qw & \qw & \qw & \control{} & \qw\\
+\lstick{$\ket{0}$ ($t$)} & \gate{H} & \gate{T} & \targ{} & \targ{} & \ctrl{-2} & \ctrl{-1} & \gate{T} & \ctrl{-2} & \ctrl{-1} & \gate{H} & \gate{S} & \ctrl{1} & \gate{H} & \meter{} & \cwbend{-1} & \\
+\lstick{$c$} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \gate{U} & \qw & \qw & \qw & \qw
+\end{quantikz}}
+\caption{Computing $a\wedge b$ into a fresh qubit $t$, using it once as a control for a gate $U$ on $c$, then erasing it. (a) A Toffoli to compute and another to uncompute, 7 $T$ gates each, 14 in total. (b) Gidney's temporary AND. Compute: prepare $t$ in $T\ket{+}$ ($H$, $T$), a short network of CNOTs, $T^\dagger$ on $a$ and $b$, $T$ on $t$, and a final $H$ and $S$ on $t$, for 4 $T$ gates. Uncompute: apply $H$ to $t$ and measure it. If the outcome is 1, a $CZ$ on $a,b$ removes the leftover phase; if it is 0, nothing is applied. The uncompute uses no $T$ gates. The double line is the classical outcome, which controls the $CZ$.}
+\label{fig:and}
+\end{figure}
+
+\paragraph{Why the uncompute works.} After $H$, the measurement outcome $r$ is random, but the post-measurement state is the original state times a phase $(-1)^{r\,ab}$ on the branches where both controls are 1. For $r=0$ that phase is trivial. For $r=1$ it is exactly the phase of a $CZ$ on $a$ and $b$, so applying that $CZ$ restores the state. Both outcomes lead to the same final state, so the circuit stays deterministic. This only works because $t$ started in $\ket{0}$, which is true for every AND in the comparator trees.
+
+\paragraph{What it costs.} The trick removes 10 of the 14 $T$ gates of a compute-uncompute pair. In exchange, the circuit contains a measurement and a gate that depends on its result. That correction must be applied before the next level of the tree is uncomputed, so each level takes three sequential layers (Hadamard, measure, $CZ$), the wait our first depth counts missed (Section~3.2).
+
+\end{document}

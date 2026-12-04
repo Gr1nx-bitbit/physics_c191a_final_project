@@ -1,0 +1,21 @@
+[ 1/18] PASS   2.1s  comparator exhaustive, m<=8  [E002]
+[ 2/18] PASS  46.8s  block encoding vs dense simulation  [E003/E004]
+[ 3/18] PASS   2.4s  rounding constants and closed form  [E005]
+[ 4/18] PASS   0.5s  one-comparator, beta-controlled threshold  [E006]
+[ 5/18] PASS   0.1s  Toffoli and AND gadgets  [E108]
+[ 6/18] PASS   0.1s  gate unit tests (compiler)  [E100]
+[ 7/18] PASS   4.6s  four-type circuit, gate level  [E250]
+[ 8/18] PASS   1.1s  four-type simulation vs closed form  [E502]
+[ 9/18] PASS   0.2s  four-type resources, m=19  [E252]
+[10/18] PASS   0.7s  one-comparator vs four-type resources  [E502]
+[11/18] PASS   1.4s  error-constant lemmas  [E500]
+[12/18] PASS   0.2s  adders (ripple and lookahead)  [E300/E301]
+[13/18] PASS   0.3s  wide-gate comparator, exhaustive  [E800]
+[14/18] PASS   0.9s  runtime model consistency  [E700]
+[15/18] PASS   4.1s  exact channel counts, depth 1-2  [E240]
+[16/18] PASS   0.0s  lower-bound table  [E008/E243]
+[17/18] PASS  45.7s  circuit-count DP, forced depth  [E600]
+[18/18] PASS         ledger integrity  (105 entries, 175 script references)
+
+18 passed, 0 failed, 111 s total
+exit=0

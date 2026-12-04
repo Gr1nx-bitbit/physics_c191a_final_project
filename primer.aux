@@ -1,0 +1,40 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Setup and notation}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}The one-comparator leaf is already an ANF}{1}{section.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces The one-comparator lookup in ANF form. The four ``leaf circuits'' are the four values of $(c,a)$.}}{2}{table.1}\protected@file@percent }
+\newlabel{tab:one}{{1}{2}{The one-comparator lookup in ANF form. The four ``leaf circuits'' are the four values of $(c,a)$}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Two branch qubits: the naive multiplexer}{2}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Expanding the multiplexer into the ANF}{2}{section.4}\protected@file@percent }
+\newlabel{eq:anf}{{1}{2}{Expanding the multiplexer into the ANF}{equation.1}{}}
+\newlabel{eq:coeffs}{{2}{2}{Expanding the multiplexer into the ANF}{equation.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{What the coefficients mean.}{3}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}All sixteen patterns}{3}{section.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces All sixteen four-card patterns. Two are constant, six reduce to a single wire or its negation, and eight are genuine XORs that need the scratch qubit.}}{3}{table.2}\protected@file@percent }
+\newlabel{tab:sixteen}{{2}{3}{All sixteen four-card patterns. Two are constant, six reduce to a single wire or its negation, and eight are genuine XORs that need the scratch qubit}{table.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}The lookup circuit}{4}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Build $M$ on the scratch}{4}{subsection.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Use $M$ in the comparison}{4}{subsection.6.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces One four-type leaf with all three coefficients nonzero. Left: $M$ is built on the scratch qubit $mk$. Middle: $L=M\wedge \neg x$ is a Toffoli on $mk$ and the temporarily flipped $x$, and $x$ is turned in place into $E=x\oplus M\oplus 1$. Right: $mk$ is erased by repeating its CNOTs in reverse. A term is omitted if its coefficient is zero, and $X^c$ means an $X$ only when $c=1$. The $b_0,b_1,g$ wires shown here are the leaf's private copies.}}{5}{figure.1}\protected@file@percent }
+\newlabel{fig:leaf}{{1}{5}{One four-type leaf with all three coefficients nonzero. Left: $M$ is built on the scratch qubit $mk$. Middle: $L=M\wedge \neg x$ is a Toffoli on $mk$ and the temporarily flipped $x$, and $x$ is turned in place into $E=x\oplus M\oplus 1$. Right: $mk$ is erased by repeating its CNOTs in reverse. A term is omitted if its coefficient is zero, and $X^c$ means an $X$ only when $c=1$. The $b_0,b_1,g$ wires shown here are the leaf's private copies}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Erase the scratch}{5}{subsection.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Cost compared with the naive leaf}{5}{subsection.6.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Worked example: $t=(0,1,0,0)$}{5}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Build the scratch}{6}{subsection.7.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces The scratch holds the correct card on every line. On line $3$ the $g$ CNOT flips the $b_0$ contribution back off; this is the ``line 3 fix-up.''}}{6}{table.3}\protected@file@percent }
+\newlabel{tab:build}{{3}{6}{The scratch holds the correct card on every line. On line $3$ the $g$ CNOT flips the $b_0$ contribution back off; this is the ``line 3 fix-up.''}{table.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Use the scratch}{6}{subsection.7.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Gate-by-gate trace on line $1$ with $x=0$. The final state has $E=0$, $L=1$, and the scratch back at zero.}}{6}{table.4}\protected@file@percent }
+\newlabel{tab:trace}{{4}{6}{Gate-by-gate trace on line $1$ with $x=0$. The final state has $E=0$, $L=1$, and the scratch back at zero}{table.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces The lookup gives the right card on all four branches simultaneously.}}{7}{table.5}\protected@file@percent }
+\newlabel{tab:example}{{5}{7}{The lookup gives the right card on all four branches simultaneously}{table.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Two more examples}{7}{section.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Parity: $t=(0,1,1,0)$.}{7}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Constant: $t=(1,1,1,1)$.}{7}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{XNOR: $t=(1,0,0,1)$.}{7}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {9}Why a scratch qubit, and why uncompute it?}{8}{section.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {10}The construction in one paragraph}{8}{section.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {A}Where this lives in the code}{8}{appendix.A}\protected@file@percent }
+\gdef \@abspage@last{8}
