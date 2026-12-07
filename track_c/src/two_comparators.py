@@ -64,6 +64,15 @@ def m_two(eps):
     return math.ceil(math.log2(math.sqrt(2) * 5 / eps))
 
 
+def m_two_opt(eps):
+    """With optimized rounding. This lattice at m bits is the companion
+    project's single-comparator lattice at m - 1 bits, whose worst-case
+    constant is proved: c <= 2.0 (m - 1 <= 22, interval arithmetic) and
+    c <= 2.003 (m - 1 >= 23) (their E500, E501). So E <= 4.006 / 2^m.
+    Our own sampled constant, 3.97 (worst_C(True)), agrees."""
+    return math.ceil(math.log2(4.006 / eps))
+
+
 def stats(g, nq):
     ct = to_clifford_t(g, True, nq, gidney=True)
     return {"t_depth": depth(ct, lambda n: n in ("T", "Tdg")),

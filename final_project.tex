@@ -2,15 +2,19 @@
 \usepackage[margin=1in]{geometry}
 \setlength{\emergencystretch}{3em}
 \usepackage{graphicx} % Required for inserting images
+\graphicspath{{track_a/figures/}}
 \usepackage{amsmath}
 \usepackage{braket}
 \usepackage{tikz}
 \usepackage{hyperref}
 \usetikzlibrary{quantikz2}
+\usepackage{dsfont}
+\usepackage{booktabs}
+\usepackage{subcaption}
 
-\title{Final Project Writeup}
-\author{The One}
-\date{November 2026}
+\title{Depth Optimal Quantum Compilation Project}
+\author{Casey Kozel, Mara Lovrić, Ajla Trumić}
+\date{December 2026}
 
 \begin{document}
 
@@ -18,92 +22,151 @@
 
 \section{Introduction}
 
-\quad Quantum algorithms are written with arbitrary single-qubit rotations like \(R_z(\theta)\) as well as entanglement processes, but the hardware we have access to only natively supports a small gate set such as \( \{H, T, \text{CNOT}\} \). Thus, we can only approximate arbitrary unitaries on quantum states to within an error \(\varepsilon\).
+\quad Quantum algorithms are written with arbitrary single-qubit rotations like \(R_z(\theta)\) as well as entanglement processes, but the hardware we have access to only natively supports a small gate set such as \( \{H, S, T, \text{CNOT}\} \). Thus, we can only approximate arbitrary unitaries on quantum states to within an error \(\varepsilon\).
 
 The cost we care about is depth. Gates on different qubits can run in parallel, so just as in classical computing, what matters is the serial runtime, i.e.\ how many time steps the circuit takes. Fewer steps means less time for errors to accumulate, which leads us to ask the question: how shallow can we make the compiled circuit as \(\varepsilon\) shrinks, and is there a limit?
 
-Solovay and Kitaev showed in 1997 that any gate can be approximated using \textit{any universal gate set}, but that it could only be done with polylogarithmic depth in \(1/\varepsilon\). Kitaev, Shen, and Vyalyi (KSV) later reduced this bound to \(\log^2 \log(1/\varepsilon)\) by using the somewhat involved techniques of Fourier transforms, modular arithmetic, and phase kickbacks. More recently, Kim achieved constant depth given access to a catalyst state (Kim proved this over the Clifford\(+T\) gate set), but once the cost of preparing the catalyst is included, the end-to-end depth is again \(O(\log\log(1/\varepsilon))\).
+Solovay and Kitaev showed in 1997 that any gate can be approximated using \textit{any universal gate set}, but that it could only be done with polylogarithmic depth in \(1/\varepsilon\) \cite{dawson2006}. Kitaev, Shen, and Vyalyi (KSV) \cite{kitaev2002} later reduced this bound to \(\log^2 \log(1/\varepsilon)\) by using the somewhat involved techniques of Fourier transforms, modular arithmetic, and phase kickbacks. More recently, Kim \cite{kim2026} achieved constant depth given access to a catalyst state (Kim proved this over the Clifford\(+T\) gate set), but once the cost of preparing the catalyst is included, the end-to-end depth is again \(O(\log\log(1/\varepsilon))\).
 
-Vasconcelos gets the same depth as Kim but by using a different approach. While this new method asymptotically reaches the same bound as Kim, it still lacks concrete constants for practical settings. That is, even if we have \(\log\log(1/\varepsilon)\) depth blow-up, the constants attached might not make this practically feasible.
+Vasconcelos \cite{vasconcelos2026} gets the same depth as Kim but by using a different approach. While this new method asymptotically reaches the same bound as Kim, it still lacks concrete constants for practical settings. We calculate and then improve upon these constants by adding a couple of tricks and architectural changes.
+
+\section*{AI Disclosure Statement}
+
+\quad Claude (Anthropic) was used throughout the project, mainly through Claude Code. It helped us implement our ideas as code: it wrote the compiler and simulator, built the circuits for each construction, and counted the qubits, \(T\) gates, \(T\)-depth and total depth reported here. We drew the circuit and encoding diagrams by hand beforehand to build our own understanding, and Claude then generated the final figures and plots from those drawings and from the counted data. Claude was also used for literature searches, for checking error constants, and for writing support: adding citations, fixing typos, and revising the Results and Discussion sections through iterative exchanges in which we supplied the technical content, structure and intended emphasis. The research question, the choice of gridsynth as the baseline, and the overall organization of the paper came from us. The authors reviewed the paper and take responsibility for its claims. [CONFIRM OR EDIT: we independently checked the mathematical arguments, citations, and numbers included in the paper.]
 
 \section{Background}
 
 \subsection{Changing the state of a qubit}
 
-\quad Ultimately, an arbitrary unitary on a single qubit is a rotation of it through Hilbert space. We can think of the states of a qubit as points on the Bloch sphere, geometrically, or algebraically through the probability amplitudes attached to each state a qubit can inhabit. In any case, the problem of changing the state of a qubit reduces to using \(R_z(\theta)\) and the Hadamard conjugation thereof. This is enough for us to reach any state to within some arbitrary error, \(\varepsilon\). Technically, we cannot reach all angles exactly since \( \theta \) is a continuous parameter and we only have access to a finite set of gates, but as long we get close enough, it's good enough for practical purposes.
+\quad Ultimately, an arbitrary unitary on a single qubit is a rotation of it through Hilbert space. We can think of the states of a qubit as points on the Bloch sphere, geometrically as phasors in complex planes, or algebraically through the probability amplitudes attached to each state a qubit can inhabit. In any case, the problem of changing the state of a qubit reduces to using \(R_z(\theta)\) and the Hadamard conjugation thereof. This is enough for us to reach any state to within some arbitrary error, \(\varepsilon\). Technically, we cannot reach all angles exactly since \( \theta \) is a continuous parameter and we only have access to a finite set of gates, but ``close" is good enough for practical purposes.
 
-To judge how effectively (that is, using as few resources as possible) we can compile arbitrary unitaries, we lay out three categories:
+To judge how effectively we can compile arbitrary unitaries (that is, using as few resources as possible), we lay out three categories:
 
-\begin{itemize}
+\begin{enumerate}
     \item \(T\)-count: the total number of T gates used in the circuit. \(T\)-gates are what make the Clifford set universal, but they are also the most expensive gate to implement which makes them a good benchmark for performance.
-    \item \(T\)-depth: the amount of \(T\) gates used in sequence - this is akin to runtime in classical computing.
+    \item \(T\)-depth: the amount of \(T\) gates used in sequence - this is akin to runtime / time-complexity in classical computing.
     \item width: the amount of extra qubits needed to perform the rotation on our single data qubit. This is akin to space-complexity in classical computing.
-\end{itemize}
+\end{enumerate}
 
 The question for this project is how these trade off as \(\varepsilon\) shrinks. The two methods below sit at opposite ends.
 
 \subsection{Gridsynth: one qubit, one long sequence}
 
-\quad Gridsynth is the standard way to compile \(R_z(\theta)\) into Clifford\(+T\). It uses no extra qubits with the whole computation happening on the single data qubit as a long sequence of \(H\), \(S\) and \(T\) gates.  The idea is that the unitaries a Clifford\(+T\) circuit can build exactly have a simple algebraic form, so compiling reduces to searching for the unitary closest to the target angle, which a classical computer can do quickly, and then reading off the gate sequence. This takes about \(3\log_2(1/\varepsilon)\) \(T\) gates, which is the best possible for any method without extra qubits.
+\quad Gridsynth \cite{ross2016} is the standard way to compile \(R_z(\theta)\) into Clifford\(+T\). It uses no extra qubits with the whole computation happening on the single data qubit as a long sequence of \(H\), \(S\) and \(T\) gates.  The idea is that the unitaries a Clifford\(+T\) circuit can build exactly have a simple algebraic form, so compiling reduces to searching for the unitary closest to the target angle. A classical computer can do this quickly which leaves us with reading off the gate sequence. This takes about \(3\log_2(1/\varepsilon)\) \(T\) gates, which is the best possible for any method without extra qubits i.e. constant space.
 
-Because every gate acts on the same qubit, each one has to wait for the one before it, so the \(T\)-depth is as large as the \(T\)-count. Gridsynth is maximally serial , width 1 (constant space), and depth growing like \(\log(1/\varepsilon)\). A more detailed account of how gridsynth finds its grid point is in Appendix~\ref{app:gridsynth}.
+Because every gate acts on the same qubit, each one has to wait for the one before it, so the \(T\)-depth is equivalent to \(T\)-count. Gridsynth is maximally serial, width 1 (constant space), and depth growing like \(\log(1/\varepsilon)\). A more detailed account of how gridsynth finds its grid point is in Appendix~\ref{app:gridsynth}.
 
 \subsection{Why gridsynth is the reference point}
 
-\quad Gridsynth is optimal among methods with no extra qubits, so any method that beats it on depth must pay for that saving with some new resource. Its costs are also known exactly and it is widely used in compilers, whereas the depth-optimal constructions only have asymptotic bounds. Finally, it produces circuits in the same Clifford\(+T\) gate set, so comparing \(T\)-count and depth is like for like.
+\quad Gridsynth is optimal among methods with no extra qubits, so any method that beats it on depth must pay for that saving with some new resource. Its costs are also known exactly and it is widely used in compilers, whereas the depth-optimal constructions only have asymptotic bounds. It also produces circuits in the same Clifford\(+T\) gate set as the Vasconcelos construction, so comparing \(T\)-count and depth is like for like.
 
-\subsection{Vasconcelos: delegate the phase to ancillas}
+\subsection{The Vasconcelos Construction}
 
-\quad Where Gridsynth approximates the rotation applied to the data qubit by a point in a grid and its corresponding gatestring, the Vasconcelos construction instead applies the rotation by computing the phase gates in parallel using ancillas whose superposition over bitstrings determines which controlled phase to apply. Vasconcelos' construction then uses Oblivious Amplitude Amplification (OAA) to approximate \(R_z(\theta)\). The Vasconcelos construction also has more than one source of error, whereas the error in Gridsynth comes solely from the grid point being an approximation of exact phase it is modelling.
+\quad Where Gridsynth approximates the rotation applied to the data qubit by a point in a grid and its corresponding gatestring, the Vasconcelos construction instead applies the rotation by computing phase gates in parallel using ancillas whose superposition over bitstrings determines which controlled phase to apply to the data qubit. Vasconcelos' construction then uses Oblivious Amplitude Amplification (OAA) \cite{berry2015} to approximate \(R_z(\theta)\). The Vasconcelos construction also has more than one source of error (one from discretizing the amount of gates we apply and one from an angle error), whereas the error in Gridsynth comes solely from the grid point being an approximation of the exact phase it is modeling.
 
 At the end of the day, the rotation we want to apply is determined solely by some phase \(e^{i\phi}\), which is a complex number (\(\phi = \theta /2\)). Any complex number can be written as a linear combination of a real and imaginary part. This is where the idea of the convex hull comes in: we can make complex numbers in the convex hull spanned by \(+1, -1, +i, -i\), where \(z =  p_0(+1) + p_1 (-1) + p_2(+i) + p_3(-i)\) subject to the conditions \(\sum_j p_j = 1\), \(p_j \ge 0\), and \(p_0 + p_1 = p_2 + p_3 = 1/2\), where the last condition is a choice of convenience that lets us easily compute any \(p_j\). This allows us to express a complex number \(z = \alpha e^{i\phi}\) as
 
 \begin{align*}
     z &= \alpha e^{i\phi} \\
     &= \alpha\cos\phi + i(\alpha\sin\phi) = p_0 \cdot 1 + p_1 \cdot(-1) + p_2 \cdot i + p_3 \cdot (-i) \\
-    &= (p_0 - p_1) + i(p_2 - p_3)
+    &= (p_0 - p_1) + i(p_2 - p_3).
 \end{align*}
 
-The constraints allow us to easily find the weights of the phases \(\pm1, \pm i\) for a \(\theta\) that we choose. While the \(p_j\) are exact, we only have access to a discrete number, \(m\), of ancillas (the address register). We have to introduce an approximate version of \(p_j\) using the fraction of bistrings assigned to applying a certain phase gate. This is a dyadic approximation which is one source of error in the Vasconcelos construction. This gives us \(2^m\) bitstrings and our \(p_j\) tell us what fraction of them should have \(\omega_j\) applied to them, where \( \omega_j \in \{\pm1, \pm i\} \), where
+The constraints allow us to easily find the weights of the phases \(\pm1, \pm i\) for a \(\theta\) that we choose. While the \(p_j\) are exact, we only have access to a discrete number, \(m\), of ancillas (the address register). We have to introduce an approximate version of \(p_j\) using the fraction of bistrings assigned to applying a certain phase gate, \(p_j \approx n_j / 2^m\). This is a dyadic approximation (approximating a number using an integer divided by 2 to some power) which is the first source of error in the Vasconcelos construction. This gives us \(2^m\) bitstrings and our \(p_j\) tell us what fraction of them should have \(\omega_j\) applied to them, where \( \omega_j \in \{\pm1, \pm i\} \), and
 
 \[
-\frac{p_j}{1} \to \frac{n_j}{2^m}
+\frac{p_j}{1} \to \frac{n_j}{2^m}.
 \]
 
 To apply the correct gate dependent on a specific bitstring, we use a threshold function circuit which tells us whether a bitstring is in a certain range and should thus apply a controlled gate to our data qubit \(\ket{\psi}\).
 
-While the convex hull gives us a scheme to encode the rotation gate, \(R_z(\theta)\), as a combination of phases applied to our ancillas, we can't construct any phase on the unit circle. The result is that some of our joint state gets mapped to a ``junk" state. To recover the full rotation to our data qubit, we use OAA.
-
-\quad Specifying an angle to precision \(\varepsilon\) takes about
+The reason we bother with the convex hull is because we can easily rewrite the rotation gate as
 
 \begin{align*}
-    \varepsilon &\approx 2^{-m} \\
-    \log_2 \varepsilon &\approx -m \\
-    \log_2 \frac{1}{\varepsilon} &\approx m \\
+    \alpha R_z(\theta) &=
+    \alpha\begin{pmatrix}
+        e^{-i\phi} & 0 \\
+        0 & e^{i\phi}
+    \end{pmatrix} \\
+    &=
+    \alpha\begin{pmatrix}
+        \cos\phi - i\sin\phi & 0 \\
+        0 & \cos\phi + i\sin\phi
+    \end{pmatrix} \\
+    &= \alpha\cos(\phi) \; \mathds{1} - i \cdot \alpha\sin(\phi) \; Z
 \end{align*}
 
-bits. Gridsynth feeds those bits through the data qubit one gate at a time. Vasconcelos instead spreads them across \(m\) extra qubits that are all processed in parallel. The construction has three steps, the first of which being to average simple gates. The rotation is a weighted mix of the identity and a \(Z\) gate, so we build \( \frac{1}{2} R_z(\theta)\) as an average. Put the \(m\) extra qubits into an equal superposition, so that each of the \(2^m\) addresses is one ``vote''. A comparator circuit decides, address by address, which simple gate to apply to the data qubit, with the number of votes for each gate set by the angle. Interfering the addresses back together leaves the average on the part of the state where the extra qubits return to \( \ket{0} \). This is called a block encoding: the gate we want appears as one block of a larger unitary, but scaled down by half. More extra qubits mean finer weights and less error.
+While the convex hull gives us a scheme to encode the rotation gate, \(R_z(\theta)\), as a combination of phases applied to our ancillas, we can't construct any phase on the unit circle. The result is that some of our joint state gets mapped to a ``junk" state. To recover the full rotation to our data qubit, we use OAA.
 
-The second step is to undo the factor of one half: oblivious amplitude amplification boosts the wanted block to certainty without knowing the input state, by running the circuit forward, backward and forward again with a reflection in between. Finally, we count the depth. The expensive parts include the comparator and the reflection. A tree of two-input Toffoli gates computes this in depth about \(\log m = \log\log(1/\varepsilon)\), and everything else takes a constant number of layers. If we allow Toffoli gates that act on \(\log(1/\varepsilon)\) qubits at once, the depth becomes constant. The paper also proves a matching lower bound: with gates of bounded size, nothing can be shallower than \(\log\log(1/\varepsilon)\).
+To sum it up, the construction has two steps:
 
-The trade is space for time. Gridsynth uses the least space and the most depth, and Vasconcelos uses the least depth and the most space, so the exact constants decide whether the construction is practical.
+\begin{enumerate}
+    \item Average simple gates: The rotation is a weighted mix of the identity and a \(Z\) gate, so we build \( \frac{1}{2} R_z(\theta)\) as an average. To actually do this we put the \(m\) qubits in the address register into an equal superposition, so that each of the \(2^m\) addresses is one ``vote" for which controlled gate to apply. A comparator circuit decides, address by address, which simple gate to apply to the data qubit, with the number of votes for each gate set determined by the angle. This leaves \(\ket{\psi}\) entangled with every address individually so we interfere the addresses using a second Hadamard transform to get an average rotated state and a junk state. This is what we call a block encoding: the gate we want appears as one block of a larger unitary, but scaled down by half (the factor of one half is a number we can choose that makes the second step give an exact compilation of \(R_z(\theta)\) assuming no error). More address qubits mean finer weights and less error.
+    \item Boost the desired state: OAA takes the wanted block to certainty without knowing the state of the data qubit. It does this via a variant on Grover's algorithm that rotates our state about subspaces instead of a single ``good state."
+\end{enumerate}
+
+ To benchmark the implementation, we count the depth. Gridsynth uses constant space and is maximally serial, while the Vasconcelos construction is asymptotically depth-optimal but uses \(\log(m)\) space. Calculating these constants allows us to evaluate the feasibility of this tradeoff.
 
 \subsection{The circuit for one rotation}
 
 \quad The pieces above fit together as follows (all diagrams are in Appendix~\ref{app:circuits}). A general single-qubit gate is \(R_z(\alpha)\,H\,R_z(\beta)\,H\,R_z(\gamma)\) (Figure~\ref{fig:euler}), so only \(R_z\) needs compiling. One rotation is the amplified circuit \(WRW^\dagger RW\) (Figure~\ref{fig:amp}), where \(R = I - 2\ket{0^m}\bra{0^m}\) reflects about the all-zero address and \(W = (I\otimes H^{\otimes m})\,\mathcal{P}\,(I\otimes H^{\otimes m})\) is the block encoding (Figure~\ref{fig:W}). The middle piece \(\mathcal{P}\) is where the comparators come in, and it is built from four parts (Figure~\ref{fig:P}):
 
 \begin{enumerate}
-    \item \emph{Thresholds.} The classical weights \(n_0,\dots,n_3\) give cumulative thresholds \(M_0 = n_0\), \(M_1 = n_0+n_1\), \(M_2 = n_0+n_1+n_2\). Three comparator trees (Appendix~\ref{app:comparator}) compute \(t_j = \mathbf{1}[x < M_j]\). Inside a tree, the merged ``smaller'' bit ends up on the root workspace qubit. That root is copied by a CNOT onto a dedicated threshold qubit \(t_j\), and the tree is then run in reverse so its workspace returns to \(\ket{0}\). The paper computes the three in sequence on a shared workspace. Running them in parallel costs more workspace but less depth.
-    \item \emph{Interval bits.} Since \(t_0 \le t_1 \le t_2\), four one-hot flags follow from CNOT and \(X\) gates alone: \(e_0 = t_0\), \(e_1 = t_1 \oplus t_0\), \(e_2 = t_2 \oplus t_1\), \(e_3 = 1 \oplus t_2\). Exactly one is 1, and it marks which interval the address lies in.
-    \item \emph{Apply the gates.} A \(Z\) on \(e_1\) gives \(-I\), \(S^\dagger\) on \(e_2\) followed by a CZ onto the data qubit gives \(-iZ\), and \(S\) on \(e_3\) followed by a CZ gives \(iZ\). Nothing is applied for \(e_0\), which gives \(I\).
-    \item \emph{Uncompute.} Running steps 1 and 2 backwards erases the thresholds, interval bits and comparator workspace, so only the data qubit and the address register have changed. This is what makes the block clean.
+    \item Comparing an address \(\ket{x}\) against a threshold value reduces to asking if \(x\) is less than or equal to any of the cumulative thresholds \(M_0 = n_0\), \(M_1 = n_0+n_1\), \(M_2 = n_0+n_1+n_2\). We compute the result onto a ``root" threshold bit and copy it out onto another workspace qubit (the workspace is just a collection of qubits we need for fanout, and operations such as ANDs). We do this because the original construction runs three comparators in sequence, each computing the answer to ``is \(x < M_j\)?" Appendix~\ref{app:comparator} details how a comparator actually computes the result. After the root is copied by a CNOT onto a dedicated threshold qubit \(t_j\), and the tree is then run in reverse so its workspace returns to \(\ket{0^a}\) where \(a\) is the number of workspace qubits needed to perform AND operations and pass results through layers of the tree. Our first improvement is running them in parallel which again trades space for depth.
+    \item An address \(\ket{x}\) can only ever be in one interval at a time (as illustrated in Figure~\ref{fig:two_type_encoding_a}) so we compute four one-hot flags \(e_0 = t_0\), \(e_1 = t_1 \oplus t_0\), \(e_2 = t_2 \oplus t_1\), \(e_3 = 1 \oplus t_2\) which marks the interval the address lies in.
+    \item Once we know what region an address lies in we can apply the corresponding gate to our data qubit. A \(Z\) on \(e_1\) gives \(-\mathds{1}\), and an \(S^\dagger\) on \(e_2\) followed by a CZ onto the data qubit gives \(-iZ\). An \(S\) on \(e_3\) followed by a CZ gives \(iZ\). Nothing is applied for \(e_0\), which gives \(\mathds{1}\).
+    \item This is a quantum algorithm after all, so we want to return our workspace qubits back to their original state. Running steps 1 and 2 backwards does this so only the data qubit and the address register have changed.
 \end{enumerate}
+
+\begin{figure}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  piece/.style={draw,minimum height=0.8cm,anchor=south west,font=\small,inner sep=0pt},
+  cut/.style={font=\footnotesize}]
+% --- paper: one line, three cuts
+\node[anchor=west,font=\small\bfseries] at (-0.2,4.4) {Paper: one line, four regions, three thresholds};
+\node[piece,fill=orange!30,minimum width=3cm] (p0) at (0,3.2) {$\mathds{1}$};
+\node[piece,fill=cyan!25,minimum width=2cm] (p1) at (3,3.2) {$-\mathds{1}$};
+\node[piece,fill=red!25,minimum width=3cm] (p2) at (5,3.2) {$-iZ$};
+\node[piece,fill=violet!30,minimum width=2cm] (p3) at (8,3.2) {$iZ$};
+\foreach \x/\l in {3/{n_0},5/{n_0+n_1},8/{n_0+n_1+n_2}} {
+  \draw[->] (\x,2.65) -- (\x,3.15);
+  \node[cut,below] at (\x,2.65) {$\l$};
+}
+\node[anchor=west,font=\footnotesize] at (10.3,3.6) {one comparator};
+\node[anchor=west,font=\footnotesize] at (10.3,3.25) {for each cut};
+\end{tikzpicture}
+\caption{The paper's four pieces with three hard-coded threshold values.}
+\label{fig:two_type_encoding_a}
+\end{figure}
 
 The reflection \(R\) is an AND of the \(m\) address bits, computed by a tree of Toffolis of the same shape (Figure~\ref{fig:R}). So every part of the circuit whose depth grows with precision is a tree over \(m\) bits, which gives depth \(O(\log m)\).
 
 \section{Methods}
 
-\quad Table~\ref{tab:lineage} shows how each change we made to the paper's circuit affected the cost of one amplified rotation at \(\varepsilon = 10^{-10}\). Rearranging the circuit (keeping the comparison trees alive across the rotation and running the three comparators in parallel) cuts the Toffoli layers from 276 to about 60, a factor of 4.6, and the total depth by about a factor of 4 (2{,}894 to 710), but it triples the number of qubits. The rest of this section goes through each row.
+\quad We focused on improving the comparator in the Vasconcelos construction as it is the most costly part and the one that deals with precision. The \(R\) operation also scales with the amount of address qubits and uses ANDs, but it isn't as easily improved upon? Table~\ref{tab:lineage} shows how each change we made to the paper's circuit affected the cost of one amplified rotation at \(\varepsilon = 10^{-10}\). We rearrange the circuit by running the three comparators in parallel. This cuts the \(T\)-depth from 828 to 180, a factor of 4.6, and the total depth from 3{,}834 to 843. However, doing so triples the number of workspace qubits. The rest of this section goes over how we get these results and then through each row.
+
+% \begin{table}[htbp]
+% \centering
+% \small
+% \begin{tabular}{@{}llrrrrr@{}}
+% \hline
+%  & Version & $m$ & Qubits & $T$ gates & $T$-depth & Depth \\
+% \hline
+% 0 & gridsynth (baseline) & -- & 1 & 103 & 103 & $\sim$265 \\
+% \hline
+% 1 & Paper as written & 38 & 189 & 18{,}172 & 1{,}066 & 2{,}894 \\
+% 2 & + rearranged (trees kept alive, in parallel) & 38 & 568 & 9{,}604 & 238 & 710 \\
+% 3 & + Gidney AND with measurement & 38 & 568 & 2{,}744 & 35 & 462 \\
+% 4 & + tight weights & 35 & 520 & 2{,}504 & 35 & 462 \\
+% 5 & + one comparator & 35 & 231 & 1{,}444 & 38 & 457 \\
+% 6 & + four-type encoding & 19 & 149 & 806 & 36 & 431 \\
+% \hline
+% \end{tabular}
+% \caption{Cost of one amplified $R_z$ at $\varepsilon = 10^{-10}$ as each change is added to the paper's circuit. Depth counts every gate layer, including the wait between a measurement and the gate it controls. $T$-depth assumes ancilla preparation is done ahead of time. Worst-case threshold patterns. Gridsynth's depth is its word length.}
+% \label{tab:lineage}
+% \end{table}
+
 
 \begin{table}[htbp]
 \centering
@@ -112,107 +175,493 @@ The reflection \(R\) is an AND of the \(m\) address bits, computed by a tree of 
 \hline
  & Version & $m$ & Qubits & $T$ gates & $T$-depth & Depth \\
 \hline
-0 & gridsynth (baseline) & -- & 1 & 103 & 103 & $\sim$265 \\
+0 & gridsynth (baseline) & -- & 1 & 103 & 103 & $\sim$262 \\
 \hline
-1 & Paper as written & 38 & 189 & 18{,}172 & 1{,}066 & 2{,}894 \\
-2 & + rearranged (trees kept alive, in parallel) & 38 & 568 & 9{,}604 & 238 & 710 \\
-3 & + Gidney AND with measurement & 38 & 568 & 2{,}744 & 35 & 462 \\
-4 & + tight weights & 35 & 520 & 2{,}504 & 35 & 462 \\
-5 & + one comparator & 35 & 231 & 1{,}444 & 38 & 457 \\
-6 & + four-type encoding & 19 & 149 & 806 & 36 & 431 \\
+1 & Paper as written & 38 & 337 & 32{,}788 & 828 & 3{,}834 \\
+2 & + rearranged (trees kept alive, in parallel) & 38 & 598 & 10{,}444 & 180 & 843 \\
+3 & + Gidney AND with measurement & 38 & 639 & 2{,}984 & 30 & 381 \\
+4 & + CNOT copies & 38 & 486 & 2{,}084 & 30 & 381 \\
+5 & + two-type encoding, optimized rounding & 36 & 355 & 1{,}588 & 30 & 375 \\
+6 & + four-type encoding & 20 & 236 & 822 & 28 & 365 \\
+\hline
+7 & + measure and retry instead of amplifying & 11 & 130 & 277 & 14.7 (40) & 230 \\
+8 & + 8 branches & 11 & 226 & 188 & 10.4 (36) & 165 \\
+9 & + mixing$^{\dagger}$ & 7 & 179 & 127 & 8.7 (25) & 137 \\
 \hline
 \end{tabular}
-\caption{Cost of one amplified $R_z$ at $\varepsilon = 10^{-10}$ as each change is added to the paper's circuit. Depth counts every gate layer, including the wait between a measurement and the gate it controls. $T$-depth assumes ancilla preparation is done ahead of time. Worst-case threshold patterns. Gridsynth's depth is its word length.}
+\caption{Cost of one $R_z$ at $\varepsilon = 10^{-10}$ as each change is added to the paper's circuit. Depth counts every gate layer, with one layer for each measurement and the gate it controls. $T$-depth assumes ancilla preparation is done ahead of time. Rows 1--6 use amplitude amplification and are the worst case over six angles. Rows 7--9 measure after one block encoding and retry on failure, so their costs are random. They are means over 80 random angles, with the 99th-percentile $T$-depth in parentheses, at the number of address qubits that minimizes mean $T$-depth. The expected number of attempts is 2.7, 1.6 and 1.6. Gridsynth's depth is its word length. $^{\dagger}$With mixing, the error is at most $\varepsilon$ for the average channel (diamond norm), not for each circuit.}
 \label{tab:lineage}
 \end{table}
 
-\subsection{Rearranging the circuit}
+\subsection{Compiling and simulating a circuit}
 
-\quad As written, each use of the block encoding \(W\) builds a comparator tree for each of the three thresholds, one after another. Each tree is computed, its root is copied out, and the tree is cleaned up before the next one starts. After SELECT, the whole sequence is run backwards to erase the thresholds. So every tree is built and torn down twice per \(W\), and the three trees wait for each other. The trees are the part of the circuit that grows with precision, so this is where most of the depth and \(T\) gates are, and none of this ordering is needed for the math to work. We changed the schedule without changing what the circuit computes:
+\quad We did not use a traditional library such as Qiskit or Cirq to simulate the circuit proposed in Vasconcelos' paper at low address qubit counts. Instead, we wrote our own small compiler and simulator, for two reasons:
 
-\begin{itemize}
-    \item \emph{Keep the trees alive across SELECT.} We compute the three trees once, copy their roots onto the threshold qubits, apply SELECT, and then uncompute each tree once. Each tree is now built half as often, which roughly halves the \(T\) gates (18{,}172 to 9{,}604).
-    \item \emph{Run the three trees in parallel.} They read the same address qubits but write to different workspace, so nothing forces them to run in sequence. This costs about three times the workspace but only the depth of one comparator.
-    \item \emph{Merge in one layer.} In a merge (Figure~\ref{fig:merge}) the equality AND and the less-than AND both use \(E_{\rm hi}\). Copying \(E_{\rm hi}\) with a CNOT lets both run in the same layer. This is a small gain (66 to 60 Toffoli layers).
-    \item \emph{Prune.} We drop the equality bits that are never used and fold away constant leaves (Appendix~\ref{app:comparator}), so those qubits and gates are never built.
-\end{itemize}
+\begin{enumerate}
+    \item Standard quantum computing libraries use a ``dense-vector" scheme meaning they store all $2^n$ amplitudes of an $n$-qubit circuit even for a qubit that never enters superposition and acts classically. As we will see, the comparison trees, the threshold and interval ancillas, and the uncompute workspace have many such ancillas. A sparse-vector scheme only keeps track of amplitudes that are non-zero which allows us to run simulations of circuits that have \(100+\) qubits in total, while only keeping track of \(\sim 10\) complex amplitudes.
+    \item The comparator circuit in the Vasconcelos construction, and in our improvements to it, is essentially a reversible classical circuit. The only qubits that enter superposition are the address register and the branch qubits, which we discuss in a later section. The system qubit is the target being rotated, and the workspace is just classical data computed from the address. So the state has at most $2^{m+b+1}$ nonzero amplitudes, where $m$ is the address width and $b$ is the number of branch qubits, instead of $2^n$.
+\end{enumerate}
 
-Together these cut the Toffoli layers from 276 to about 60 (a factor of 4.6) and the total depth from 2{,}894 to 710. The price is qubits: keeping three trees alive side by side raises the count from 189 to 568. This step trades space for time, the same trade the whole construction makes.
+Our results come from compiling a circuit with a specified number of address qubits \(m\) and counting the number of \(T\)-gates and total qubits used. Simulations were run at lower precision using the same compiler.
+
+A more detailed account of how our compiler and simulator works can be found in Appendix ~\ref{app:compilation_and_simulation} as well as on our GitHub repository at \url{https://github.com/Gr1nx-bitbit/physics_c191a_final_project}. The repository contains the compiler, simulator, counting scripts and the figure-generation code.
+
+\subsection{Even more parallelization}
+
+\quad The Vasconcelos construction parallelizes the compilation of an \(R_z\) gate, but as written in the paper, each use of the block encoding \(W\) builds a comparator tree for each of the three thresholds, computing and uncomputing one after another. The application of a specific gate on the data qubit between computation and uncomputation is called SELECT. To increase precision we need to add more qubits, and doing so makes the trees wider and therefore also deeper. This is the most costly step in the construction.
+
+\quad The most obvious change to improve on \(T\)-depth is to parallelize the circuit even more. We do this by running the comparator trees in parallel instead of waiting for one to finish before starting another. This costs roughly three times the amount of workspace qubits, but also cuts the depth of a comparison down by the about same amount. How we parallelized the comparator trees is described in Appendix~\ref{app:parallel_comparators}.
 
 \subsection{Cheaper AND gates with measurement}
 
-\quad After rearranging, almost all of the \(T\) gates sit in the comparator trees, and the trees are built from ANDs. A standard Toffoli costs 7 \(T\) gates, and every AND is computed once and uncomputed once, so each costs 14. Gidney (arXiv:1709.06648) gives a cheaper way when the target of the AND is a fresh qubit in \(\ket{0}\). That holds for every AND in our trees, because each merge writes to fresh workspace. Computing the AND this way costs 4 \(T\) gates. To uncompute it we apply a Hadamard to the target and measure it. If the outcome is 0 there is nothing to fix. If it is 1, the state has picked up a phase of \(-1\) on the branches where both controls are 1, and a CZ on the two controls removes it. The uncompute costs no \(T\) gates, and neither outcome disturbs the rest of the state, so the circuit is still deterministic. This takes an AND from 14 \(T\) gates to 4. Figure~\ref{fig:and} in Appendix~\ref{app:and} draws the two versions side by side.
+\quad While rearranging to run in parallel cuts \(T\)-depth, the comparators are still the most costly part of the circuit. They are built mostly from AND gates which are implemented using Toffolis. A standard Toffoli costs 7 \(T\) gates, and restoring our workspace qubits back to their initial state costs an additional 7 T gates to uncompute, totaling 14. Gidney \cite{gidney2018} provides a cheaper method (using 4 \(T\) gates) for computing and uncomputing ANDs when the target of the AND is a qubit in state \(\ket{0}\). This applies to every compute-uncompute pair of ANDs in our trees. To uncompute, we apply a Hadamard to the target qubit and measure it. If the outcome is 0 there is nothing to fix. If it is 1, the state has picked up a phase of \(-1\) and a CZ removes it. This reduces the cost of implementing an AND gate from 14 \(T\) gates to 4. Figure~\ref{fig:and} in Appendix~\ref{app:and} shows the compute-uncompute and Gidney method side by side.
 
-There are two costs. First, the circuit now contains measurements in the middle and a gate that depends on their result. It is no longer a purely unitary circuit, so the paper's lower bound does not cover it. Second, the CZ correction has to be applied before the next level of the tree is uncomputed, since the controls are themselves ANDs from lower levels. Each level of uncomputation therefore takes three sequential layers: Hadamard, measurement, then CZ. Our first depth counts left out this wait. An independent check caught it, and with the wait included the depths came out 1.4 to 1.8 times larger than we first reported.
-
-With Gidney's AND the \(T\) gates fall from 9{,}604 to 2{,}744 (3.5 times fewer), the \(T\)-depth from 238 to 35, and the total depth from 710 to 462. Without the wait for the measurement the depth would have been about 327, so the wait costs roughly 135 layers. The \(T\)-depth of 35 assumes that the fresh qubits can be prepared ahead of time, off the critical path.
+While this is an improvement in both \(T\)-count and \(T\)-depth, the circuit now contains measurements in the middle and a gate that depends on their result. Measurement is a non-unitary operation and can take a long time depending on the platform used to implement qubits. Vasconcelos' paper's lower bound only covers unitary circuits, so we can no longer apply it to the model which uses the Gidney AND gadget. Additionally, the CZ correction has to be applied before the next level of the tree is uncomputed, since the control qubits are themselves ANDs from lower levels. Each level of uncomputation therefore takes three sequential layers instead of one: Hadamard, measurement, then CZ which increases idle time and decoherence of our qubits.
 
 \subsection{Fewer address qubits}
 
-\quad The paper chooses the number of address qubits \(m\) from a general error bound, which gives \(m = 38\) at \(\varepsilon = 10^{-10}\). That bound is conservative. Using the paper's own exact formula for the error of the amplified circuit, and choosing the integer weights to minimize it, the same circuit reaches \(10^{-10}\) with \(m = 35\). We use 35 from here on, so that the later changes are not compared against a needlessly large baseline.
+\quad The paper chooses the number of address qubits \(m\) from a general error bound, which gives \(m = 38\) at \(\varepsilon = 10^{-10}\). We improve \(m\), not by changing any of our circuitry, but rather by adapting the classical algorithm by which we map from \(\vec{p} = (p_0, p_1, p_2, p_3)\) to \(\vec{n} = (n_0, n_1, n_2, n_3)\).
 
-\subsection{One comparator instead of three}
+With \(c = \cos(\theta/2)\) and \(s = \sin(\theta/2)\), the exact weights are
 
-\quad In the paper, the \(2^m\) addresses are cut into four consecutive pieces, and each piece gets one of the gates \(I\), \(-I\), \(-iZ\), \(iZ\). Four pieces need three cut points, and each cut point is a different hard-coded constant, so the circuit needs three different comparators. The comparators are the expensive part, so we looked for a way to need only one.
+\[
+  p = \left(\tfrac{1+c}{4},\ \tfrac{1-c}{4},\ \tfrac{1+s}{4},\ \tfrac{1-s}{4}\right).
+\]
 
-The four gates come in two pairs. The pair \(\{I, -I\}\) builds the cosine part of the rotation, and \(\{-iZ, iZ\}\) builds the sine part. A pair only needs one cut. For example, with 8 addresses and a cut at 2, addresses 0 and 1 get \(-I\) and addresses 2 to 7 get \(+I\), so the average is \((6-2)/8 = 0.5\) of \(I\). In general the coefficient is \(1 - 2A/Q\) for a cut at \(A\). So one cut sets the cosine and a second cut \(B\) sets the sine. To keep the two pairs apart, we add one branch qubit \(\beta\), in superposition, that says which pair an address belongs to. Half of the addresses carry the cosine pair and half carry the sine pair. That gives two constants instead of three.
+Lemma~2 of Vasconcelos \cite{vasconcelos2026} uses largest-remainder rounding:
+\begin{enumerate}
+  \item Set each \(n_j = \lfloor 2^m p_j \rfloor\).
+  \item Some units are left over, so that \(\sum_j n_j = 2^m\). Give them to the entries with the largest fractional parts.
+\end{enumerate}
 
-Two constants would still seem to need two comparators, but \(\beta\) is a qubit and the comparator can read it. A comparator checks the address against its constant one bit at a time. Instead of fixing each bit of the constant to 0 or 1, we say that bit \(j\) of the constant is the bit of \(A\) when \(\beta = 0\) and the bit of \(B\) when \(\beta = 1\). Where \(A\) and \(B\) agree, nothing changes. Where they differ, the leaf is wired to \(\beta\). The tree above the leaves is the same as before. SELECT also gets simpler: a \(Z\) on the comparator's flag, an \(S^\dagger\) on \(\beta\), and a CZ from \(\beta\) onto the data qubit (on the \(\beta = 1\) branch, the \(-i\) from \(S^\dagger\) and the \(Z\) from the CZ together apply \(-iZ\) to the data qubit, which is the sine pair).
+This optimizes the difference between any individual \(p_i\) and its corresponding \(n_i\). However, our new approximation strategy instead optimizes for the overall computational error, rather than the proximity between \(p_i\) and \(n_i\). 
 
-The extra cost is the branch qubit, a few fan-out copies of it, and an AND at each leaf where \(A\) and \(B\) differ. Figure~\ref{fig:cuts} contrasts the two ways of cutting the address line, and Appendix~\ref{app:leaf} draws these leaves and the fan-out. As a side effect, each pair now sees all \(2^m\) addresses instead of sharing them, so there are twice as many reachable values and the error constant improves from \(2\sqrt{2}\) to 2, about half a bit. Hindlycke and Larsson (arXiv:2404.05618) use a comparator with a phase kickback to rotate a qubit, without amplitude amplification. Ours adds the amplification and the branch qubit, so we describe it as a variant of known work. Compared with the circuit in row 4, this cuts the \(T\) gates from 2{,}504 to 1{,}444 (1.7 times fewer) and the qubits from 520 to 231 (2.3 times fewer), with the depth almost unchanged (462 to 457).
+The block the comparators build is
+\[
+  z = \frac{(n_0 - n_1) + i\,(n_2 - n_3)}{2^m} = \frac{a + ib}{2^m},
+  \qquad\text{with target } z^* = \tfrac12 e^{i\theta/2}.
+\]
+Splitting a pair as \(n_0 = 5\), \(n_1 = 3\) or as \(n_0 = 6\), \(n_1 = 4\) gives the same \(z\). So, the real choice is a point \((a,b)\) on a 2D integer lattice. The constraint \(\sum_j n_j = 2^m\) forces \(a \equiv b \pmod 2\), and every point with \(|a| + |b| \le 2^m\) and \(a \equiv b \pmod 2\) can be reached. The 2D lattice with this constraint applied can be thought of as an ``even sum" lattice. 
 
-\subsection{Four kinds of votes}
+Our updated method is as follows:
 
-\quad The one-comparator circuit still has only two independent numbers to tune, the cosine cut \(A\) and the sine cut \(B\). With two numbers, each up to about \(2^m\), there are about \(2^{2m}\) reachable values in a region of size one, so they are spaced about \(2^{-m}\) apart. Each address qubit buys one bit of precision.
+\begin{enumerate}
+  \item Compute the target point \(\tfrac{2^m}{2}\left(\cos\tfrac\theta2, \sin\tfrac\theta2\right)\).
+  \item List the lattice points within \(\pm3\) of it that satisfy \(a \equiv b \pmod 2\).
+  \item For each candidate, evaluate the exact error \(E(z)\) from eq.~(72) in the Vasconcelos paper and keep the smallest.
+\end{enumerate}
 
-To do better we need more independent numbers. We replace the two kinds of vote by four, the rotations \(U_j = R_z(j\pi/2) = \mathrm{diag}(\omega^{-j}, \omega^{j})\) for \(j = 0, 1, 2, 3\), where \(\omega = e^{i\pi/4}\). Two branch qubits select \(j\), each type has its own cut, and as before the comparator decides each address's sign. The block we build is now a sum of the numbers \(\omega^j\), each with its own integer weight. These are sums of eighth roots of unity, the same family gridsynth searches. They have four independent integer weights but sit in a two-dimensional plane, so about \(2^{4m}\) values land in an area of about \(2^{2m}\), and neighboring values are about \(2^{-2m}\) apart. Each address qubit now buys two bits. At \(\varepsilon = 10^{-10}\), this means \(m = 19\) instead of 35. We checked this exactly for \(m\) up to 17 (the worst-case error stays between about 2.4 and 9 times \(4^{-m}\)) and we have a rigorous bound for the sizes we use, but we have not proved it for every \(m\).
+Using the paper's own formula for the error of the amplified circuit and choosing the integer weights to minimize it, the same circuit reaches \(10^{-10}\) with \(m = 35\) which we use for our next iteration: the two type-encoding. Our exact recount found that \(m = 35\) narrowly misses \(10^{-10}\) for some angles, so Table~\ref{tab:lineage} uses the two-type encoding with a proved rounding constant, which needs \(m = 36\).
 
-All four rotations are exact Clifford\(+T\) gates when controlled on the branch qubits (\(T^\dagger\), \(S^\dagger\), CZ and a controlled-\(S\)). This is also why we stop at four types. Rotations by 16th roots of unity would give even more precision, but they cannot be built exactly from Clifford\(+T\).
+\subsection{One comparator with a two-type encoding}
 
-The circuit changes only at the leaves. The threshold bit at each address position is now a small Boolean function of the two branch qubits instead of a single branch qubit, so there is an extra AND and a few more copies of the branch qubits. The tree above the leaves is unchanged (Appendix~\ref{app:leaf4} draws one leaf). The result is 806 \(T\) gates (1.8 times fewer than row 5) and 149 qubits (1.55 times fewer), with the depth only 6 percent lower (457 to 431). Depth barely moves because it grows with \(\log m\), and going from 35 to 19 address qubits only removes about one layer. At the same \(m\), four-type is slightly more expensive than the one-comparator circuit (806 against 752 \(T\) gates at \(m = 19\)), so the gain comes entirely from needing fewer address qubits. The fact that sums of eighth roots of unity are dense is the same fact behind gridsynth. We found no earlier use of it in this block encoding, but our search covered only arXiv and OpenAlex.
+\quad In the paper, one line of addresses is split into four regions with each one applying a different gate to the data qubit. Each of the three thresholds is a different constant, so each needs its own comparator. While classically computing better threshold values for our comparator decreases error, therefore saving on overall \(T\)-gates and qubits, we can further improve performance by collapsing our three parallel comparators into a single one that uses a two-type encoding. We ultimately landed on the four-type encoding detailed in Section ~\ref{subsec:four-type}, but the two-type encoding was our first iteration of improving the comparator and SELECT operation, and is detailed here because it lays the foundation for the four-type encoding.
 
-\quad Talk about what circuits in the Vasconcelos construction we improved and modified. What we haven't looked at yet, and so on.
+As opposed to our original scheme (Figure ~\ref{fig:two_type_encoding_a}), if we treat the \(\pm\mathds{1}\) weights as one line (the real part of our rotation) and the \(\pm iZ\) weights as another line (the imaginary part of our rotation), then setting those weights only requires two threshold values rather than three. This is depicted in Figure ~\ref{fig:two_type_encoding_b}, where \(A\) and \(B\) are our threshold values for the \(\pm \mathds{1}\) and the \(\pm iZ\) controls, respectively.
 
+The comparator computes equality and less than bits in levels, starting with the single bits of an address \(\ket{x} = \ket{x_1}\ket{\cdots}\ket{x_m}\) as shown in figure ~\ref{fig:tree6}. The original approach has two possible leaf circuits for each threshold value: one for when the \(k\)-th binary digit of a threshold value \(M_{j,k} = 0\) and one for when \(M_{j,k} = 1\). See Figure  ~\ref{fig:leaf} for the implementation of these two possible leaf circuits, and Appendix section ~\ref{app:comparator} for a detailed explanation of how the bitwise comparator results are merged into a final result for the application of SELECT.
+
+In the original construction, the one-hot encodings get entangled with each address which is how SELECT applies the averaged half-amplitude rotation to the data qubit. In the two-type encoding we replace the one-hot encoding scheme with a branch qubit which itself gets entangled with the address qubit when it selects a line to compare \(\ket{x_j}\) against. This is how we can still apply a half-amplitude rotation to the data qubit when only a single threshold qubit is shared across two thresholds on their own respective lines. Weights for the \(\pm \mathds{1}\) line get entangled \( \ket{\beta} = \ket{0} \) while weights for the \(\pm iZ\) line get entangled with the state \(\ket{\beta} = \ket{1}\).  Essentially, we moved where the data is encoded.
+
+Having two threshold values compared in the same comparator means they can disagree at some bit position \(k\). A leaf circuit is chosen based on the pair of bits \((A_j, B_j) \in \{00, 01, 10, 11\}\) which determines which of the four leaf types is compiled. If \(A_j = B_j\), then we can use the original leaf circuits developed in the Vasconcelos construction (Figure~\ref{fig:leaf}). If \(A_j \neq B_j\), then one of two new circuits illustrated in Figure~\ref{fig:leafbeta} is compiled instead.
+
+In the one-comparator circuit, the branch qubit $\beta$ chooses between two separate lines. Each line has only two regions and one threshold value ($A$ for the cosine/real pair, $B$ for the sine/imaginary pair), and a single comparator circuit handles both thresholds by reading $\beta$. The four-type circuit continues the pattern with four lines, picked by two branch qubits, each with one threshold, as detailed in the next section.
+
+\begin{figure}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  piece/.style={draw,minimum height=0.8cm,anchor=south west,font=\small,inner sep=0pt},
+  cut/.style={font=\footnotesize}]
+% --- one comparator: two lines selected by beta
+\node[anchor=west,font=\small\bfseries] at (-0.2,1.6) {One comparator: $\beta$ picks the line, each with two regions and one threshold value};
+\node[piece,fill=cyan!25,minimum width=4cm] at (0,0.5) {$-\mathds{1}$};
+\node[piece,fill=orange!30,minimum width=6cm] at (4,0.5) {$+\mathds{1}$};
+\draw[->] (4,0.0) -- (4,0.45); \node[cut,below] at (4,0.0) {$A$};
+\node[left,font=\small] at (-0.2,0.9) {$\beta=0$};
+\node[piece,fill=red!25,minimum width=6.5cm] at (0,-1.6) {$+iZ$};
+\node[piece,fill=violet!30,minimum width=3.5cm] at (6.5,-1.6) {$-iZ$};
+\draw[->] (6.5,-2.1) -- (6.5,-1.65); \node[cut,below] at (6.5,-2.1) {$B$};
+\node[left,font=\small] at (-0.2,-1.2) {$\beta=1$};
+\node[anchor=west,font=\footnotesize,align=left] at (10.3,-0.2) {same comparator circuit,\\ constant bits chosen by $\beta$};
+\end{tikzpicture}
+\caption{The one-comparator circuit, where the comparator's flag is $f=\mathbf{1}[x<\text{threshold}]$ and the sign phase $Z_f$ puts the minus sign on the left piece, so the left piece is $-\mathds{1}$ for $\beta=0$ and $+iZ$ for $\beta=1$ (the mirror of the paper's order; reflecting the address line just replaces the cut $A$ by $Q-A$). Each line sets one coefficient: $1-2A/Q$ for $\mathds{1}$ and $1-2B/Q$ for $-iZ$.}
+\label{fig:two_type_encoding_b}
+\end{figure}
+
+\subsection{One comparator with a four-type encoding} \label{subsec:four-type}
+
+\quad The two type encoding treated the weights for \(\pm\mathds{1}\) and \(\pm iZ\) as two separate lines with a branch qubit to decide between which threshold value the leaf circuitry is comparing an address qubit to. We can further extend this idea by adding more lines on different operations to apply to the data qubit. We chose the eighth roots of unity (see figure ~\ref{fig:circle}) as their phases and conjugates can be applied exactly by using gates from the Clifford\(+T\) gate set. This makes the lattice of reachable points within the convex hull more dense and gives us more precision.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,lab/.style={font=\small,align=center}]
+\draw[thick] (0,0) circle (2.3);
+\draw[orange!80!black,very thick] (2.3,0) -- (-2.3,0);
+\draw[green!50!black,very thick] ({2.3*cos(45)},{2.3*sin(45)}) -- ({-2.3*cos(45)},{-2.3*sin(45)});
+\draw[red!70!black,very thick] (0,2.3) -- (0,-2.3);
+\draw[violet!80!black,very thick] ({2.3*cos(135)},{2.3*sin(135)}) -- ({-2.3*cos(135)},{-2.3*sin(135)});
+\foreach \k in {0,...,7} \fill ({2.3*cos(45*\k)},{2.3*sin(45*\k)}) circle (2.5pt);
+\node[lab,anchor=west] at (2.5,0) {$\omega^0=1$\\ $+I$};
+\node[lab,anchor=south west] at (1.75,1.75) {$\omega^1$\\ $+R_z(\pi/2)$};
+\node[lab,anchor=south] at (0,2.5) {$\omega^2=i$\\ $-iZ$};
+\node[lab,anchor=south east] at (-1.75,1.75) {$\omega^3$\\ $+R_z(3\pi/2)$};
+\node[lab,anchor=east] at (-2.5,0) {$\omega^4=-1$\\ $-I$};
+\node[lab,anchor=north east] at (-1.75,-1.75) {$\omega^5=(\omega^3)^\dagger$\\ $-R_z(\pi/2)$};
+\node[lab,anchor=north] at (0,-2.5) {$\omega^6=-i$\\ $+iZ$};
+\node[lab,anchor=north west] at (1.75,-1.75) {$\omega^7=\omega^\dagger$\\ $-R_z(3\pi/2)$};
+% legend
+\node[anchor=west,font=\small] at (5.6,1.5) {\textcolor{orange!80!black}{\rule[0.5ex]{0.6cm}{1.5pt}} line $j=0$ ($b_1b_0=00$): $\pm U_0$};
+\node[anchor=west,font=\small] at (5.6,0.7) {\textcolor{green!50!black}{\rule[0.5ex]{0.6cm}{1.5pt}} line $j=1$ ($b_1b_0=01$): $\pm U_1$};
+\node[anchor=west,font=\small] at (5.6,-0.1) {\textcolor{red!70!black}{\rule[0.5ex]{0.6cm}{1.5pt}} line $j=2$ ($b_1b_0=10$): $\pm U_2$};
+\node[anchor=west,font=\small] at (5.6,-0.9) {\textcolor{violet!80!black}{\rule[0.5ex]{0.6cm}{1.5pt}} line $j=3$ ($b_1b_0=11$): $\pm U_3$};
+\end{tikzpicture}
+\caption{The eight directions of the four-type encoding. Each colored line is one block: its two ends are $+U_j$ and $-U_j$, opposite points on the circle where the minus sign comes from the comparator's flag. The paper's circuit and the two-type encoding circuit use only the horizontal and vertical lines; the four-type circuit adds the two diagonal lines.}
+\label{fig:circle}
+\end{figure}
+
+Adding in these two new lines uses the address space four times instead of two, with each block having its own threshold value as can be seen in figure ~\ref{fig:four_type_encoding}. However, now that we have four lines to choose from, we need an extra branch qubit to decide between which threshold value we are comparing a bit of \(\ket{x} = \ket{x_1}\ket{\cdots}\ket{x_m}\) against. Doing so further increases the complexity of our leaf circuitry as was with the case of the two-type encoding, but the advantage is that we need half as many qubits to run an algorithm with the same precision.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  piece/.style={draw,minimum height=0.8cm,anchor=south west,font=\small,inner sep=0pt},
+  cut/.style={font=\footnotesize}]
+% --- four-type: four lines selected by b1 b0
+\node[anchor=west,font=\small\bfseries] at (-0.2,-3.1) {Four-type: $b_1b_0$ picks the line, each with two regions and a single threshold value};
+\node[piece,fill=cyan!25,minimum width=3cm] at (0,-4.5) {$-U_0$};
+\node[piece,fill=orange!30,minimum width=7cm] at (3,-4.5) {$+U_0$};
+\draw[->] (3,-5.0) -- (3,-4.55); \node[cut,anchor=west] at (3.1,-4.78) {$M_0$};
+\node[left,font=\small] at (-0.2,-4.1) {$00$};
+\node[piece,fill=green!25,minimum width=6.5cm] at (0,-6.2) {$-U_1$};
+\node[piece,fill=lime!30,minimum width=3.5cm] at (6.5,-6.2) {$+U_1$};
+\draw[->] (6.5,-6.7) -- (6.5,-6.25); \node[cut,anchor=west] at (6.6,-6.48) {$M_1$};
+\node[left,font=\small] at (-0.2,-5.8) {$01$};
+\node[piece,fill=red!25,minimum width=4.5cm] at (0,-7.9) {$-U_2$};
+\node[piece,fill=violet!30,minimum width=5.5cm] at (4.5,-7.9) {$+U_2$};
+\draw[->] (4.5,-8.4) -- (4.5,-7.95); \node[cut,anchor=west] at (4.6,-8.18) {$M_2$};
+\node[left,font=\small] at (-0.2,-7.5) {$10$};
+\node[piece,fill=yellow!30,minimum width=7.5cm] at (0,-9.6) {$-U_3$};
+\node[piece,fill=pink!50,minimum width=2.5cm] at (7.5,-9.6) {$+U_3$};
+\draw[->] (7.5,-10.1) -- (7.5,-9.65); \node[cut,anchor=west] at (7.6,-9.88) {$M_3$};
+\node[left,font=\small] at (-0.2,-9.2) {$11$};
+\node[anchor=west,font=\footnotesize,align=left] at (10.3,-6.9) {same comparator circuit,\\ constant bits chosen by\\ $(b_1,b_0)$};
+\end{tikzpicture}
+\caption{Bottom: the four-type circuit, with the same structure but four lines instead of two. Line $j$ carries $U_j=R_z(j\pi/2)$ (so $U_0=I$, $U_2=-iZ$, and $U_1,U_3$ are the new diagonal directions of Figure~\ref{fig:circle}) and has its own cut $M_j$. The tree is still a single comparator; it reads $b_1,b_0$ at the leaves.}
+\label{fig:four_type_encoding}
+\end{figure}
+
+This precision comes from the gates we apply to the data qubit, not from how many lines of addresses we have. In the two type encoding, two lines were used, but a single qubit still bought roughly one bit of precision. As we said previously, adding in the new directions makes the lattice of reachable points more dense as is illustrated in figure ~\ref{fig:density}. A single address qubit now buys about two bits of precision meaning we need roughly half the amount of qubits for the same \(\varepsilon\). Since the depth of the tree scales as \(\log_2 m\), cutting the qubits in half only saves us about a single layer in our comparator.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,
+  panellab/.style={font=\small,align=center}]
+% ---------- (a) two-type: axis directions only ----------
+\begin{scope}
+  \clip (2,0) -- (0,2) -- (-2,0) -- (0,-2) -- cycle;
+  \foreach \k in {-3,...,3}{%
+    \draw[orange!80!black,line width=0.7pt,draw opacity=0.80]
+      (-2.35,{0.6*\k}) -- (2.35,{0.6*\k});
+    \draw[red!70!black,line width=0.7pt,draw opacity=0.80]
+      ({0.6*\k},-2.35) -- ({0.6*\k},2.35);}
+\end{scope}
+\draw[thick] (2,0) -- (0,2) -- (-2,0) -- (0,-2) -- cycle;
+\draw[thick] (0,0) circle (2);
+\foreach \p in {%
+(0.000,-1.800), (-0.600,-1.200), (0.000,-1.200), (0.600,-1.200), (-1.200,-0.600),
+  (-0.600,-0.600), (0.000,-0.600), (0.600,-0.600), (1.200,-0.600), (-1.800,0.000),
+  (-1.200,0.000), (-0.600,0.000), (0.000,0.000), (0.600,0.000), (1.200,0.000),
+  (1.800,0.000), (-1.200,0.600), (-0.600,0.600), (0.000,0.600), (0.600,0.600),
+  (1.200,0.600), (-0.600,1.200), (0.000,1.200), (0.600,1.200), (0.000,1.800)
+}{\fill \p circle (0.95pt);}
+\node[panellab] at (0,-2.62) {(a) two directions};
+% ---------- arrow ----------
+\draw[->,thick] (2.15,0) -- (3.65,0);
+\node[font=\footnotesize,align=center] at (2.90,0.46) {add\\diagonals};
+% ---------- (b) four-type: add the eighth-root diagonals ----------
+\begin{scope}[shift={(5.8,0)}]
+  \begin{scope}
+  \clip (2,0) -- (0,2) -- (-2,0) -- (0,-2) -- cycle;
+  \foreach \k in {-3,...,3}{%
+    \draw[orange!80!black,line width=0.7pt,draw opacity=0.80]
+      (-2.35,{0.6*\k}) -- (2.35,{0.6*\k});
+    \draw[red!70!black,line width=0.7pt,draw opacity=0.80]
+      ({0.6*\k},-2.35) -- ({0.6*\k},2.35);}
+  \foreach \c in {-2.1213,-1.6971,-1.2728,-0.8485,-0.4243,0.0000,0.4243,0.8485,1.2728,1.6971,2.1213}{%
+    \draw[green!50!black,line width=0.7pt,draw opacity=0.80]
+      (-2.35,{-2.35-\c}) -- (2.35,{2.35-\c});
+    \draw[violet!80!black,line width=0.7pt,draw opacity=0.80]
+      (-2.35,{2.35+\c}) -- (2.35,{\c-2.35});}
+\end{scope}
+\draw[thick] (2,0) -- (0,2) -- (-2,0) -- (0,-2) -- cycle;
+\draw[thick] (0,0) circle (2);
+\foreach \p in {%
+(-0.103,-1.800), (0.000,-1.800), (0.103,-1.800), (0.000,-1.697), (-0.212,-1.485),
+  (0.212,-1.485), (-0.424,-1.273), (0.000,-1.273), (0.424,-1.273), (-0.776,-1.200),
+  (-0.600,-1.200), (-0.497,-1.200), (-0.351,-1.200), (-0.073,-1.200), (0.000,-1.200),
+  (0.073,-1.200), (0.351,-1.200), (0.497,-1.200), (0.600,-1.200), (0.776,-1.200),
+  (-0.600,-1.097), (0.600,-1.097), (-0.636,-1.061), (0.636,-1.061), (-0.212,-1.061),
+  (0.212,-1.061), (-0.600,-1.024), (0.600,-1.024), (-0.849,-0.849), (-0.424,-0.849),
+  (0.000,-0.849), (0.424,-0.849), (0.849,-0.849), (-1.200,-0.776), (1.200,-0.776),
+  (-0.600,-0.673), (0.600,-0.673), (-1.061,-0.636), (-0.636,-0.636), (-0.212,-0.636),
+  (0.212,-0.636), (0.636,-0.636), (1.061,-0.636), (-1.200,-0.600), (-1.097,-0.600),
+  (-1.024,-0.600), (-0.673,-0.600), (-0.600,-0.600), (-0.249,-0.600), (-0.176,-0.600),
+  (0.000,-0.600), (0.176,-0.600), (0.249,-0.600), (0.600,-0.600), (0.673,-0.600),
+  (1.024,-0.600), (1.097,-0.600), (1.200,-0.600), (-1.200,-0.497), (1.200,-0.497),
+  (-1.273,-0.424), (-0.424,-0.424), (0.000,-0.424), (0.424,-0.424), (1.273,-0.424),
+  (-0.849,-0.424), (0.849,-0.424), (-1.200,-0.351), (1.200,-0.351), (-0.600,-0.249),
+  (0.600,-0.249), (-1.485,-0.212), (1.485,-0.212), (-0.636,-0.212), (-0.212,-0.212),
+  (0.212,-0.212), (0.636,-0.212), (-1.061,-0.212), (1.061,-0.212), (-0.600,-0.176),
+  (0.600,-0.176), (-1.800,-0.103), (1.800,-0.103), (-1.200,-0.073), (1.200,-0.073),
+  (-1.800,0.000), (-1.697,0.000), (-1.273,0.000), (-1.200,0.000), (-0.849,0.000),
+  (-0.600,0.000), (-0.424,0.000), (0.000,0.000), (0.424,0.000), (0.600,0.000),
+  (0.849,0.000), (1.200,0.000), (1.273,0.000), (1.697,0.000), (1.800,0.000),
+  (-1.200,0.073), (1.200,0.073), (-1.800,0.103), (1.800,0.103), (-0.600,0.176),
+  (0.600,0.176), (-1.061,0.212), (1.061,0.212), (-0.636,0.212), (-0.212,0.212),
+  (0.212,0.212), (0.636,0.212), (-1.485,0.212), (1.485,0.212), (-0.600,0.249),
+  (0.600,0.249), (-1.200,0.351), (1.200,0.351), (-0.849,0.424), (0.849,0.424),
+  (-1.273,0.424), (-0.424,0.424), (0.000,0.424), (0.424,0.424), (1.273,0.424),
+  (-1.200,0.497), (1.200,0.497), (-1.200,0.600), (-1.097,0.600), (-1.024,0.600),
+  (-0.673,0.600), (-0.600,0.600), (-0.249,0.600), (-0.176,0.600), (0.000,0.600),
+  (0.176,0.600), (0.249,0.600), (0.600,0.600), (0.673,0.600), (1.024,0.600),
+  (1.097,0.600), (1.200,0.600), (-1.061,0.636), (-0.636,0.636), (-0.212,0.636),
+  (0.212,0.636), (0.636,0.636), (1.061,0.636), (-0.600,0.673), (0.600,0.673),
+  (-1.200,0.776), (1.200,0.776), (-0.849,0.849), (-0.424,0.849), (0.000,0.849),
+  (0.424,0.849), (0.849,0.849), (-0.600,1.024), (0.600,1.024), (-0.212,1.061),
+  (0.212,1.061), (-0.636,1.061), (0.636,1.061), (-0.600,1.097), (0.600,1.097),
+  (-0.776,1.200), (-0.600,1.200), (-0.497,1.200), (-0.351,1.200), (-0.073,1.200),
+  (0.000,1.200), (0.073,1.200), (0.351,1.200), (0.497,1.200), (0.600,1.200),
+  (0.776,1.200), (-0.424,1.273), (0.000,1.273), (0.424,1.273), (-0.212,1.485),
+  (0.212,1.485), (0.000,1.697), (-0.103,1.800), (0.000,1.800), (0.103,1.800)
+}{\fill \p circle (0.72pt);}
+\node[panellab] at (0,-2.62) {(b) four directions};
+\end{scope}
+\end{tikzpicture}
+\caption{The extra precision comes from the new directions,
+not more of the same lines. (a) Shows the lattice of reachable points using only $\pm1,\pm i$
+(orange and red, the original and two-type encoding) the crossings form a square grid of
+spacing $h$. (b) Adding the eighth-root directions
+$\pm\omega,\pm\omega^{3}$, $\omega=e^{i\pi/4}$ (green and violet) gives the
+four-type encoding and cuts the same diamond at $45^\circ$. Their crossings fall
+at offsets that are not multiples of $h$ which is where the density comes from.}
+\label{fig:density}
+\end{figure}
+
+The original and two-type scheme have precision roughly \(2^{-m}\) while the four-type scheme has \(4^{-m}\). In principle we could keep adding roots of unity for a denser and denser lattice, but sixteenth, thirty-second, and higher roots cannot be built exactly from Clifford+\(T\) which is why we stop at the eighth root. The constants attached to the asymptotic behavior for \(m\le17\)  stay between about \(2.4\) and \(9\) times \(4^{-m}\). These constants were found by building the different iterations of the circuits at varying precisions and counting up the amount of \(T\)-gates and qubits used (except for gridsynth where we directly use their formula). The constant attached to the \(4^{-m}\) error is not proved for every \(m\).
+
+Aforementioned was the cost of adding extra blocks, that being more complex leaf circuitry. The original comparator needed two leaf circuits, one for each value of a threshold bit. The two-type encoding needed four the leaf circuit chosen by the bit pattern \(y \in \{0, 1\}^2\). The four-type encoding needs sixteen, because four threshold values can disagree, the leaf circuit chosen by \( y \in \{0,1\}^4 \). The tree above the leaves does not change (Appendix~\ref{app:leaf4} shows one possible leaf as well as the algebraic normal form for constructing a leaf). The result is fewer \(T\)-gates and fewer address qubits for the same precision. Depth barely moves because it grows with \(\log m\), and so halving the address qubits removes only about one layer. At the same \(m\), the four-type circuit is slightly more expensive than the one-comparator circuit since our leaf circuitry becomes more complex, but it pays off in needing fewer address qubits.
+
+\subsection{Measuring instead of amplifying}
+
+\quad Every version so far uses amplitude amplification: the block encoding $W$ is
+applied three times, as $W R_0 W^\dagger R_0 W$, to turn the encoded
+$z \approx \tfrac12 e^{i\theta/2}$ into a full rotation. For a new method of amplification, we instead apply $W$ once and measure the
+address and branch qubits.
+
+If the outcome is $y = 0$, the data qubit has had the encoded operator applied,
+which is the rotation $R_z(2\arg z)$ where $2\arg z$ gives twice the angle. Any other outcome $y$ applies
+\[
+  \operatorname{diag}\!\left(\overline{S_y},\, S_y\right)/|S_y|,
+  \qquad
+  S_y = \frac{1}{2^{s}} \sum_{x} (-1)^{x\cdot y}\, v(x),
+\]
+where $v(x) = \pm\omega^{j}$ is the phase that SELECT applies for register value
+$x$, and $s$ is the number of measured qubits. Every SELECT gate is
+$\pm\operatorname{diag}(\omega^{-j}, \omega^{j})$, so the two diagonal entries
+are always complex conjugates. That means a failed attempt is not an error: it
+applies an exact $z$-rotation $R_z(\varphi_y)$ with $\varphi_y = 2\arg S_y$, and
+$\varphi_y$ is known as soon as $y$ is read. We correct it by choosing new
+weights for the remaining angle $\theta - \varphi_y$ and trying again. The
+values $S_y$ for all $y$ come from a fast Walsh--Hadamard transform of the
+classical branch values, and the new weights from the lattice search described
+below.
+
+An attempt succeeds with probability $|z|^2$. Amplification needs $|z|$ to be
+almost exactly $\tfrac12$ because of the 2 factor mentioned earlier, but here only the direction of $z$ matters, so we
+can take $z$ as long as the encoding allows. For the four-type encoding that is
+about $0.6$, the inner radius of the octagon in Figure~\ref{fig:circle}, so
+an attempt succeeds with probability about $0.36$ and takes about $2.7$
+attempts on average. The weights now have to hit an angle rather than a point.
+We find them with a lattice search. Each choice of integer weights is a point in a four-dimensional lattice, and we want a point whose $z$ points almost exactly at angle $\theta/2$ but is as long as possible. We reduce the lattice basis with the Lenstra--Lenstra--Lov\'asz (LLL) algorithm \cite{lll1982}, which makes the good points easy to find, then check every point near the ideal real-valued weights and keep the longest $z$ whose angle error is below $\varepsilon$.
+
+Removing two of the three uses of $W$ more than offsets the retries. At
+$\varepsilon = 10^{-10}$ the expected $T$-depth drops from 28 to 14.7 and the $T$-count from 822 to 277 (Table~\ref{tab:lineage}, row 7). The cost is now random, though: the 99th-percentile $T$-depth is 40, and after each failure a classical controller has to compute new weights before the next attempt.
+
+\subsection{Eight branches}
+
+\quad The number of attempts is set by $|z|$, and the four-type encoding caps
+$|z|$ at about $0.6$ because each type gets one quarter of the branches. We
+add a third branch qubit, giving eight branches, and divide them unevenly
+among the four types, for example $5{+}1{+}1{+}1$ or $3{+}3{+}1{+}1$. A type
+with $k$ branches has a weight range $k$ times wider, so $z$ can reach further
+in that type's direction:
+\[
+  z = \frac{1}{8}\sum_{j=0}^{3} k_j\, x_j\, \omega^{j},
+  \qquad x_j \in [-1, 1].
+\]
+With $k = (5,1,1,1)$ the longest $z$ along $\omega^0$ is
+$(5 + 2\cos\tfrac{\pi}{4})/8 \approx 0.80$, against
+$(1 + 2\cos\tfrac{\pi}{4})/4 \approx 0.60$ for four branches. For each target
+angle we use whichever split points closest to it, so every attempt succeeds
+with probability about $0.6$ and the expected number of attempts falls to
+about $1.6$.
+
+Each leaf's threshold bit and the type of each branch are now functions of
+three branch qubits. Written in algebraic normal form, they are parities of
+$b_0, b_1, b_2$ and the products $b_0b_1$, $b_0b_2$, $b_1b_2$, $b_0b_1b_2$.
+The four products take four AND gates, computed once per attempt. We checked
+the construction by simulating 72 random weight and type patterns: every
+measurement outcome applies the predicted rotation, to within $10^{-15}$. The
+extra branch qubit and AND gates make a single attempt slightly more
+expensive, but halving the number of attempts more than pays for it
+(row 8: expected $T$-depth $10.4$).
+
+\subsection{Mixing}\label{subsec:mixing}
+
+\quad The last change is classical. Instead of one set of weights whose angle error
+is at most $\varepsilon$, we pick one of two sets at random: one with angle error
+$s_a > 0$ and one with $s_b < 0$, chosen with probabilities
+$p = -s_b/(s_a - s_b)$ and $1-p$ \cite{campbell2017,hastings2017}. These
+probabilities cancel the average angle error, and the averaged channel is
+within about $s_a|s_b|$ of the target in diamond norm. Each set therefore only
+needs an error of about $\sqrt{\varepsilon}$, which cuts the number of address
+qubits needed by about 40\%: from 11 to 7 at $\varepsilon = 10^{-10}$ with
+eight branches.
+
+Mixing changes no circuitry. It only changes which weights the classical
+controller loads. Combined with eight branches, it gives an expected $T$-depth
+of $8.7$ (99th percentile 25), $127$ $T$ gates and $179$ qubits at $\varepsilon = 10^{-10}$ (row 9). That is about 1.2 times gridsynth's $T$-count with about twelve times less $T$-depth. There is one caveat: mixing meets $\varepsilon$ for the average over the random choice of weights, not for each circuit that is run. That is the standard used by Campbell and Hastings \cite{campbell2017,hastings2017}, but it is weaker than the guarantee in rows 1--8. For each precision we also choose the number of address qubits that minimizes the expected $T$-depth, trying the smallest $m$ that meets $\varepsilon$ and one or two more: an extra address qubit lengthens $z$ and saves retries.
+
+\subsection{Reaction depth}\label{subsec:reaction}
+
+\quad $T$-depth treats every $T$ layer as one time step and ignores the waiting time
+that our measurements add. On error-corrected hardware, every $T$ gate is
+itself applied by consuming a magic state and measuring, with a correction
+that depends on the outcome. So the clock is set by how many times the
+computation must wait for a measurement before it can continue, not by the
+number of gates. We call this the \emph{reaction depth}. It counts each $T$
+layer, each layer of measured AND uncomputes (Section~3.3), and one classical
+step per attempt in which the controller reads the outcome and loads new
+weights. Clifford gates are not counted.
+
+At $\varepsilon = 10^{-10}$ the amplified four-type circuit has reaction depth
+56. Measuring instead of amplifying brings it to 32 (99th percentile 87), eight branches to 22 (77), and eight branches with mixing to 19 (54).
+Gridsynth applies its 103 $T$ gates one after another, so its reaction depth
+is about 103. Every version's reaction depth is roughly twice its $T$-depth, so
+the ranking in Table~\ref{tab:lineage} does not change. But on hardware where
+measuring and reacting is the slow step, the reaction depth gives the more
+realistic runtime.
 
 \section{Results}
 
-\subsection{Against gridsynth at \texorpdfstring{$\varepsilon = 10^{-10}$}{eps = 1e-10}}
+\quad Throughout this section we compare the following constructions against gridsynth. \emph{Paper} is Vasconcelos' circuit as written. \emph{Parallel} runs the three comparators side by side, first with ordinary 7-\(T\) Toffolis and then with the Gidney AND gadget. \emph{Two-type} and \emph{four-type} are the one-comparator encodings built on top of the Gidney circuit. These first versions all use amplitude amplification, so we call them the \emph{amplified} constructions. \emph{Retry} replaces amplification with measure-and-retry, and \emph{retry with eight branches and mixing} adds the last two changes (rows 7 to 9 of Table~\ref{tab:lineage}).
 
-\quad Table~\ref{tab:lineage} gives the main result. Our best circuit, the four-type version, uses 806 \(T\) gates, about 7.8 times gridsynth's 103, and 149 qubits against 1. Its depth is 431 against about 265 for gridsynth, so it is about 1.6 times deeper as well (gridsynth's depth drops to about 206 if consecutive Clifford gates are merged into one layer). At \(\varepsilon = 10^{-10}\) the construction is worse than gridsynth on every measure we count. The changes in Section~3 help a great deal: compared with the circuit as written, they cut the \(T\) gates by a factor of 22 and the depth by a factor of 6.7. But the construction starts so far behind that this does not close the gap.
+\subsection{Comparisons at \texorpdfstring{$\varepsilon = 10^{-10}$}{eps = 1e-10}}
 
-% TODO figure: depth against precision with the four-type curve added (regenerate track_a/figures/total_depth.png)
+\quad Precision \(\varepsilon = 10^{-10}\) is reasonable for algorithms that need deep fault-tolerant circuits such as Shor's factoring algorithm or fault-tolerant quantum chemistry. For algorithms with a coarser readout it is too precise to detect. Table~\ref{tab:scoreboard} compares gridsynth with the best amplified construction (four-type, row 6) and the best retry construction (row 9). Reaction depth is defined in Section~\ref{subsec:reaction}, and the other numbers are from Table~\ref{tab:lineage}.
 
-\subsection{Where depth would win}
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\hline
+ & gridsynth & four-type (amplified) & retry, 8 branches, mixing \\
+\hline
+\(T\)-depth & 103 & 36 & 8.7 (99th pct.\ 24) \\
+Reaction depth & 103 & 56 & 19 (99th pct.\ 53) \\
+\(T\)-count & 103 & 806 & 110 (about equal) \\
+Total depth & 265 & 431 & 134 \\
+Qubits & 1 & 149 & 144 \\
+Cost is deterministic & yes & yes & no \\
+\hline
+\end{tabular}
+\caption{One \(R_z\) at \(\varepsilon = 10^{-10}\). Bold marks the best entry in each row. The retry column gives expected values, and mixing only meets \(\varepsilon\) on average (Section~\ref{subsec:mixing}).}
+\label{tab:scoreboard}
+\end{table}
 
-\quad Depth catches up only at extreme precision. Counting every gate layer, with one layer per measurement, the total depth falls below gridsynth's only for \(\varepsilon\) below about \(10^{-21}\). If a measurement and the gate it controls take 3, 10 or 30 layers, that moves to about \(10^{-24}\), \(10^{-34}\) and \(10^{-81}\), and for a version without measurements it is about \(10^{-41}\). Counting only the \(T\) gates in sequence (\(T\)-depth), the construction wins much earlier, roughly between \(10^{-3}\) and \(10^{-6}\) depending on how it is counted. In wall-clock time the crossover ranges from about \(10^{-6}\), if Clifford gates were free, to about \(10^{-27}\) on lattice-surgery hardware. On \(T\)-count and on qubits times time it never wins at any precision we tried.
+The four-type circuit uses 2.9 times fewer \(T\) layers than gridsynth (36 against 103), and its reaction depth is also lower (56 against about 103). It loses on everything else: 7.8 times the \(T\) gates, 149 qubits against one, and a total depth of 431 against about 265. So the amplified constructions trade \(T\)-count, space and total depth for \(T\)-depth. Whether that trade is worth it depends on whether \(T\) layers are the bottleneck.
 
-\subsection{Error and hardware}
+This retry with eight branches and mixing construction improves on gridsynth in \(T\)-depth (8.7 against 103, about twelve times fewer, and a quarter of gridsynth's even at the 99th percentile), in total depth (134 against 265) and in reaction depth (19 against 103), while matching it in \(T\)-count (110 against 103). It still uses 144 qubits against one, its cost is random, and it needs a classical controller to react between attempts.
 
-\quad More qubits and gates also mean more places for something to go wrong. The construction has 43 to 960 times as many fault locations as gridsynth. In a noise model with an error for every gate and every idle qubit, gridsynth has the lowest total error, by a factor of 12 to 620 at every error rate we tried. With error correction and magic-state factories included, gridsynth also has the smallest space-time volume, by roughly 30 to 340 times depending on the architecture. The one place the construction might win is a rotation on the critical path of a large circuit, where finishing sooner also saves idle error on many other qubits. Break-even there needs roughly 500 to 5{,}000 idle qubits on hardware with cheap Clifford gates, and on lattice surgery it does not happen above \(\varepsilon \approx 10^{-27}\).
+\subsection{Where each construction wins}\label{subsec:across}
 
-\subsection{Other approaches}
+\quad Figure~\ref{fig:gridsynth-precision} compares \(T\)-count and \(T\)-depth over precision. Two features of the \(T\)-depth plot stand out. \(T\)-depth drops sharply when the comparators are parallelized, from 828 for the paper's circuit to 180 at \(10^{-10}\). It then drops sharply again with the Gidney AND gadget, to 30. The two-type and four-type curves assume the Gidney gadget.
 
-\quad We also built the other depth-oriented methods. Compiling the paper's constant-depth version, which uses wide gates, down to ordinary gates costs 1.7 to 2.9 times the \(T\) gates, 1.2 to 2 times the \(T\)-depth and 2 to 5 times the qubits of the logarithmic-depth circuit, so it does not help on standard hardware. Phase-gradient rotation by addition (105 qubits, 136 \(T\) gates and \(T\)-depth 68 with a ripple adder) and the Kim--Laakkonen catalytic circuit (\(T\)-depth 2 once its catalyst exists, but preparing the catalyst the paper's way takes about \(1/\varepsilon\) qubits, \(10^{11}\) at \(10^{-10}\)) do not beat gridsynth in \(T\)-count or volume either.
+\begin{itemize}
+    \item The paper as written never beats gridsynth in \(T\)-depth anywhere from precision \(10^{-2}\) to \(10^{-80}\) (828 against 103 at \(10^{-10}\), and 1{,}188 against 805 at \(10^{-80}\)). The asymptotic advantage is real, but the crossover is beyond \(10^{-80}\).
+    \item Parallelizing without the Gidney AND gadget has a crossover in \(T\)-depth only near \(10^{-18}\). Parallelization alone is not enough.
+    \item Parallel, two-type and four-type with the Gidney AND gadget win in \(T\)-depth from the start. They are already ahead at \(10^{-2}\) (17 to 20 layers against gridsynth's 23), by \(10^{-3}\) the gap widens (20 to 23 against 33), and they stay ahead for the rest of the axis. At \(10^{-10}\) the three need 28 to 30 \(T\) layers against 103. Their constants (Table~\ref{tab:constants}) explain why: the \(T\)-depth slope is about 4.5 per doubling of \(\log_2(1/\varepsilon)\), against gridsynth's 3.02 per unit of \(\log_2(1/\varepsilon)\).
+    \item Amplified constructions in other metrics never beat gridsynth in \(T\)-count in this range, since the four-type slope of 21 \(T\) gates per bit is about 7 times gridsynth's. Total depth falls below gridsynth's only below about \(10^{-21}\) when one layer is charged per measurement. If a measurement and the gate it controls take 3, 10 or 30 layers, that moves to about \(10^{-24}\), \(10^{-34}\) and \(10^{-81}\), and for a version without measurements it is about \(10^{-41}\). In wall-clock time the crossover ranges from about \(10^{-6}\) if Clifford gates were free to about \(10^{-27}\) on lattice-surgery hardware.
+    \item Retry with eight branches and mixing has \(T\)-depth beat gridsynth's at every precision we tried, by a factor that grows from 5 at \(10^{-3}\) to 25 at \(10^{-30}\). Its total depth falls below gridsynth's from about \(10^{-6}\). Its expected \(T\)-count falls below gridsynth's from about \(10^{-15}\), but gridsynth can also use mixing which would cut its \(T\)-count by roughly half. A more comprehensive comparison is a repeat-until-success method built for \(T\)-count, such as that of Bocharov, Roetteler and Svore \cite{bocharov2015}, which needs about \(1.15\log_2(1/\varepsilon)\) \(T\) gates on average (38 at \(10^{-10}\)). Against that, our 127 at \(10^{-10}\) is more than three times larger.
+\end{itemize}
 
-\subsection{How far to trust these numbers}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{tcount_vs_precision.png}\par\medskip
+  \includegraphics[width=\linewidth]{tdepth_vs_precision.png}
+  \caption{T-count (top) and T-depth (bottom) of one $R_z$ versus precision. Amplified versions use the worst case over angles. The two measure and retry curves are means over 80 random angles, and the shaded band reaches the 99th percentile.}
+  \label{fig:gridsynth-precision}
+\end{figure}
 
-\quad The direction of the results is solid: every version we built costs more \(T\) gates and qubits than gridsynth at practical precision. The sizes depend on our hand-built gate counts and on assumptions about hardware, so the crossover points could move by orders of magnitude. We simulated correctness only for small \(m\) (up to 10 for the paper's circuit and 16 for the one-comparator circuit). The numbers at \(m = 19\), 35 and 38 come from the same generators and are counted, not simulated. The four-type error law is checked exactly up to \(m = 17\) and bounded rigorously for the sizes we use, but it is not proved for every \(m\). For context, the paper's lower bound, made explicit, forces a depth of at least 5 at \(10^{-10}\) for circuits without measurement. That is far below the 431 layers of our best circuit, which does use measurement and so is not covered by the bound.
+\subsection{Constants for each construction}\label{subsec:constants}
 
+\quad  On top of seeing if the Vasconcelos construction was viable in practice and improving \(T\)-depth, we wanted to attach constants to the asymptotics, which we detail in the table below. We let \(L = \log_2(1/\varepsilon)\). For each construction we compiled the circuit for \(\varepsilon = 10^{-10}, 10^{-15}, \dots, 10^{-80}\) using the worst-case threshold pattern, counted the gates, and fitted \(T\)-count \(\approx a L + b\) and \(T\)-depth \(\approx c \log_2 L + d\). Table~\ref{tab:constants} gives the results. The address width follows \(m \approx L + \log_2 C\) for the amplified circuits, with \(C = 2\sqrt2 \cdot 5\) (paper's bound), \(4.0\) (two-type with optimized rounding), and \(m \approx \tfrac12 L + \tfrac12 \log_2 19.4\) for the four-type encoding, where the \(4^{-m}\) error law halves the address width.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+Construction & \(T\)-count slope \(a\) & \(T\)-count \(b\) & \(T\)-depth slope \(c\) & \(T\)-depth \(d\) \\
+\hline
+gridsynth & 3.02 & 2.7 & 3.02 & 2.7 \\
+\hline
+paper as written (7-\(T\) Toffoli) & 529 & 342 & 138 & 342 \\
++ rearranged (7-\(T\) Toffoli) & 279 & \(-532\) & 35 & 57 \\
++ Gidney AND & 80 & \(-152\) & 4.3 & 12 \\
++ one comparator (two-type) & 43.9 & \(-26\) & 4.3 & 15 \\
++ four-type encoding & 21.9 & 76 & 4.5 & 12 \\
+\hline
+\end{tabular}
+\caption{Fitted constants, with \(L = \log_2(1/\varepsilon)\), \(T\)-count \(\approx aL + b\) and \(T\)-depth \(\approx c\log_2 L + d\), over \(\varepsilon = 10^{-10}\) to \(10^{-80}\) with worst-case threshold patterns. The gridsynth line is the fit to pygridsynth output, where the \(T\)-depth equals the \(T\)-count. Intercepts are fit parameters and are less meaningful than the slopes.}
+\label{tab:constants}
+\end{table}
+
+Three things stand out:
+
+\begin{enumerate}
+    \item Every amplified version has a \(T\)-count slope far above gridsynth's 3.02. Even the four-type encoding pays about 21 \(T\) gates per bit of precision, about 7 times more. The slope is roughly \(T\)-gates per address qubit times address qubits per bit, so the four-type encoding's gain comes from halving \(m\) while its leaves cost slightly more.
+    \item The \(T\)-depth slope \(c\) is what the \(\log\log\) claim actually means in practice: the paper's circuit pays about 112 \(T\) layers for each doubling of \(L\), and rearranging plus the Gidney AND brings that down to about 4 to 5. The depth constants for the last three rows are nearly the same because each tree level costs the same number of layers and only the number of levels, \(\log_2 m\), matters.
+    \item Gridsynth's \(T\)-depth grows linearly in \(L\) while ours grows like \(\log L\), so the \(T\)-depth crossover exists at every constant. The constants only set where it falls.
+\end{enumerate}
+
+The measure-and-retry rows are fits to expected costs, so they are less certain than the others. At \(\varepsilon = 10^{-10}\) their expected \(T\)-counts of 277, 188 and 127 are 2.7, 1.8 and 1.2 times gridsynth's 103, and their \(T\)-count slopes (11.9 and 3.5) are the first to approach gridsynth's 3.02. Their expected \(T\)-depth beats gridsynth by a factor that grows from 5 at \(10^{-3}\) to 25 at \(10^{-30}\) (Section~\ref{subsec:across}).
+
+\subsection{Limits in our results}
+
+
+\quad Firstly, \(T\)-depth ignores Clifford layers and measurement waits, which is why the amplified constructions win in it but lose in total depth. The reaction depth of Section~\ref{subsec:reaction} is a more hardware-relevant middle ground, but it is also our own definition. Secondly, the amplified rows use worst-case threshold patterns, so real angles need slightly fewer \(T\) gates. The retry rows are means over 80 random angles, so their 99th-percentile numbers are the right ones to plan around.
+
+Row 9 uses mixing and meets \(\varepsilon\) for the averaged channel, not for each circuit, which is weaker than the guarantee for rows 1 to 8. The address widths used in the plots and constants rest on error constants that we verified exactly only up to \(m \approx 17\) to \(22\) and extrapolated beyond that. Counts at large \(m\) come from building and counting gate lists, not from simulation. Another thing to be aware of is that once error correction and magic-state factories are included, gridsynth has the smallest space-time volume by roughly 30 to 340 times. The crossover points above would shift by orders of magnitude under a different hardware model. Additionally, our constructions introduce many more qubits which could outweigh the cost of parallelizing and cutting \(T\)-depth in the first place. Running these constructions under a noise-model and a corresponding quantum error correcting code could further verify the feasibility of using this construction in practice.
 
 \section{Discussion}
 
-\quad The question we set out to answer was whether the depth-optimal construction is practical. At \(\varepsilon = 10^{-10}\), it is not. Our best version uses about 7.8 times gridsynth's \(T\) gates, 149 extra qubits, and has more depth, and it also has more places for errors to enter. The \(\log\log(1/\varepsilon)\) advantage is real but asymptotic. At practical precision the constants dominate: even with only 19 address qubits, the circuit uses the block encoding three times, two reflections, Hadamard layers, SELECT, and the waits for measurements, and all of these are layers that gridsynth does not have.
+\quad The question we set out to answer was whether the depth-optimal construction proposed by Vasconcelos is practical, and the answer depends on which cost one cares about. On \(T\)-depth, the metric the construction is designed to improve, it is practical: the circuits built with the Gidney AND gadget need about 30 \(T\) layers at \(\varepsilon = 10^{-10}\) against gridsynth's 103, and they are already ahead at the coarse end of the range we tested. On the other metrics the amplified versions lose. The four-type circuit uses about 8 times gridsynth's \(T\) gates, 236 qubits against one, and a larger total depth (365 against about 262), and it has more places for errors to enter. The \(\log\log(1/\varepsilon)\) advantage is real, but its payoff in \(T\)-depth is paid for in \(T\)-count, space and Clifford layers, and these only turn in our favor at extreme precision (total depth falls below gridsynth's only past about \(10^{-21}\)).
 
-\quad Looking back at the changes in Section~3, a pattern shows up. Almost all of the cost is in the comparator trees. Our changes reduced it in three different ways: by rearranging the circuit so the trees run in parallel and are built less often, by making each AND cheaper with measurements, and by needing fewer address qubits (one comparator, then four-type). Each one cut \(T\) gates and qubits substantially, but none of them touched the number of layers that sit on the critical path, so depth stayed near 430. That is why the best construction gets cheaper without getting competitive. The four-type encoding is the clearest example. It halves the address qubits, but depth grows with \(\log m\), and halving \(m\) only removes about one layer.
+\quad Looking back at the changes in Section~3, a pattern explains this split. Almost all of the cost is in the comparator trees, and our changes reduced it in three different ways: by rearranging the circuit so the trees run in parallel and are built less often, by making each AND cheaper with measurements, and by needing fewer address qubits (one comparator, then four-type). Parallelization and the Gidney AND gadget are what moved \(T\)-depth, from 828 to 180 and then to 30, and the later changes barely moved it further (28 for the four-type circuit). Total depth fell too, from 3{,}834 to 381, but it stops falling after the Gidney gadget (365 for the four-type circuit) because the layers on the critical path are mostly Clifford gates and the waits between a measurement and the gate it controls, which the later changes do not remove. The four-type encoding is the clearest example on the qubit side. It halves the address qubits and roughly halves the \(T\)-count, but depth grows with \(\log m\), so halving \(m\) only removes about one layer. Parallelizing the comparators alone, with ordinary 7-\(T\) Toffolis, is not enough, since it only wins \(T\)-depth near \(10^{-18}\).
 
-\quad Several things could change the verdict. If \(T\)-depth is the bottleneck, as on hardware with fast measurement and nearly free Clifford gates, the construction wins at much lower precision, roughly \(10^{-3}\) to \(10^{-6}\). If a rotation sits on the critical path of a large circuit, finishing sooner also saves idle error on many other qubits, and our models give a break-even at roughly 500 to 5{,}000 idle qubits on that kind of hardware. And if a catalyst state is supplied for free, the catalytic methods have constant \(T\)-depth, though preparing the catalyst the paper's way takes about \(1/\varepsilon\) qubits. An open question we did not answer is how much precision real algorithms need. If \(10^{-10}\) is far more than a typical workload requires, the crossover points above matter even less.
+\quad Replacing amplification with measure-and-retry changes the picture further. Removing two of the three uses of the block encoding more than pays for the retries, and with eight branches and mixing one rotation needs about as many \(T\) gates as gridsynth (127 against 103), about twelve times fewer \(T\) layers (8.7 on average) and a smaller total depth (137 against about 262). This is the first version that is competitive with gridsynth on more than one metric, and its \(T\)-depth lead grows from 5 times at \(10^{-3}\) to 25 times at \(10^{-30}\). It still costs 179 qubits against one, its run time is random, a classical controller has to react between attempts, and its error guarantee holds only for the average over the random choice of weights. Against a repeat-until-success method built for \(T\)-count, its \(T\) gates are more than three times higher, so the near parity with plain gridsynth should not be read as a \(T\)-count win.
 
-\quad Our results have limits. The resource counts come from our own gate lists and our hardware models rest on our own assumptions, so the crossovers could move by orders of magnitude. Correctness was simulated only at small sizes, the \(m=19\) numbers are counted from the same generator, and the \(4^{-m}\) error law of the four-type encoding is checked exactly to \(m=17\) and bounded rigorously for the sizes we use, but not proved for every \(m\). Our search for earlier uses of the four-type encoding covered only arXiv and OpenAlex. Finally, our best circuits use measurements, so the paper's depth lower bound does not apply to them.
+\quad Several things could change the verdict. If \(T\)-depth is the bottleneck, as on hardware with fast measurement and nearly free Clifford gates, the construction wins across the whole range we tested, and the retry construction also leads on reaction depth. If instead every layer counts equally, as in total depth or in wall-clock time on lattice-surgery hardware, the amplified versions cross over only between about \(10^{-6}\) and \(10^{-27}\) depending on the model. An open question we did not answer is how much precision real algorithms need. If \(10^{-10}\) is far more than a typical workload requires, the \(T\)-depth wins still apply but the \(T\)-count and qubit penalties matter just as much.
 
-\quad Natural next steps are to test the one regime where the construction might win, a rotation on the critical path of a concrete large algorithm, and to check whether the lattice trick behind the four-type encoding helps the other approaches, such as phase-gradient addition or the catalytic circuits, which we did not try.
+\quad Our results have limits. The resource counts come from our own gate lists and our hardware models rest on our own assumptions, so the crossovers could move by orders of magnitude. Correctness was simulated only at small sizes, the larger-\(m\) numbers are counted from the same generator rather than simulated, and the \(4^{-m}\) error law of the four-type encoding is checked exactly to \(m=17\) and bounded rigorously for the sizes we use, but not proved for every \(m\). Our search for earlier uses of the four-type encoding covered only arXiv and OpenAlex. Our best circuits use measurements, so the paper's depth lower bound does not apply to them, and the retry rows are expected values over random angles rather than worst cases.
 
-% TODO: add the reconciliation with the independent implementation here (conventions for m, T-depth, measurement delay).
+\quad Finally, we have not yet looked at a noise model with an error for every gate and every idle qubit. More qubits and gates mean more places for something to go wrong, and adding them could introduce more error than the shorter circuit removes. With error correction and magic-state factories included, gridsynth also has the smallest space-time volume, by roughly 30 to 340 times depending on the architecture. A \(T\)-depth win is therefore a statement about time on hardware where \(T\) layers are the bottleneck, not a claim that the construction is cheaper overall.
 
+\section{Future Work}
+\quad A big open question still remains in our work: how much noise does this add? In order to T-depth down, we traded gridsynth's 1 qubit for 179 qubits, but, so far, there has not been much discussion as to whether this adds more error than what the shorter circuit saves. This would also have the effect of overall improving our baseline of measuring different methods against each other. For the measure-and-retry versions we already choose \(m\) per precision to minimize the expected \(T\)-depth (Table~\ref{tab:lineage}, rows 7--9), which lowered it by up to a quarter; choosing \(m\) per angle is the natural next step.
+
+Additionally, another study could further look into m-optimization. Essentially, m is the number of address qubits which set the precision (~ $2^{m}$) and the depth (~$log(m)$). As new methods were implemented, it was reasonable that m would change. One could also see if picking m per angle improves results. Right now, we only test with the worst case angle (the hardest angle such that, with that value of m we chose, we still get within $\epsilon$). In the future, one could go about sizing it per angle.
 
 \clearpage
 \appendix
@@ -285,7 +734,7 @@ This essentially turns the problem of finding a gatestring close to \(R_z(\theta
 
 \end{figure}
 
-The matrix we're looking for is determined by one point (the others are filled in by a condition and conjugation) which we can plot on the complex plane. In the figure above, the red dot is the target, the exact rotation we want, sitting on the unit circle. The blue dots are the grid filled in the by a subset of the elements in the ring. Our error \(\varepsilon\) carves out the green region with a candidate point needing to lie within the angular region as well as the band inside the unit disk. Points outside the unit circle cannot be entries of a valid matrix due to unitarity and any points inside the orange region is a valid approximation with error at most \(\varepsilon\). The smaller we make our error, the smaller the area on the unit disk and the finer we have to make our grid. Consequently, this drives \(T\)-count (and equivalently \(T\)-depth in the case of this algorithm) up.
+The matrix we're looking for is determined by one point (the others are filled in by a condition and conjugation) which we can plot on the complex plane. In the figure above, the red dot is the target, the exact rotation we want, sitting on the unit circle. The blue dots are the grid filled in by a subset of the elements in the ring. Our error \(\varepsilon\) carves out the orange region with a candidate point needing to lie within the angular region as well as the band inside the unit disk. Points outside the unit circle cannot be entries of a valid matrix due to unitarity and any points inside the orange region is a valid approximation with error at most \(\varepsilon\). The smaller we make our error, the smaller the area on the unit disk and the finer we have to make our grid. Consequently, this drives \(T\)-count (and equivalently \(T\)-depth in the case of this algorithm) up.
 
 The algorithm follows simply from these observations: draw the allowed region determined by \(\varepsilon\) and then look for grid points inside it. If none are found, make the grid finer, and if multiple are found, choose the one with the smallest \(T\)-count (different candidates can have different amount of \(T\)-gates due to the reciprocal power of \(\sqrt{2}\) used). From there, we fill in the proxy rotation matrix. Since this was constructed from a grid point which lies inside the ring, there exists a gatestring which matches this point exactly.
 
@@ -349,31 +798,18 @@ The algorithm follows simply from these observations: draw the allowed region de
 \label{fig:R}
 \end{figure}
 
-\begin{figure}[htbp]
-\centering
-\resizebox{\linewidth}{!}{%
-\begin{quantikz}
-\lstick{$\ket{x_3}$} & \gate{X} & \qw & \ctrl{6} & \ctrl{7} & \qw & \qw & \qw & \qw & \qw\\
-\lstick{$\ket{x_2}$} & \ctrl{1} & \qw & \ctrl{5} & \qw & \qw & \qw & \qw & \qw & \qw\\
-\lstick{$\ket{0}$\,\scriptsize$l_2$} & \targ{} & \gate{X} & \qw & \ctrl{5} & \qw & \qw & \qw & \qw & \qw\\
-\lstick{$\ket{x_1}$} & \ctrl{1} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
-\lstick{$\ket{0}$\,\scriptsize$l_1$} & \targ{} & \gate{X} & \qw & \qw & \ctrl{4} & \qw & \qw & \qw & \qw\\
-\lstick{$\ket{x_0}$} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
-\lstick{$\ket{0}$\,\scriptsize$e_{32}$} & \qw & \qw & \targ{} & \qw & \qw & \qw & \ctrl{3} & \qw & \qw\\
-\lstick{$\ket{0}$\,\scriptsize$l_{32}$} & \qw & \qw & \qw & \targ{} & \qw & \ctrl{2} & \qw & \qw & \qw\\
-\lstick{$\ket{0}$\,\scriptsize$l_{10}$} & \qw & \qw & \qw & \qw & \targ{} & \qw & \ctrl{1} & \qw & \qw\\
-\lstick{$\ket{0}$\,\scriptsize$r$} & \qw & \qw & \qw & \qw & \qw & \targ{} & \targ{} & \ctrl{1} & \qw\\
-\lstick{$\ket{0}$\,\scriptsize$f$} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \targ{} & \qw
-\end{quantikz}}
-\caption{The comparator $f_6(x)=\mathbf{1}[x<6]$ on $m=4$ bits, after constant folding for $M=0110_2$ (forward half only). The leaves (first two columns) prepare ``same'' and ``smaller'' bits for each position, the Toffolis merge neighbouring blocks, and the root bit $r$ is copied onto the output flag $f$. The mirror image of the first seven columns then uncomputes the workspace. Checked classically on all 16 inputs. $x_0$ is untouched because $M$ is even.}
-\label{fig:tree4}
-\end{figure}
+\section{More specifics on parallel comparators}\label{app:parallel_comparators}
 
-
+\begin{itemize}
+    \item \emph{Keep the trees alive across SELECT.} We compute the three trees once, copy their roots onto the threshold qubits, apply SELECT, and then uncompute each tree once. Each tree is now built half as often, which roughly halves the \(T\) gates (18{,}172 to 9{,}604).
+    \item \emph{Run the three trees in parallel.} They read the same address qubits but write to different workspace, so nothing forces them to run in sequence. This costs about three times the workspace but only the depth of one comparator.
+    \item \emph{Merge in one layer.} In a merge (Figure~\ref{fig:merge}) the equality AND and the less-than AND both use \(E_{\rm hi}\). Copying \(E_{\rm hi}\) with a CNOT lets both run in the same layer. This is a small gain (66 to 60 Toffoli layers).
+    \item \emph{Prune.} We drop the equality bits that are never used and fold away constant leaves (Appendix~\ref{app:comparator}), so those qubits and gates are never built.
+\end{itemize}
 
 \section{Building the comparator step by step}\label{app:comparator}
 
-Goal: compute $f_M(x)=\mathbf{1}[x<M]$ for an $m$-bit address $x$ and a hardwired constant $M$. Every ``block'' (a run of neighbouring bits) is summarised by two bits, $E$ (the block of $x$ equals the same block of $M$) and $L$ (the block of $x$ is smaller). Each summary bit lives on its own workspace qubit that starts in $\ket{0}$. The address register is never overwritten.
+Goal: compute $f_M(x)=\mathbf{1}[x<M]$ for an $m$-bit address $x$ and a hardwired constant $M$. Every ``block'' (a run of neighbouring bits) is summarized by two bits, $E$ (the block of $x$ equals the same block of $M$) and $L$ (the block of $x$ is smaller). Each summary bit lives on its own workspace qubit that starts in $\ket{0}$. The address register is never overwritten.
 
 \subsection{Step 1: a single bit is the smallest block}
 
@@ -500,66 +936,7 @@ Levels merge in parallel: all merges at one level use disjoint qubits, and each 
 \label{fig:tree6}
 \end{figure}
 
-
-
-
-\subsection{Three cuts versus two: the picture}\label{app:cuts}
-
-Figure~\ref{fig:cuts} compares three ways of splitting the address line. In the paper, one line of addresses is cut into four pieces, one gate per piece, and each of the three cut points is a different constant, so each needs its own comparator. In the one-comparator circuit, the branch qubit $\beta$ chooses between two separate lines. Each line has only two pieces and one cut ($A$ for the cosine pair, $B$ for the sine pair), and a single comparator circuit handles both cuts by reading $\beta$. The four-type circuit continues the pattern with four lines, picked by two branch qubits, each with one cut.
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm,
-  piece/.style={draw,minimum height=0.8cm,anchor=south west,font=\small,inner sep=0pt},
-  cut/.style={font=\footnotesize}]
-% --- paper: one line, three cuts
-\node[anchor=west,font=\small\bfseries] at (-0.2,4.4) {Paper: one line, four pieces, three cuts};
-\node[piece,fill=orange!30,minimum width=3cm] (p0) at (0,3.2) {$I$};
-\node[piece,fill=cyan!25,minimum width=2cm] (p1) at (3,3.2) {$-I$};
-\node[piece,fill=red!25,minimum width=3cm] (p2) at (5,3.2) {$-iZ$};
-\node[piece,fill=violet!30,minimum width=2cm] (p3) at (8,3.2) {$iZ$};
-\foreach \x/\l in {3/{n_0},5/{n_0+n_1},8/{n_0+n_1+n_2}} {
-  \draw[->] (\x,2.65) -- (\x,3.15);
-  \node[cut,below] at (\x,2.65) {$\l$};
-}
-\node[anchor=west,font=\footnotesize] at (10.3,3.6) {one comparator};
-\node[anchor=west,font=\footnotesize] at (10.3,3.25) {for each cut};
-% --- one comparator: two lines selected by beta
-\node[anchor=west,font=\small\bfseries] at (-0.2,1.6) {One comparator: $\beta$ picks the line, two pieces each, one cut each};
-\node[piece,fill=cyan!25,minimum width=4cm] at (0,0.5) {$-I$};
-\node[piece,fill=orange!30,minimum width=6cm] at (4,0.5) {$+I$};
-\draw[->] (4,0.0) -- (4,0.45); \node[cut,below] at (4,0.0) {$A$};
-\node[left,font=\small] at (-0.2,0.9) {$\beta=0$};
-\node[piece,fill=red!25,minimum width=6.5cm] at (0,-1.6) {$+iZ$};
-\node[piece,fill=violet!30,minimum width=3.5cm] at (6.5,-1.6) {$-iZ$};
-\draw[->] (6.5,-2.1) -- (6.5,-1.65); \node[cut,below] at (6.5,-2.1) {$B$};
-\node[left,font=\small] at (-0.2,-1.2) {$\beta=1$};
-\node[anchor=west,font=\footnotesize,align=left] at (10.3,-0.2) {same comparator circuit,\\ constant bits chosen by $\beta$};
-% --- four-type: four lines selected by b1 b0
-\node[anchor=west,font=\small\bfseries] at (-0.2,-3.1) {Four-type: $b_1b_0$ picks the line, two pieces each, one cut each};
-\node[piece,fill=cyan!25,minimum width=3cm] at (0,-4.5) {$-U_0$};
-\node[piece,fill=orange!30,minimum width=7cm] at (3,-4.5) {$+U_0$};
-\draw[->] (3,-5.0) -- (3,-4.55); \node[cut,anchor=west] at (3.1,-4.78) {$M_0$};
-\node[left,font=\small] at (-0.2,-4.1) {$00$};
-\node[piece,fill=green!25,minimum width=6.5cm] at (0,-6.2) {$-U_1$};
-\node[piece,fill=lime!30,minimum width=3.5cm] at (6.5,-6.2) {$+U_1$};
-\draw[->] (6.5,-6.7) -- (6.5,-6.25); \node[cut,anchor=west] at (6.6,-6.48) {$M_1$};
-\node[left,font=\small] at (-0.2,-5.8) {$01$};
-\node[piece,fill=red!25,minimum width=4.5cm] at (0,-7.9) {$-U_2$};
-\node[piece,fill=violet!30,minimum width=5.5cm] at (4.5,-7.9) {$+U_2$};
-\draw[->] (4.5,-8.4) -- (4.5,-7.95); \node[cut,anchor=west] at (4.6,-8.18) {$M_2$};
-\node[left,font=\small] at (-0.2,-7.5) {$10$};
-\node[piece,fill=yellow!30,minimum width=7.5cm] at (0,-9.6) {$-U_3$};
-\node[piece,fill=pink!50,minimum width=2.5cm] at (7.5,-9.6) {$+U_3$};
-\draw[->] (7.5,-10.1) -- (7.5,-9.65); \node[cut,anchor=west] at (7.6,-9.88) {$M_3$};
-\node[left,font=\small] at (-0.2,-9.2) {$11$};
-\node[anchor=west,font=\footnotesize,align=left] at (10.3,-6.9) {same comparator circuit,\\ constant bits chosen by\\ $(b_1,b_0)$};
-\end{tikzpicture}
-\caption{Splitting the address line, drawn for 10 addresses. Top: the paper's four pieces with three hard-coded cuts. Middle: the one-comparator circuit, where the comparator's flag is $f=\mathbf{1}[x<\text{cut}]$ and the sign phase $Z_f$ puts the minus sign on the left piece, so the left piece is $-I$ for $\beta=0$ and $+iZ$ for $\beta=1$ (the mirror of the paper's order; reflecting the address line just replaces the cut $A$ by $Q-A$). Each line sets one coefficient: $1-2A/Q$ for $I$ and $1-2B/Q$ for $-iZ$. Bottom: the four-type circuit, with the same structure but four lines instead of two. Line $j$ carries $U_j=R_z(j\pi/2)$ (so $U_0=I$, $U_2=-iZ$, and $U_1,U_3$ are the new diagonal directions of Figure~\ref{fig:circle}) and has its own cut $M_j$. The tree is still a single comparator; it reads $b_1,b_0$ at the leaves.}
-\label{fig:cuts}
-\end{figure}
-
-\subsection{The one-comparator leaf and the fan-out of \texorpdfstring{$\beta$}{beta}}\label{app:leaf}
+\subsection{The two-type encoding comparator leaf and the fan-out of \texorpdfstring{$\beta$}{beta}}\label{app:leaf}
 
 With the branch qubit, bit \(j\) of the threshold is \(M_j(\beta)\), equal to \(A_j\) when \(\beta = 0\) and \(B_j\) when \(\beta = 1\). Each position falls into one of four cases, depending on the bits \(A_j\) and \(B_j\):
 
@@ -618,33 +995,6 @@ Every leaf where \(A_j\ne B_j\) reads \(\beta\), and several of them sit in the 
 
 Each of the four lines carries a gate $U_j$ and its negative, so its two pieces are opposite points on the circle of eighth roots of unity (Figure~\ref{fig:circle}). A point $z$ stands for the data gate $\mathrm{diag}(\bar z,z)$, so the point $+i$ is the gate $-iZ$ and the point $-i$ is $+iZ$. The phase $\omega^{-j}$ in $U_j$ comes from $T^\dagger$ and $S^\dagger$ on the branch qubits, and the data qubit itself only sees a controlled-$S$ and a $CZ$ (that is, $S^{\,j}$).
 
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm,lab/.style={font=\small,align=center}]
-\draw[thick] (0,0) circle (2.3);
-\draw[orange!80!black,very thick] (2.3,0) -- (-2.3,0);
-\draw[green!50!black,very thick] ({2.3*cos(45)},{2.3*sin(45)}) -- ({-2.3*cos(45)},{-2.3*sin(45)});
-\draw[red!70!black,very thick] (0,2.3) -- (0,-2.3);
-\draw[violet!80!black,very thick] ({2.3*cos(135)},{2.3*sin(135)}) -- ({-2.3*cos(135)},{-2.3*sin(135)});
-\foreach \k in {0,...,7} \fill ({2.3*cos(45*\k)},{2.3*sin(45*\k)}) circle (2.5pt);
-\node[lab,anchor=west] at (2.5,0) {$\omega^0=1$\\ $+I$};
-\node[lab,anchor=south west] at (1.75,1.75) {$\omega^1$\\ $+R_z(\pi/2)$};
-\node[lab,anchor=south] at (0,2.5) {$\omega^2=i$\\ $-iZ$};
-\node[lab,anchor=south east] at (-1.75,1.75) {$\omega^3$\\ $+R_z(3\pi/2)$};
-\node[lab,anchor=east] at (-2.5,0) {$\omega^4=-1$\\ $-I$};
-\node[lab,anchor=north east] at (-1.75,-1.75) {$\omega^5=(\omega^3)^\dagger$\\ $-R_z(\pi/2)$};
-\node[lab,anchor=north] at (0,-2.5) {$\omega^6=-i$\\ $+iZ$};
-\node[lab,anchor=north west] at (1.75,-1.75) {$\omega^7=\omega^\dagger$\\ $-R_z(3\pi/2)$};
-% legend
-\node[anchor=west,font=\small] at (5.6,1.5) {\textcolor{orange!80!black}{\rule[0.5ex]{0.6cm}{1.5pt}} line $j=0$ ($b_1b_0=00$): $\pm U_0$};
-\node[anchor=west,font=\small] at (5.6,0.7) {\textcolor{green!50!black}{\rule[0.5ex]{0.6cm}{1.5pt}} line $j=1$ ($b_1b_0=01$): $\pm U_1$};
-\node[anchor=west,font=\small] at (5.6,-0.1) {\textcolor{red!70!black}{\rule[0.5ex]{0.6cm}{1.5pt}} line $j=2$ ($b_1b_0=10$): $\pm U_2$};
-\node[anchor=west,font=\small] at (5.6,-0.9) {\textcolor{violet!80!black}{\rule[0.5ex]{0.6cm}{1.5pt}} line $j=3$ ($b_1b_0=11$): $\pm U_3$};
-\end{tikzpicture}
-\caption{The eight directions of the four-type encoding. Each coloured chord is one line: its two ends are $+U_j$ and $-U_j$, opposite points on the circle (the minus sign comes from the comparator's flag). The label at a point $z$ gives its value $\omega^k$ and the data gate $\mathrm{diag}(\bar z,z)$ it stands for, where $U_j=R_z(j\pi/2)=\mathrm{diag}(\omega^{-j},\omega^{j})$ and $R_z(\pi/2)=e^{-i\pi/4}S$. The paper's circuit and the one-comparator circuit use only the horizontal and vertical chords; the four-type circuit adds the two diagonal chords.}
-\label{fig:circle}
-\end{figure}
-
 In the four-type circuit, two branch qubits $b_0,b_1$ pick the type $j=b_0+2b_1$, and each type has its own threshold $M_j$. Bit $k$ of the threshold is therefore a function of $(b_0,b_1)$, given by its four values $t_0,t_1,t_2,t_3$ (bit $k$ of $M_0,\dots,M_3$). Any such function can be written as
 \[
 M_k(b_0,b_1)=c\;\oplus\;a_0\,b_0\;\oplus\;a_1\,b_1\;\oplus\;a_g\,g,\qquad g=b_1\wedge b_0,
@@ -666,7 +1016,7 @@ with $c=t_0$, $a_0=t_0\oplus t_1$, $a_1=t_0\oplus t_2$ and $a_g=t_0\oplus t_1\op
 \label{fig:leaf4}
 \end{figure}
 
-\paragraph{Cost and the qubit--depth trade-off.} A four-type leaf needs one scratch qubit, up to three CNOTs to build $M$, and the same single AND for $L_j$ as the one-comparator leaf. The fan-out is now of three qubits instead of one, and the number of copies is a free choice. With one copy of each, every leaf queues on the same qubits: in our compiler at $m=19$ this gave 95 qubits but depth 1{,}577. With a private copy per leaf it gives 149 qubits and depth 431. The numbers in Table~\ref{tab:lineage} use the second setting.
+\paragraph{Cost and the qubit--depth trade-off.} A four-type leaf needs one scratch qubit, up to three CNOTs to build $M$, and the same single AND for $L_j$ as the one-comparator leaf. The fan-out is now of three qubits instead of one, and the number of copies is a free choice. With one copy of each, every leaf queues on the same qubits: in our compiler at $m=19$ this gave 95 qubits but depth 1{,}577. With a private copy per leaf it gives 149 qubits and depth 431. The numbers in Table~\ref{tab:lineage} come from our final counter, which uses private copies and even-sum weights and gives 236 qubits and depth 365 at \(m = 20\).
 
 \section{The Gidney AND, with and without measurement}\label{app:and}
 
@@ -699,5 +1049,104 @@ An AND onto a fresh qubit is the basic operation of the comparator trees. Figure
 \paragraph{Why the uncompute works.} After $H$, the measurement outcome $r$ is random, but the post-measurement state is the original state times a phase $(-1)^{r\,ab}$ on the branches where both controls are 1. For $r=0$ that phase is trivial. For $r=1$ it is exactly the phase of a $CZ$ on $a$ and $b$, so applying that $CZ$ restores the state. Both outcomes lead to the same final state, so the circuit stays deterministic. This only works because $t$ started in $\ket{0}$, which is true for every AND in the comparator trees.
 
 \paragraph{What it costs.} The trick removes 10 of the 14 $T$ gates of a compute-uncompute pair. In exchange, the circuit contains a measurement and a gate that depends on its result. That correction must be applied before the next level of the tree is uncomputed, so each level takes three sequential layers (Hadamard, measure, $CZ$), the wait our first depth counts missed (Section~3.2).
+
+\section{More details on compiling and simulating a circuit}\label{app:compilation_and_simulation}
+
+We store the state as a list of (basis state, amplitude) pairs, keyed by the bitmask of the basis state. After every gate we merge entries with the same key and drop amplitudes below $10^{-15}$, so the cost tracks the number of nonzero amplitudes rather than the number of wires. The compiled simulator packs the key into two 62-bit words, which lets it address up to 124 wires; that is the capacity of the key, not the size of the state.
+
+We compile the circuit into a small gate set (Hadamards, $X$, $Z$, $S$, $S^\dagger$, $T$, $T^\dagger$, CNOT, CZ, Toffoli, and temporary AND), expand each Toffoli and AND into Clifford+$T$, and schedule the result to get the depth and $T$-depth. The simulated circuit and the counted circuit are the same object.
+
+\paragraph{What we simulated and what we only counted.}
+We simulate small instances end to end: a dense $2^{m+1}\times2^{m+1}$ block-encoding unitary for $m\le9$, and the full sparse circuit for $m\le16$ (one-comparator) and $m\le10$ (paper and four-type). At the sizes we quote ($m=19,35,38$) we build the actual gate list and count it, but we do not evolve a state vector. Building and counting is $O(\mathrm{poly}(m))$ and never touches $2^m$ amplitudes.
+
+\paragraph{Limits.}
+\begin{itemize}
+    \item \textbf{Memory.} The state has $2^{m+b+1}$ amplitudes at 16 bytes each. At $m=16$ that is $2^{18}\approx2.6\times10^5$ amplitudes, about 4~MB. At $m=35$ it is $2^{37}\approx1.4\times10^{11}$, about 2.2~TB, which is why we count that circuit instead of simulating it.
+    \item \textbf{Dense checks.} The dense block-encoding check needs a $2^{m+1}\times2^{m+1}$ matrix, so it stops at $m\le9$.
+    \item \textbf{Sparse checks.} The full-circuit simulation stops at $m\le16$ (one-comparator) and $m\le10$ (paper, four-type). Memory is not the only limit: the runtime is $O(\#\text{gates}\times\text{support})$, and the gate list also grows with $m$.
+    \item \textbf{Threshold patterns.} We cannot enumerate all $2^m$ threshold patterns, so at large $m$ we use the worst case (all ANF terms present) and the maximum over a few random draws. Random angles need slightly fewer $T$ gates than the worst case.
+    \item \textbf{Precision.} The error constants that set $m(\varepsilon)$ are measured in double precision and checked up to $m\approx20$; beyond that we use them asymptotically. The gate counts themselves are exact for the emitted circuit.
+    \item \textbf{Ideal model.} There is no noise, no routing or SWAP overhead, ancillae are clean, and connectivity is all-to-all. These are logical Clifford+$T$ counts, not hardware estimates, and we ignore classical feed-forward latency.
+    \item \textbf{Measurement.} The Gidney uncompute measures an ancilla and applies a classically controlled correction. We sample the outcome (or force it in tests), so individual runs are stochastic but the net operation and the $T$-count are deterministic.
+\end{itemize}
+
+\clearpage
+\begin{thebibliography}{9}
+
+\bibitem{kitaev2002}
+A.~Kitaev, A.~Shen, and M.~Vyalyi,
+\emph{Classical and Quantum Computation},
+American Mathematical Society (2002).
+
+\bibitem{kim2026}
+I.~Kim,
+\emph{Catalytic $z$-rotations in constant $T$-depth},
+Quantum (2026); arXiv:2506.15147.
+
+\bibitem{vasconcelos2026}
+F.~Vasconcelos,
+\emph{Depth-Optimal Quantum Compilation},
+arXiv:2609.34659 (2026).
+
+\bibitem{dawson2006}
+C.~M. Dawson and M.~A. Nielsen,
+\emph{The Solovay-Kitaev algorithm},
+Quantum Information and Computation \textbf{6}, 81 (2006); arXiv:quant-ph/0505030.
+
+\bibitem{ross2016}
+N.~J. Ross and P.~Selinger,
+\emph{Optimal ancilla-free Clifford$+T$ approximation of $z$-rotations},
+Quantum Information and Computation \textbf{16}, 901 (2016); arXiv:1403.2975.
+
+\bibitem{berry2015}
+D.~W. Berry, A.~M. Childs, and R.~Kothari,
+\emph{Hamiltonian simulation with nearly optimal dependence on all parameters},
+arXiv:1501.01715 (2015).
+
+\bibitem{gilyen2019}
+A.~Gilyen, Y.~Su, G.~H. Low, and N.~Wiebe,
+\emph{Quantum singular value transformation and beyond: exponential improvements for quantum matrix arithmetics},
+STOC 2019; arXiv:1806.01838.
+
+\bibitem{gidney2018}
+C.~Gidney,
+\emph{Halving the cost of quantum addition},
+Quantum \textbf{2}, 74 (2018); arXiv:1709.06648.
+
+\bibitem{hindlycke2024}
+C.~Hindlycke and J.-A. Larsson,
+\emph{Single-qubit rotation algorithm with logarithmic Toffoli count and gate depth},
+Physical Review Research \textbf{6}, L042027 (2024); arXiv:2404.05618.
+
+\bibitem{kimlaakkonen2025}
+I.~Kim and T.~Laakkonen,
+\emph{Any Clifford$+T$ circuit can be controlled with constant $T$-depth overhead},
+arXiv:2512.24982 (2025).
+
+
+\bibitem{campbell2017}
+E.~Campbell,
+\emph{Shorter gate sequences for quantum computing by mixing unitaries},
+Physical Review A \textbf{95}, 042306 (2017); arXiv:1612.02689.
+
+\bibitem{hastings2017}
+M.~B. Hastings,
+\emph{Turning gate synthesis errors into incoherent errors},
+Quantum Information and Computation \textbf{17}, 488 (2017); arXiv:1612.01011.
+
+\bibitem{bocharov2015}
+A.~Bocharov, M.~Roetteler, and K.~M. Svore,
+\emph{Efficient synthesis of universal repeat-until-success quantum circuits},
+Physical Review Letters \textbf{114}, 080502 (2015); arXiv:1404.5320.
+
+\bibitem{lll1982}
+A.~K. Lenstra, H.~W. Lenstra Jr., and L.~Lov\'asz,
+\emph{Factoring polynomials with rational coefficients},
+Mathematische Annalen \textbf{261}, 515 (1982).
+
+
+
+
+\end{thebibliography}
 
 \end{document}

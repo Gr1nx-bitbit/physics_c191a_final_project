@@ -1,0 +1,244 @@
+{
+ "C4_rigorous": 19.74,
+ "C4_even": 78.96,
+ "sup_sampled": {
+  "plain": {
+   "6": 6.366573329274573,
+   "7": 6.289111735632361,
+   "8": 7.030862159690138,
+   "9": 7.460021320884915,
+   "10": 7.3370036916545684,
+   "11": 6.953347315920704,
+   "12": 6.432072941717623,
+   "13": 6.564355038248986,
+   "14": 7.282347297038808,
+   "15": 7.368785562166479,
+   "16": 6.807684509956437
+  },
+  "even": {
+   "6": 8.44791887385525,
+   "7": 9.081978968733623,
+   "8": 8.163035958113202,
+   "9": 8.787088734858694,
+   "10": 10.522563014503719,
+   "11": 9.744294812449649,
+   "12": 8.84190776885378,
+   "13": 8.542357239918319,
+   "14": 8.807005820798217,
+   "15": 10.002200363363157,
+   "16": 8.983266331804508
+  }
+ },
+ "rows": [
+  {
+   "variant": "plain",
+   "eps": 0.001,
+   "m": 8,
+   "four": {
+    "t_depth": 23,
+    "depth_ct": 289,
+    "t_count": 318,
+    "ands": 78,
+    "measurements": 78,
+    "qubits": 95,
+    "err": 3.734695456345668e-05
+   },
+   "weights": "search"
+  },
+  {
+   "variant": "even",
+   "eps": 0.001,
+   "m": 9,
+   "four": {
+    "t_depth": 23,
+    "depth_ct": 309,
+    "t_count": 350,
+    "ands": 86,
+    "measurements": 86,
+    "qubits": 106,
+    "err": 1.738568971827266e-05
+   },
+   "weights": "search"
+  },
+  {
+   "variant": "plain",
+   "eps": 1e-06,
+   "m": 13,
+   "four": {
+    "t_depth": 26,
+    "depth_ct": 361,
+    "t_count": 514,
+    "ands": 127,
+    "measurements": 127,
+    "qubits": 155,
+    "err": 5.5928925415502526e-08
+   },
+   "weights": "search"
+  },
+  {
+   "variant": "even",
+   "eps": 1e-06,
+   "m": 14,
+   "four": {
+    "t_depth": 23,
+    "depth_ct": 341,
+    "t_count": 570,
+    "ands": 141,
+    "measurements": 141,
+    "qubits": 162,
+    "err": 1.949055241565627e-08
+   },
+   "weights": "search"
+  },
+  {
+   "variant": "plain",
+   "eps": 1e-10,
+   "m": 19,
+   "four": {
+    "t_depth": 31,
+    "depth_ct": 407,
+    "t_count": 766,
+    "ands": 190,
+    "measurements": 190,
+    "qubits": 222,
+    "err": 1.4902256824818645e-11
+   },
+   "weights": "search"
+  },
+  {
+   "variant": "even",
+   "eps": 1e-10,
+   "m": 20,
+   "four": {
+    "t_depth": 28,
+    "depth_ct": 365,
+    "t_count": 822,
+    "ands": 204,
+    "measurements": 204,
+    "qubits": 236,
+    "err": 3.414140632078354e-12
+   },
+   "weights": "search"
+  },
+  {
+   "variant": "plain",
+   "eps": 1e-15,
+   "m": 28,
+   "four": {
+    "t_depth": 31,
+    "depth_ct": 419,
+    "t_count": 1150,
+    "ands": 286,
+    "measurements": 286,
+    "qubits": 328,
+    "err": -1.0
+   },
+   "weights": "random"
+  },
+  {
+   "variant": "even",
+   "eps": 1e-15,
+   "m": 29,
+   "four": {
+    "t_depth": 28,
+    "depth_ct": 409,
+    "t_count": 1194,
+    "ands": 297,
+    "measurements": 297,
+    "qubits": 341,
+    "err": -1.0
+   },
+   "weights": "random"
+  },
+  {
+   "variant": "plain",
+   "eps": 1e-30,
+   "m": 52,
+   "four": {
+    "t_depth": 36,
+    "depth_ct": 467,
+    "t_count": 2182,
+    "ands": 544,
+    "measurements": 544,
+    "qubits": 619,
+    "err": -1.0
+   },
+   "weights": "random"
+  },
+  {
+   "variant": "even",
+   "eps": 1e-30,
+   "m": 53,
+   "four": {
+    "t_depth": 33,
+    "depth_ct": 457,
+    "t_count": 2214,
+    "ands": 552,
+    "measurements": 552,
+    "qubits": 642,
+    "err": -1.0
+   },
+   "weights": "random"
+  },
+  {
+   "variant": "plain",
+   "eps": 1e-50,
+   "m": 86,
+   "four": {
+    "t_depth": 41,
+    "depth_ct": 523,
+    "t_count": 3594,
+    "ands": 897,
+    "measurements": 897,
+    "qubits": 1009,
+    "err": -1.0
+   },
+   "weights": "random"
+  },
+  {
+   "variant": "even",
+   "eps": 1e-50,
+   "m": 87,
+   "four": {
+    "t_depth": 38,
+    "depth_ct": 521,
+    "t_count": 3662,
+    "ands": 914,
+    "measurements": 914,
+    "qubits": 1063,
+    "err": -1.0
+   },
+   "weights": "random"
+  },
+  {
+   "variant": "plain",
+   "eps": 1e-100,
+   "m": 169,
+   "four": {
+    "t_depth": 46,
+    "depth_ct": 575,
+    "t_count": 7114,
+    "ands": 1777,
+    "measurements": 1777,
+    "qubits": 1998,
+    "err": -1.0
+   },
+   "weights": "random"
+  },
+  {
+   "variant": "even",
+   "eps": 1e-100,
+   "m": 170,
+   "four": {
+    "t_depth": 43,
+    "depth_ct": 551,
+    "t_count": 7086,
+    "ands": 1770,
+    "measurements": 1770,
+    "qubits": 1987,
+    "err": -1.0
+   },
+   "weights": "random"
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "rows": [
+  {
+   "variant": "plain",
+   "eps": 0.001,
+   "m": 8,
+   "td1": {
+    "t_depth": 42,
+    "depth_ct": 401,
+    "t_count": 1098,
+    "toffolis": 156,
+    "qubits": 712
+   },
+   "td3": {
+    "t_depth": 126,
+    "depth_ct": 593,
+    "t_count": 1098,
+    "toffolis": 156,
+    "qubits": 88
+   }
+  },
+  {
+   "variant": "even",
+   "eps": 0.001,
+   "m": 9,
+   "td1": {
+    "t_depth": 48,
+    "depth_ct": 477,
+    "t_count": 1210,
+    "toffolis": 172,
+    "qubits": 786
+   },
+   "td3": {
+    "t_depth": 144,
+    "depth_ct": 699,
+    "t_count": 1210,
+    "toffolis": 172,
+    "qubits": 98
+   }
+  },
+  {
+   "variant": "plain",
+   "eps": 1e-06,
+   "m": 13,
+   "td1": {
+    "t_depth": 52,
+    "depth_ct": 515,
+    "t_count": 1784,
+    "toffolis": 254,
+    "qubits": 1159
+   },
+   "td3": {
+    "t_depth": 156,
+    "depth_ct": 763,
+    "t_count": 1784,
+    "toffolis": 254,
+    "qubits": 143
+   }
+  },
+  {
+   "variant": "even",
+   "eps": 1e-06,
+   "m": 14,
+   "td1": {
+    "t_depth": 52,
+    "depth_ct": 521,
+    "t_count": 1980,
+    "toffolis": 282,
+    "qubits": 1276
+   },
+   "td3": {
+    "t_depth": 156,
+    "depth_ct": 763,
+    "t_count": 1980,
+    "toffolis": 282,
+    "qubits": 149
+   }
+  },
+  {
+   "variant": "plain",
+   "eps": 1e-10,
+   "m": 19,
+   "td1": {
+    "t_depth": 58,
+    "depth_ct": 575,
+    "t_count": 2666,
+    "toffolis": 380,
+    "qubits": 1724
+   },
+   "td3": {
+    "t_depth": 174,
+    "depth_ct": 841,
+    "t_count": 2666,
+    "toffolis": 380,
+    "qubits": 204
+   }
+  },
+  {
+   "variant": "even",
+   "eps": 1e-10,
+   "m": 20,
+   "td1": {
+    "t_depth": 58,
+    "depth_ct": 543,
+    "t_count": 2862,
+    "toffolis": 408,
+    "qubits": 1836
+   },
+   "td3": {
+    "t_depth": 174,
+    "depth_ct": 805,
+    "t_count": 2862,
+    "toffolis": 408,
+    "qubits": 218
+   }
+  },
+  {
+   "variant": "plain",
+   "eps": 1e-15,
+   "m": 28,
+   "td1": {
+    "t_depth": 58,
+    "depth_ct": 581,
+    "t_count": 4010,
+    "toffolis": 572,
+    "qubits": 2578
+   },
+   "td3": {
+    "t_depth": 174,
+    "depth_ct": 853,
+    "t_count": 4010,
+    "toffolis": 572,
+    "qubits": 303
+   }
+  },
+  {
+   "variant": "even",
+   "eps": 1e-15,
+   "m": 29,
+   "td1": {
+    "t_depth": 62,
+    "depth_ct": 619,
+    "t_count": 4164,
+    "toffolis": 594,
+    "qubits": 2690
+   },
+   "td3": {
+    "t_depth": 186,
+    "depth_ct": 905,
+    "t_count": 4164,
+    "toffolis": 594,
+    "qubits": 314
+   }
+  },
+  {
+   "variant": "plain",
+   "eps": 1e-30,
+   "m": 52,
+   "td1": {
+    "t_depth": 68,
+    "depth_ct": 653,
+    "t_count": 7622,
+    "toffolis": 1088,
+    "qubits": 4921
+   },
+   "td3": {
+    "t_depth": 204,
+    "depth_ct": 943,
+    "t_count": 7622,
+    "toffolis": 1088,
+    "qubits": 569
+   }
+  },
+  {
+   "variant": "even",
+   "eps": 1e-30,
+   "m": 53,
+   "td1": {
+    "t_depth": 68,
+    "depth_ct": 685,
+    "t_count": 7734,
+    "toffolis": 1104,
+    "qubits": 5008
+   },
+   "td3": {
+    "t_depth": 204,
+    "depth_ct": 995,
+    "t_count": 7734,
+    "toffolis": 1104,
+    "qubits": 592
+   }
+  }
+ ]
+}

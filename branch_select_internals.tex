@@ -1,0 +1,370 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{3em}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+\newcommand{\Q}{2^m}
+
+\title{What the branch qubits and the comparator flag actually hold\\[2pt]
+\large A worked account of the two-type and four-type encodings}
+\author{Companion note to the final report}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent
+This note is about one question: in the one-comparator and four-type circuits there is a
+single less-than flag, yet the block is a sum of two or four weighted rotations. How can one
+qubit carry all those weights? The short answer is that it cannot, and it does not. The flag
+is one Boolean function evaluated on a superposition of addresses. The weights are not stored
+anywhere in the circuit; they are counts of how many address values land on each side of a cut,
+and they become visible only as an interference amplitude at the very end.
+
+\section{The registers}
+
+Throughout, $Q = \Q$ is the number of addresses, $m$ is the number of address qubits, and
+$\omega = e^{i\pi/4}$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+register & size & role \\
+\midrule
+$x$ & $m$ & the address, Hadamarded into uniform superposition \\
+$\beta$ & 1 (two-type) or 2 (four-type) & which line an address belongs to \\
+$L$ & 1 & the comparator's less-than flag (workspace) \\
+$s$ & 1 & the data qubit that eventually rotates \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The important point is already here: $\beta$ is not a side-channel control. It is part of the
+address. The circuit Hadamards $x$ and $\beta$ together, so the uniform superposition runs over
+the \emph{joint} basis of $m + r$ qubits, where $r = 1$ or $2$. The branch is simply the top
+$r$ bits of the address.
+
+\section{One comparator computes one function of the joint address}
+
+The comparator does not compare $x$ against a fixed constant. It compares $x$ against a
+constant that is a function of $\beta$:
+\begin{equation}
+  L(x,\beta) = \bigl[\,x < M(\beta)\,\bigr],
+  \qquad
+  M(0) = A,\quad M(1) = B
+  \ \ \text{(two-type)},
+  \label{eq:flag}
+\end{equation}
+and $M(\beta) = M_j$ with $j = \beta_0 + 2\beta_1$ in the four-type case.
+
+Inside the tree, each leaf bit is built as a small Boolean function of $\beta$. In the
+four-type builder, \texttt{track\_a/\allowbreak redteam3/\allowbreak res3.py}, the leaf
+threshold bit is
+\begin{equation}
+  t_k(\beta) = c_k \oplus a_k \beta_0 \oplus a'_k \beta_1 \oplus g_k \beta_0\beta_1 ,
+\end{equation}
+and the circuit applies exactly those CNOTs from copies of $\beta_0,\beta_1,\beta_0\beta_1$ into
+a scratch qubit. So the branch register is read \emph{inside} the comparator.
+
+For $m = 2$ and thresholds $M = (1,2,3,4)$, the flag's truth table is
+\begin{center}
+\begin{tabular}{@{}c|cccc@{}}
+\toprule
+$x$ & $L(x,0)$ & $L(x,1)$ & $L(x,2)$ & $L(x,3)$ \\
+\midrule
+0 & 1 & 1 & 1 & 1 \\
+1 & 0 & 1 & 1 & 1 \\
+2 & 0 & 0 & 1 & 1 \\
+3 & 0 & 0 & 0 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each column is the comparison for one line. The four lines exist as four \emph{slices} of one
+bit's truth table, selected by the two branch qubits, which are still in superposition.
+
+This is ordinary quantum parallelism, not packing. One qubit can hold $f(a)$ for a superposition
+of inputs $a$ because the resulting state is entangled, not because the qubit has more than two
+amplitudes. The circuit is not storing four numbers; it is evaluating one function at four
+inputs at once.
+
+\paragraph{Still one tree.} The builder has a single tree and a single root:
+\begin{quote}
+\texttt{E, L = comb(split(leaves), False)} \quad then \quad \texttt{B.add("z", L)}
+\end{quote}
+There is no list of root flags. The root equality bit is not even built at the top
+(\texttt{need\_E = False}); equality is used only inside the tree, where a merge needs to know
+that the high half matched before the low half decides. Both flags are uncomputed before $W$
+returns, so nothing survives to be routed.
+
+\paragraph{Relation to the paper.} The paper's three cut points and four intervals are the same
+table read differently. There, three root bits $t_0,t_1,t_2$ are compared against three fixed
+constants, and the interval indicators are $e_j = [M_{j-1} \le x < M_j]$, obtained by
+differencing adjacent root bits with CNOTs. Here the columns are already separated by the
+branch, so the interval structure is carried by $\beta$ instead of by extra comparators.
+
+\section{Worked example: two-type, $m = 3$, $A = 3$, $B = 6$}
+
+There are $Q = 8$ addresses and two branches, so $16$ joint basis states. The flag values are
+\begin{center}
+\begin{tabular}{@{}c|cccccccc@{}}
+\toprule
+$x$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+\midrule
+$L(x,0)$, cut at $A=3$ & 1 & 1 & 1 & 0 & 0 & 0 & 0 & 0 \\
+$L(x,1)$, cut at $B=6$ & 1 & 1 & 1 & 1 & 1 & 1 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The phase applied to a joint state is $(-1)^{L(x,\beta)}$ from the $Z$ on the flag, times a
+branch phase that depends on $\beta$ and on $s$. For the $s = 0$ sector the branch phase is
+$(-i)^\beta$, so the signed sums are
+\begin{align}
+  \Sigma_0 &= \sum_x (-1)^{L(x,0)} = (8-3) - 3 = +2, \label{eq:sum0}\\
+  \Sigma_1 &= (-i)\sum_x (-1)^{L(x,1)} = (-i)\bigl[(8-6) - 6\bigr] = (-i)(-4) = +4i .
+\end{align}
+Adding the two lines,
+\begin{equation}
+  \sigma = \Sigma_0 + \Sigma_1 = 2 + 4i,
+  \qquad
+  z = \frac{\sigma}{2Q} = \frac{2+4i}{16} = \frac18 + \frac{i}{4}.
+  \label{eq:zexample}
+\end{equation}
+A sparse simulation of the single $W$ block from \texttt{build\_W\_one} on $\ket{0\cdots0}$
+returns $0.125 + 0.25i$ exactly, matching \eqref{eq:zexample}.
+
+In general the two-type block is
+\begin{equation}
+  z = \frac{(Q - 2A) + i\,(Q - 2B)}{2Q},
+  \label{eq:ztwo}
+\end{equation}
+and the $s = 1$ sector is its conjugate, which is what makes the block
+$\mathrm{diag}(\bar z, z)$.
+
+The two integers $Q - 2A$ and $Q - 2B$ are the \emph{weights}. They are not values of any
+qubit. They are the number of addresses on the $+1$ side minus the number on the $-1$ side of
+each cut.
+
+\section{Where the weights live}
+
+The final Hadamard on the address register projects onto the uniform state. The amplitude left
+on $\ket{0\cdots 0}_{\mathrm{addr}}$ is the average of the phase over all $2^{m+r}$ joint
+addresses. A weight is one term of that average:
+\begin{equation}
+  z \;=\; \frac{1}{2^{m+r}}\sum_{x,\beta} e^{i\phi(x,\beta)}
+  \;=\; \frac{1}{2^{m+r}}\sum_{j} e^{i\phi_j}\underbrace{\sum_{x}(-1)^{L(x,j)}}_{=\,Q-2M_j}.
+\end{equation}
+The inner sum is a count. Nothing represents it during the run.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+quantity & where it lives \\
+\midrule
+$m$, the cuts $M_j$ & compile-time constants in the gate list \\
+which line an address is on & the $r$ branch qubits, in superposition \\
+the flag $L$ & one qubit, entangled with $x$ and $\beta$ \\
+the weight $Q - 2M_j$ & a count of addresses; appears only in the final sum \\
+the block $z$ & the amplitude on $\ket{0\cdots0}_{\mathrm{addr}}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A qubit carries one bit, i.e.\ two amplitudes. A weight ranges over $Q+1$ values. The reason
+the circuit can produce $Q+1$ different weights from one flag is that the flag is never
+measured: the phase it induces is summed coherently over all addresses, and the sum is what
+depends on the cut. Changing a weight means moving a cut in the gate list, not writing a
+register.
+
+An analogy that may help: a diffraction grating does not store its far-field pattern. The
+pattern is what you get when you add up the phases from all the slits. The weights $n_j$ are
+the number of slits in each group, and $z$ is the far-field amplitude.
+
+\section{Entanglement, stage by stage}
+
+It is worth being precise about what is entangled with what, because the flag is entangled but
+not in the way one might guess.
+
+\begin{enumerate}
+  \item \textbf{After the Hadamards.} $\ket{+}^{\otimes m}\ket{+}^{\otimes r}$ on
+        $(x,\beta)$. Product state; $\beta$ is not yet correlated with anything.
+  \item \textbf{After the comparator.} The state is
+        \begin{equation}
+          \frac{1}{\sqrt{2^{m+r}}}\sum_{x,\beta} \ket{x,\beta}\ket{L(x,\beta)} .
+        \end{equation}
+        The flag is now entangled with the joint address. Its reduced state is generally mixed.
+        In the $m=2$, $A=1$, $B=3$ example the flag is $1$ on $4$ of the $8$ joint addresses, so
+        its reduced density matrix is exactly $I/2$: maximally mixed. The flag on its own looks
+        like a fair coin. All of its information is in the correlations.
+  \item \textbf{After SELECT.} The phase depends on $(x,\beta)$ through both $L$ and the branch,
+        so the data qubit $s$ becomes entangled with the joint address as well.
+  \item \textbf{After the uncompute and the final Hadamards.} The address returns to
+        $\ket{0\cdots0}$ and $s$ is left in the rotation. The intermediate entanglement is gone.
+\end{enumerate}
+
+\paragraph{Correlation table.} For $m = 2$, $A = 1$, $B = 3$, the joint distribution of
+$(\beta, L)$ over the $8$ addresses is
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$(\beta, L)$ & number of $x$ \\
+\midrule
+$(0,0)$ & 3 \\
+$(0,1)$ & 1 \\
+$(1,0)$ & 1 \\
+$(1,1)$ & 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The marginals are uniform, but the joint is not the product: $P(0,1) = 1/8$ while
+$P(\beta=0)P(L=1) = 1/4$. That discrepancy is the entanglement.
+
+\paragraph{Why you must not measure $\beta$.} If you measured the branch and kept only
+$\beta = 0$, the sum \eqref{eq:sum0} would lose its second term and the block would become
+\begin{equation}
+  z \;\longrightarrow\; \frac{Q - 2A}{2Q},
+\end{equation}
+a single cut, i.e.\ the one-comparator circuit. The interference between lines is the whole
+resource. The four lines combine only because they stay coherent and pick up different phases.
+
+\section{SELECT, gate by gate}
+
+There is one fixed gate sequence, not one gate per line. The branch basis state selects which
+phase that sequence applies.
+
+\subsection*{Two-type}
+
+The sequence is: $Z$ on the flag, then $S^\dagger$ on $\beta$, then $\mathrm{CZ}(\beta,s)$.
+For the two values of $\beta$ and the two values of $s$ the net phase is
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$\beta$ & $s=0$ & $s=1$ & weight \\
+\midrule
+0 & $(-1)^{L}$ & $(-1)^{L}$ & $1$ \\
+1 & $(-1)^{L}(-i)$ & $(-1)^{L}(+i)$ & $i$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+so the two lines get phases $1$ and $i$: the cosine and sine parts of the rotation.
+
+\subsection*{Four-type}
+
+The sequence is six gates:
+\begin{equation}
+  \mathrm{CX}(\beta_0,s),\quad T^\dagger(s),\quad \mathrm{CX}(\beta_0,s),\quad
+  T(s),\quad S^\dagger(\beta_1),\quad \mathrm{CZ}(\beta_1,s).
+\end{equation}
+Working out the phase for each branch basis state gives
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\beta_0$ & $\beta_1$ & $j$ & block phase & rotation on $s$ \\
+\midrule
+0 & 0 & 0 & $1$ & $R_z(0)$ \\
+1 & 0 & 1 & $\omega^{-1} = e^{-i\pi/4}$ & $R_z(\pi/2)$ \\
+0 & 1 & 2 & $\omega^{-2} = -i$ & $R_z(\pi)$ \\
+1 & 1 & 3 & $\omega^{-3} = e^{-i3\pi/4}$ & $R_z(3\pi/2)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The phases on the block are eighth roots $\omega^{-j}$; the rotation angles on the data qubit
+are twice as large, $j\pi/2$, because the amplitude amplification doubles the argument. So
+``four rotations $R_z(j\pi/2)$'' and ``one sequence with four possible phases'' are the same
+statement.
+
+\paragraph{Why eighth roots matter.} With $\omega^{-j}$ the block of \eqref{eq:ztwo} generalises
+to
+\begin{equation}
+  z = \frac{1}{4Q}\sum_{j=0}^{3} \omega^{-j} n_j,
+  \qquad n_j = Q - 2M_j ,
+  \label{eq:zfour}
+\end{equation}
+whose real and imaginary parts are
+\begin{equation}
+  \operatorname{Re} z \propto n_0 + \frac{n_1 - n_3}{\sqrt2},
+  \qquad
+  \operatorname{Im} z \propto -n_2 - \frac{n_1 + n_3}{\sqrt2}.
+\end{equation}
+Each coordinate is a sum $a + b/\sqrt2$ with $|a|,|b| \le Q$. Because $1/\sqrt2$ is irrational,
+the set of such values is a rank-two lattice, and about $Q^2$ of them fall in an interval of
+width $Q$. That is where the extra bit of precision per address qubit comes from. It is not
+that four phases instead of two; it is that the four phases include $1/\sqrt2$.
+
+\section{Could there be one root per line?}
+
+Yes, and it is a useful way to describe the circuit, as long as one thing is kept straight.
+
+The alternative architecture has four comparators, one per cut, each producing its own flag
+$L_j(x) = [x < M_j]$ with $M_j$ a fixed constant. The branch register is separate. To apply the
+phase you would gate on $\beta = j$ \emph{and} $L_j = 1$, which needs a multi-controlled phase
+per line. The resulting block is
+\begin{equation}
+  z = \frac{1}{2^{m+r}}\sum_j e^{i\phi_j}\sum_x (-1)^{L_j(x)}
+    = \frac{1}{2^{m+r}}\sum_j e^{i\phi_j}(Q - 2M_j),
+\end{equation}
+the same sum as \eqref{eq:zfour}. So the two architectures compute the same thing.
+
+The shared-tree circuit is what you get if you notice that the four comparisons are
+\emph{mutually exclusive}: in each branch of the superposition, only one of them is the one
+that matters. You can therefore control each comparison on $\beta$ and reuse a single tree and
+a single root. That is precisely why the leaves became functions of $\beta$. The four roots
+collapse into one wire because the branch already says which root is live.
+
+The saving is real. Four comparators need four trees' worth of workspace and four roots; the
+shared version needs one tree, a handful of fan-out copies of $\beta$, and one AND per leaf
+where the cuts differ. This is why the four-type circuit at $m = 19$ uses $149$ qubits rather
+than a multiple of the one-comparator circuit.
+
+But notice what did \emph{not} change: even in the four-root version, no qubit holds a weight.
+The $L_j$ are deterministic functions of $x$; they are not entangled with $\beta$; and the
+weights are still counts over $x$, appearing only in the sum. The ``one qubit carrying four
+weights'' picture is not what either circuit does.
+
+\section{Answers to the questions}
+
+\begin{itemize}
+  \item \textbf{Are there multiple root less-than bits?} No. There is one flag, and its truth
+        table has one column per line. The root equality bit is usually not built at all.
+  \item \textbf{Are the branch qubits used when applying a controlled gate?} Yes, twice: as
+        controls in the leaf lookup that selects the cut, and as controls in the final phase
+        sequence on $s$.
+  \item \textbf{Is the flag in a superposition?} Yes. It is a function of the joint address, so
+        it is entangled with $x$ and $\beta$; in the small example its reduced state is $I/2$.
+  \item \textbf{Are the branch qubits entangled?} Yes, with the flag and with $x$. That
+        entanglement is the resource; measuring $\beta$ would leave a single line and destroy
+        the sum.
+  \item \textbf{How can one qubit carry four weights?} It cannot, and it does not. The weights
+        are classical counts of addresses, and they appear only in the interference amplitude.
+\end{itemize}
+
+\appendix
+\section{Numerical check}
+
+The block amplitudes below are from the sparse simulator in
+\texttt{track\_a/redteam/circ.py}, run on the abstract gate list of a single $W$, compared with
+\eqref{eq:ztwo} and \eqref{eq:zfour}. All differences are at the $10^{-16}$ level.
+
+\begin{center}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+circuit & parameters & simulation & formula \\
+\midrule
+two-type & $m=3$, $A=3$, $B=6$ & $0.125000 + 0.250000i$ & $0.125000 + 0.250000i$ \\
+two-type & $m=3$, $A=1$, $B=7$ & $0.375000 + 0.375000i$ & $0.375000 + 0.375000i$ \\
+two-type & $m=2$, $A=2$, $B=4$ & $0.000000 + 0.500000i$ & $0.000000 + 0.500000i$ \\
+four-type & $m=2$, $M=(1,2,3,4)$ & $0.301777 + 0.301777i$ & $0.301777 + 0.301777i$ \\
+four-type & $m=3$, $M=(1,3,5,8)$ & $0.408471 + 0.195083i$ & $0.408471 + 0.195083i$ \\
+four-type & $m=3$, $M=(4,4,3,3)$ & $-0.044194 - 0.106694i$ & $-0.044194 - 0.106694i$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

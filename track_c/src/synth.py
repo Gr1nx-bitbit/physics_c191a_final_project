@@ -20,6 +20,7 @@ Variants of the comparator stage L:
 import math
 import cmath
 from collections import defaultdict
+import mpmath
 
 DAG = {"S": "Sdg", "Sdg": "S", "T": "Tdg", "Tdg": "T",
        # AND onto a fresh |0> target; its inverse is the measured uncompute
@@ -72,6 +73,19 @@ def dyadic_weights(theta, m, optimize=False):
     Q = 2**m
     t = theta / 2
     if not optimize:
+        if m > 40:
+            # doubles carry 53 bits: Q*p would come out with ~m-53 zero low
+            # bits, and constant folding would then undercount the circuit
+            mpmath.mp.dps = int(0.31 * m) + 30
+            tm = mpmath.mpf(theta) / 2
+            p = [(1 + mpmath.cos(tm)) / 4, (1 - mpmath.cos(tm)) / 4,
+                 (1 + mpmath.sin(tm)) / 4, (1 - mpmath.sin(tm)) / 4]
+            a = [int(mpmath.floor(Q * pj)) for pj in p]
+            r = Q - sum(a)
+            order = sorted(range(4), key=lambda j: Q * p[j] - a[j], reverse=True)
+            for j in order[:r]:
+                a[j] += 1
+            return a
         p = [(1 + math.cos(t)) / 4, (1 - math.cos(t)) / 4,
              (1 + math.sin(t)) / 4, (1 - math.sin(t)) / 4]
         a = [math.floor(Q * pj) for pj in p]
@@ -102,6 +116,15 @@ def amplified_error(z, t):
     r, phi = abs(z), cmath.phase(z)
     alpha = 3 * r - 4 * r**3
     return math.sqrt(max(0.0, 2 - 2 * alpha * math.cos(phi - t)))
+
+
+def amplified_error_stable(z, t):
+    """Same quantity via the exact cubic identity
+    E^2 = 4X^2 + 12Y^2 + 8Y(X^2 + Y^2),  z = e^{it}(1/2 + Y + iX),
+    which avoids the cancellation in 2 - 2(...) at large m."""
+    d = z * cmath.exp(-1j * t) - 0.5
+    Y, X = d.real, d.imag
+    return math.sqrt(max(0.0, 4 * X * X + 12 * Y * Y + 8 * Y * (X * X + Y * Y)))
 
 
 # ---------------------------------------------------------------- Lemma 3

@@ -1,6 +1,10 @@
 """Crossover analysis: Vasconcelos synthesis (resource_model.py) vs gridsynth baseline, plus the
 Track B lower bound, over eps = 10^-2 .. 10^-300. Writes figures/*.png and prints crossovers.
 
+This is the first-pass hand model. The report's four-model comparison is built by
+figures/make_model_comparison.py, which writes figures/*_vs_precision.png from compiled
+gate lists.
+
 Usage: python3 crossover.py
 """
 import math
@@ -71,7 +75,7 @@ def plots():
     ax.text(60, 600, "optimized, Gidney AND (solid)", color=AQUA, va="top")
     ax.text(60, 380, "new one-comparator (dashed)", color=AQUA, va="top")
     ax.text(3, 7, "counting lower bound (tight)", color=MAG)
-    fig.tight_layout(); fig.savefig("figures/total_depth.png", dpi=150); plt.close(fig)
+    fig.tight_layout(); fig.savefig("figures/model_total_depth.png", dpi=150); plt.close(fig)
 
     # Figure 2: T-depth
     fig, ax = plt.subplots(figsize=(8, 5))

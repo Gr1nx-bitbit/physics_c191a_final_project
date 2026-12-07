@@ -385,9 +385,9 @@ on top of that.)
 **What the two-comparator step did** (vs CNOT copies, three comparators):
 - **T-count down 18–34%** (2,084 → 1,716 at 10⁻¹⁰).
 - **About 20–30% fewer qubits and measurements.**
-- **T-depth never worse**, and slightly better at very high precision: at 10⁻⁵⁰
-  and 10⁻¹⁰⁰ it is 37 and 39 instead of 40 and 45, because the comparator trees
-  are on m − 1 bits and the constant padding folds away.
+- **T-depth never worse.** *(Corrected in section 12: an earlier claim that it
+  drops to 37 and 39 at 10⁻⁵⁰ and 10⁻¹⁰⁰ came from float-precision thresholds.
+  With exact thresholds it is 45 at 10⁻¹⁰⁰, the same as three comparators.)*
 - Total Clifford+T depth slightly lower (381 → 375 at 10⁻¹⁰).
 
 **Overall at ε = 10⁻¹⁰:** T-count 5,222 → **1,716** (−67%) with T-depth
@@ -403,3 +403,102 @@ scale) of the four measured-uncompute versions against gridsynth, computed at
 every precision from 10⁻² to 10⁻¹⁰⁰ by `chart_data.py`. With measured
 uncompute, T-count is just (T per AND) × (number of ANDs), and this shortcut
 matches the full Clifford+T count exactly at 10⁻¹⁰ and 10⁻³⁰.
+
+## 12. Changes after comparing with the companion project
+
+We read the companion C191A project (Gr1nx-bitbit/physics_c191a_final_project),
+which attacked the same paper with a different emphasis (proved error
+constants, lower bounds, a noise model). What we took from it and what it
+changed:
+
+### Things we checked that did not need changing
+
+- **Measurement feed-forward.** Their red team found that their scheduler let
+  the classically controlled CZ of a measured uncompute run before its
+  measurement, which made their depths 1.4–1.8× too low (their E203). Ours
+  does not: `MFIX` is one 2-layer gate on all three qubits (`synth.depth`), so
+  the CZ waits for the measurement. Our total depths stand.
+
+### Measured gridsynth (`python gridsynth_baseline.py`)
+
+12 random angles per ε, `pygridsynth`, achieved error checked in mpmath.
+
+| ε | T-count mean (max) | word length | depth, Cliffords merged | achieved / requested ε |
+|---|---|---|---|---|
+| 10⁻³ | 32.7 (36) | 86 | 66 | ≤ 0.48 |
+| 10⁻⁶ | 63.3 (66) | 161 | 128 | ≤ 0.50 |
+| 10⁻¹⁰ | 103.3 (106) | 265 | 207 | ≤ 0.48 |
+| 10⁻¹⁵ | 153.3 (156) | 385 | 308 | ≤ 0.48 |
+| 10⁻³⁰ | 304.0 (306) | 764 | 609 | ≤ 0.50 |
+| 10⁻⁶⁰ | 603.5 (606) | 1513 | 1208 | ≤ 0.50 |
+
+Fits: T = 3.017·log₂(1/ε) + 3.00, merged depth = 6.03·log₂(1/ε) + 6.8. This
+matches the companion project's run (their E012, E205). Recomputed T-depth
+crossovers: as written 10⁻¹¹⁸, parallel 10⁻⁴¹·⁸, lazy 10⁻²²·⁵, lazy + T-depth-1
+10⁻⁵·⁵, lean 10⁻⁴·⁷, measured uncompute and four-type at 10⁻² or above (the
+chart starts at 10⁻²).
+
+### Optimized rounding with a proved constant
+
+Our two-comparator lattice at m bits is their single-comparator lattice at
+m − 1 bits. They proved its optimal-rounding constant: c ≤ 2.0 for m − 1 ≤ 22
+(interval arithmetic) and c ≤ 2.003 beyond (their E500, E501). So
+E ≤ 4.006 · 2⁻ᵐ, matching our sampled 3.97. `m_two_opt` uses this: m = 36 at
+10⁻¹⁰ instead of 37, with T-count 1,716 → 1,588. The optimizer now uses the
+stable cubic form of the error, E² = 4X² + 12Y² + 8Y(X² + Y²) with
+z = e^{it}(½ + Y + iX). The closed form 2 − 2α cos(·) loses all its digits to
+cancellation at m ≈ 36.
+
+### Four-type encoding (`python four_type.py`)
+
+See README Result 5 for the construction. Implementation notes:
+- Leaf literals are parities of copies of x_i, b₀, b₁ and g. The copies come
+  from the same doubling CNOT trees as the address bits, and the XORs are
+  applied after the trees finish, so no tree ever reads a modified copy.
+- **Scheduling fix.** The first version computed g = b₀ ∧ b₁ on b₀ and b₁
+  directly. Every copy of b₀ then waited for that AND's T layer, which pushed
+  every β-dependent leaf back by one layer. g is now computed from its own
+  copies of b₀ and b₁, made first, so only g-dependent literals wait.
+- **Even-sum weights.** With n₀ + n₁ + n₂ + n₃ even, the lowest threshold bit
+  has no g term. That bit's leaf sits at the bottom of the "less-than" chain
+  (ℓ ANDs to the root), so this removes one T layer per block encoding: T-depth
+  31 → 28 at 10⁻¹⁰.
+- **Proved constant for even-sum weights.** Doubling the best plain weights at
+  m − 1 bits gives even-sum weights at m bits with the same z. So the even-sum
+  error at m bits is at most 19.74 / 4ᵐ⁻¹ = 79 / 4ᵐ, and m is chosen with that
+  constant (one bit more than plain). An earlier version used 19.74 · √2,
+  which was not proved; switching changes nothing at 10⁻¹⁰ or 10⁻³⁰ and adds
+  one bit elsewhere. At 10⁻³ plain weights are then as shallow and cheaper.
+
+Sampled worst case of E · 4ᵐ (3,000 random angles per m, a lower bound on the
+supremum):
+
+| m | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| plain | 6.37 | 6.29 | 7.03 | 7.46 | 7.34 | 6.95 | 6.43 | 6.56 | 7.28 | 7.37 | 6.81 |
+| even-sum | 8.45 | 9.08 | 8.16 | 8.79 | 10.52 | 9.74 | 8.84 | 8.54 | 8.81 | 10.00 | 8.98 |
+
+| ε | variant | m | T-depth | T-count | Clifford+T depth | qubits | measurements |
+|---|---|---|---|---|---|---|---|
+| 10⁻³ | plain / even | 8 / 9 | 23 / 23 | 318 / 350 | 289 / 309 | 95 / 106 | 78 / 86 |
+| 10⁻⁶ | plain / even | 13 / 14 | 26 / 23 | 514 / 570 | 361 / 341 | 155 / 162 | 127 / 141 |
+| 10⁻¹⁰ | plain / even | 19 / 20 | 31 / 28 | 766 / 822 | 407 / 365 | 222 / 236 | 190 / 204 |
+| 10⁻¹⁵ | plain / even | 28 / 29 | 31 / 28 | 1,150 / 1,194 | 419 / 409 | 328 / 341 | 286 / 297 |
+| 10⁻³⁰ | plain / even | 52 / 53 | 36 / 33 | 2,182 / 2,214 | 467 / 457 | 619 / 642 | 544 / 552 |
+| 10⁻⁵⁰ | plain / even | 86 / 87 | 41 / 38 | 3,594 / 3,662 | 523 / 521 | 1,009 / 1,063 | 897 / 914 |
+| 10⁻¹⁰⁰ | plain / even | 169 / 170 | 46 / 43 | 7,114 / 7,086 | 575 / 551 | 1,998 / 1,987 | 1,777 / 1,770 |
+
+Even-sum T-depth = 3(ℓ + 1) + 2⌈log₂(m + 2)⌉ in every row. Each block
+encoding costs ℓ + 1 T layers (the leaf "less-than" AND, then ℓ tree levels),
+and each reflection costs ⌈log₂(m + 2)⌉. The remaining extra layer comes from
+g: the "equal" products of any subtree containing a g-dependent leaf start one
+layer late.
+
+### Float-precision thresholds (bug fix)
+
+`dyadic_weights` and `two_weights` computed Q·p in doubles. For m above about
+53, the thresholds then had all-zero low bits, and constant folding dropped
+those leaves, undercounting T at 10⁻³⁰ and beyond (two comparators at
+10⁻³⁰: 3,984 → 4,920). Both now use mpmath for m > 40, which leaves every
+m ≤ 40 result unchanged. `recount.py` now also asserts that every built circuit
+meets its target error, wherever double precision can tell (ε ≥ 10⁻¹³).

@@ -11,8 +11,10 @@ Changes vs the "lazy" variant of synth.py (same block encoding, same OAA):
  3. Constant folding: padding leaves and L = 0 leaves create no gates.
 """
 import math, json
+import mpmath
 from synth import (Circuit, Workspace, inverse, dyadic_weights, build_R0,
-                   depth, to_clifford_t, simulate, amplified_error)
+                   depth, to_clifford_t, simulate, amplified_error,
+                   amplified_error_stable)
 from verify import circuit_error
 from analyze import m_needed_paper
 
@@ -193,15 +195,41 @@ def two_weights(theta, m, optimize=False):
     Nearest-integer rounding gives |z - target| <= sqrt(2)/Q."""
     Q, Qh = 2**m, 2**(m - 1)
     t = theta / 2
+    if m > 40:
+        return _two_weights_mp(theta, m, optimize)
     a0, b0 = Q / 4 * (1 + math.cos(t)), Q / 4 * (1 + math.sin(t))
     if not optimize:
         return min(Qh, max(0, round(a0))), min(Qh, max(0, round(b0)))
     best = None
     for a in range(max(0, math.floor(a0) - 2), min(Qh, math.ceil(a0) + 2) + 1):
         for b in range(max(0, math.floor(b0) - 2), min(Qh, math.ceil(b0) + 2) + 1):
-            e = amplified_error(complex(2 * a - Qh, 2 * b - Qh) / Q, t)
+            e = amplified_error_stable(complex(2 * a - Qh, 2 * b - Qh) / Q, t)
             if best is None or e < best[0]:
                 best = (e, a, b)
+    return best[1], best[2]
+
+
+def _two_weights_mp(theta, m, optimize):
+    """two_weights for m > 40, in mpmath. Doubles hold only 53 bits, so the
+    float version gives thresholds whose low bits are all zero, and constant
+    folding then undercounts the circuit."""
+    mpmath.mp.dps = int(0.31 * m) + 30
+    Q, Qh = 2**m, 2**(m - 1)
+    t = mpmath.mpf(theta) / 2
+    a0, b0 = Q / 4 * (1 + mpmath.cos(t)), Q / 4 * (1 + mpmath.sin(t))
+    clamp = lambda v: min(Qh, max(0, v))
+    if not optimize:
+        return clamp(int(mpmath.nint(a0))), clamp(int(mpmath.nint(b0)))
+    best = None
+    fa, fb = int(mpmath.floor(a0)), int(mpmath.floor(b0))
+    for a in range(max(0, fa - 2), min(Qh, fa + 3) + 1):
+        for b in range(max(0, fb - 2), min(Qh, fb + 3) + 1):
+            z = mpmath.mpc(2 * a - Qh, 2 * b - Qh) / Q
+            d = z * mpmath.exp(-1j * t) - mpmath.mpf(1) / 2
+            Y, X = d.real, d.imag
+            e2 = 4 * X**2 + 12 * Y**2 + 8 * Y * (X**2 + Y**2)
+            if best is None or e2 < best[0]:
+                best = (e2, a, b)
     return best[1], best[2]
 
 
